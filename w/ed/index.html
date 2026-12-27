@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>РПП: рабочая тетрадь</title>
+<style>:root{--ink:#24302e;--muted:#5f6d6a;--line:#cfd8d5;--bg:#fbfaf7;--accent:#3d7a6e;--soft:#e6f0ed;--yellow:#fbf3d9;--red:#fbe5e3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 60px;counter-reset:sec}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(251,250,247,.96);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:#f2f6f5}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#346a60}
+button.small{font-size:.85rem;padding:5px 10px;margin-top:6px}
+.hint{color:var(--muted);font-size:.9rem}
+header.top{margin:8px 0 10px}
+h1{font-size:1.9rem;margin:6px 0 4px;line-height:1.2}
+.sub{color:var(--muted);margin:0 0 14px}
+h2{font-size:1.3rem;margin:0 0 10px;line-height:1.3}
+h3{font-size:1.05rem;margin:18px 0 8px}
+section{scroll-margin-top:64px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:16px 0}
+section.num{counter-increment:sec}
+section.num h2::before{content:counter(sec) ". ";color:var(--accent)}
+.toc{margin:0;padding-left:22px;columns:2;column-gap:28px}
+.toc a{color:var(--ink)}
+@media (max-width:640px){.toc{columns:1}.toolbar .hint{display:none}.toolbar{padding:8px 0}.toolbar button{padding:7px 10px;font-size:.88rem}}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.field{margin:10px 0}
+.field label,.step label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.field.inline{display:flex;gap:10px;align-items:center;max-width:320px}
+.field.inline label{margin:0}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:.95rem;background:#fcfdfc;color:var(--ink)}
+textarea{min-height:2.7em;resize:vertical;overflow:hidden;display:block}
+textarea:focus,input:focus{outline:2px solid #9cc6bc;border-color:var(--accent)}
+input.tiny{text-align:center;padding:6px 2px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none;margin-top:3px}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+th{background:#f1f5f4;font-size:.88rem;font-weight:600}
+td{font-size:.95rem}
+td.n{text-align:center;color:var(--muted)}
+.scroll{overflow-x:auto}
+table.wide{min-width:640px}
+table.example td{color:var(--muted);font-size:.9rem;background:#fafbfa}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+@media (max-width:640px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box.warn{background:var(--yellow)}
+.box.red{background:var(--red)}
+.box ul{margin:6px 0}
+.flow{margin:10px 0}
+.flow .step{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 12px;background:#fcfdfc;margin:6px 0}
+.flow .arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1.2}
+.card{border:1px dashed #b9c6c2;border-radius:12px;padding:10px 12px;margin:12px 0}
+.card h3{margin:2px 0 8px}
+.chart svg{width:100%;max-width:600px;display:block;margin:6px auto}
+.chart text{font-size:17px;fill:var(--muted);font-family:inherit}
+.chart .grid{stroke:#e3e9e7}
+.chart .wl{fill:none;stroke:var(--accent);stroke-width:2.5}
+#w-chart circle{fill:var(--accent)}
+.chart.pie svg{max-width:220px}
+.legend{list-style:none;padding:0;margin:6px 0;font-size:.9rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+[hidden]{display:none!important}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11pt}
+  .no-print,.toolbar{display:none!important}
+  .wrap{max-width:none;padding:0}
+  section{border:none;padding:0;margin:0 0 14px;border-radius:0}
+  section.page{break-before:page}
+  .card,tr,.step,.box{break-inside:avoid}
+  textarea,input[type=text]{border:none;border-bottom:1px solid #8a9592;border-radius:0;background:transparent;resize:none}
+  textarea{min-height:3.2em}
+  table.wide{min-width:0}
+  .scroll{overflow:visible}
+  a{color:inherit;text-decoration:none}
+  ::placeholder{color:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="restore" class="box warn no-print" hidden>
+  <b>Найдены незаполненные в файл ответы</b> <span id="restore-time"></span>. Их можно вернуть.
+  <div style="margin-top:8px"><button class="primary" onclick="restoreDraft()">Вернуть ответы</button> <button onclick="dropDraft()">Не нужно</button></div>
+</div>
+
+<div class="toolbar no-print">
+  <button class="primary" onclick="saveFilled()">Сохранить заполненный файл</button>
+  <button onclick="window.print()">Распечатать</button>
+  <span class="hint">Заполняйте прямо в браузере. Потом нажмите «Сохранить» и пришлите файл врачу.</span>
+</div>
+
+<header class="top">
+  <h1>РПП: рабочая тетрадь</h1>
+  <p class="sub">Для работы с расстройством пищевого поведения вместе с врачом. Построена на когнитивно-поведенческой терапии РПП</p>
+  <div class="grid2">
+    <div class="field"><label>Имя</label><input type="text" id="pname"></div>
+    <div class="field"><label>Дата начала</label><input type="text" placeholder="например, 20.12.2026"></div>
+    <div class="field"><label>Мой врач и как с ним связаться</label><input type="text"></div>
+    <div class="field"><label>Дни сессий</label><input type="text" placeholder="например, пн и чт"></div>
+  </div>
+</header>
+
+<section class="no-num">
+  <h2>Содержание</h2>
+  <ol class="toc" id="toc"></ol>
+  <p class="hint">Врач подскажет, какие разделы нужны сейчас. Обычно начинают с разделов 1–8.</p>
+</section>
+
+<!-- 1 -->
+<section class="num">
+  <h2>Как работать с тетрадью</h2>
+  <p>Тетрадь помогает между сессиями. Она не заменяет терапию и не лечит сама по себе. Всё, что здесь записано, вы разбираете вместе с врачом.</p>
+  <ul>
+    <li><b>Записи — это данные, а не оценка.</b> Пишите как есть, даже если день был тяжёлым. Именно такие дни дают больше всего материала для работы.</li>
+    <li><b>Не нужно считать калории и граммы.</b> Важно, что, когда и в какой ситуации вы ели. Цифры веса записываются только на сессии.</li>
+    <li><b>Заполняйте сразу.</b> Записи по памяти вечером почти всегда неточные.</li>
+    <li><b>Сохраняйте файл</b> кнопкой вверху и присылайте врачу перед сессией. Браузер помнит ответы и без этого, но надёжнее сохранить файл.</li>
+    <li><b>На телефоне</b> открывайте файл в Safari или Chrome, а не во встроенном просмотре мессенджера, иначе кнопки могут не работать.</li>
+  </ul>
+  <div class="box warn">Если вам физически очень плохо, смотрите раздел 5. Если появились мысли о смерти, откройте свой план безопасности и свяжитесь с врачом. В опасной ситуации звоните 112.</div>
+</section>
+
+<!-- 2 -->
+<section class="num">
+  <h2>Что со мной происходит</h2>
+  <p>РПП поддерживает само себя. Разные расстройства выглядят по-разному, но устроены похоже.</p>
+  <div class="flow">
+    <div class="step"><b>В центре</b> — оценка себя через фигуру, вес и контроль над едой. «Если я похудею или удержусь, со мной всё в порядке».</div>
+    <div class="arrow">↓</div>
+    <div class="step"><b>Отсюда строгие правила</b>: не есть после шести, не есть сладкое, не больше столько-то, долгие перерывы.</div>
+    <div class="arrow">↓</div>
+    <div class="step"><b>Голод и правила</b> делают срыв почти неизбежным. Нарушил одно правило — «всё равно уже сорвался(-ась)», и начинается переедание.</div>
+    <div class="arrow">↓</div>
+    <div class="step"><b>После переедания</b> страх и стыд. Хочется компенсировать: рвота, слабительные, упражнения, ещё более строгие правила. Круг замыкается.</div>
+  </div>
+  <h3>Что важно знать</h3>
+  <ul>
+    <li><b>Голод сам усиливает мысли о еде.</b> В известном исследовании 1940-х здоровые мужчины полгода жили на урезанном питании. Они стали думать о еде почти постоянно, у части появились переедания, тревога и подавленность. Многое из того, что кажется «моим характером», при недостатке еды может оказаться следствием голода.</li>
+    <li><b>Рвота убирает только часть съеденного.</b> Слабительные действуют в толстом кишечнике, где калории уже усвоились, и выводят в основном воду. Поэтому очищение не защищает от набора веса, но поддерживает переедания и вредит сердцу, зубам и почкам.</li>
+    <li><b>Вес колеблется</b> в течение дня и между днями из-за воды, соли, кишечника, цикла. По одному взвешиванию ничего нельзя сказать.</li>
+    <li><b>Регулярное питание</b> обычно первым уменьшает переедания. Это не про «есть больше», а про то, чтобы не оставлять организм голодным надолго.</li>
+  </ul>
+  <h3>Что из этого есть у меня</h3>
+  <div class="checks" id="signs"></div>
+  <div class="field"><label>Ещё у меня</label><textarea></textarea></div>
+</section>
+
+<!-- 3 -->
+<section class="num page">
+  <h2>Моя схема</h2>
+  <p>Заполните вместе с врачом на одной из первых сессий. Потом вернитесь к схеме на 5–6-й неделе и посмотрите, что изменилось.</p>
+  <div class="flow">
+    <div class="step"><label>1. Что для меня значат фигура, вес и контроль над едой</label><textarea placeholder="например: когда вес растёт, я чувствую себя никчёмной"></textarea></div>
+    <div class="arrow">↓</div>
+    <div class="step"><label>2. Мои правила и ограничения</label><textarea></textarea></div>
+    <div class="arrow">↓</div>
+    <div class="step"><label>3. Когда и как правила нарушаются</label><textarea placeholder="например: вечером после работы, когда очень голодна"></textarea></div>
+    <div class="arrow">↓</div>
+    <div class="step"><label>4. Что я делаю после</label><textarea placeholder="рвота, слабительные, упражнения, ещё строже на следующий день"></textarea></div>
+    <div class="arrow">↺ и снова к пункту 2</div>
+    <div class="step"><label>Что подстёгивает круг: события, чувства, люди</label><textarea></textarea></div>
+    <div class="step"><label>Последствия голода, если вес низкий: мысли о еде, холод, сон, настроение</label><textarea></textarea></div>
+  </div>
+  <div class="field"><label>Что держит мой круг сильнее всего</label><textarea></textarea></div>
+  <div class="grid2">
+    <div class="field"><label>Дата первой схемы</label><input type="text"></div>
+    <div class="field"><label>Дата пересмотра</label><input type="text"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="num">
+  <h2>Зачем мне меняться</h2>
+  <p>Почти у всех с РПП есть две стороны: одна хочет выздороветь, другая боится всё потерять. Это нормально. Честно запишите обе.</p>
+  <div class="scroll"><table>
+    <tr><th style="width:50%">Что РПП мне даёт</th><th>Что РПП у меня забирает</th></tr>
+    <tr><td><textarea placeholder="чувство контроля, ощущение, что я справляюсь"></textarea></td><td><textarea placeholder="время, силы, друзей, здоровье"></textarea></td></tr>
+    <tr><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+  </table></div>
+  <div class="field"><label>Какой я хочу видеть свою жизнь через 5 лет? Есть ли в ней место для РПП?</label><textarea></textarea></div>
+  <div class="field"><label>Что для меня по-настоящему важно (люди, дело, мечты)</label><textarea></textarea></div>
+  <div class="grid2">
+    <div class="field"><label>Насколько важно меняться сейчас, 0–10</label><input type="text"></div>
+    <div class="field"><label>Насколько я уверен(а), что смогу, 0–10</label><input type="text"></div>
+  </div>
+  <div class="field"><label>Что подняло бы уверенность хотя бы на 1 балл</label><textarea></textarea></div>
+</section>
+
+<!-- 5 -->
+<section class="num page">
+  <h2>Безопасность тела</h2>
+  <div class="box red">
+    <b>Звоните 112 или 103 сразу, если:</b>
+    <ul>
+      <li>был обморок или вы теряли сознание;</li>
+      <li>боль в груди, перебои в сердце, очень редкий или очень частый пульс;</li>
+      <li>судороги или спутанность сознания;</li>
+      <li>рвота с кровью;</li>
+      <li>не получается встать со стула или сесть из положения лёжа без помощи рук;</li>
+      <li>вы почти не пьёте, мало мочи, сильная сухость во рту и головокружение.</li>
+    </ul>
+    Если вы не в России, звоните по местному номеру экстренных служб.
+  </div>
+  <div class="box warn">
+    <b>Скажите врачу на ближайшей встрече, если:</b> кружится голова при вставании, вы постоянно мёрзнете, появились отёки, судороги в мышцах, сильная слабость, выпадают волосы, пропали месячные, болят или чувствительны зубы, мучают запоры. При рвоте и слабительных врач обычно назначает анализы крови и ЭКГ.
+  </div>
+  <p class="hint">После рвоты не чистите зубы сразу, лучше прополощите рот водой. Регулярно показывайтесь стоматологу.</p>
+  <h3>Мои контакты на трудный момент</h3>
+  <table>
+    <tr><th style="width:42%">Кто</th><th>Телефон или как связаться</th></tr>
+    <tr><td>Мой врач</td><td><input type="text"></td></tr>
+    <tr><td>Близкий человек</td><td><input type="text"></td></tr>
+    <tr><td>Ещё один человек</td><td><input type="text"></td></tr>
+    <tr><td>Экстренные службы</td><td>112, скорая 103</td></tr>
+  </table>
+  <p class="hint">Если бывают мысли о смерти, держите рядом свой план безопасности. Если плана пока нет, попросите врача составить его вместе.</p>
+</section>
+
+<!-- 6 -->
+<section class="num page">
+  <h2>Дневник питания</h2>
+  <p>Записывайте всё, что съели и выпили, сразу после еды. Пишите, что это было, а не сколько калорий. Последний столбец самый важный: что происходило, о чём вы думали, что чувствовали.</p>
+  <p class="hint"><b>*</b> — то, что вы сами считаете перееданием. <b>Р</b> — рвота, <b>С</b> — слабительные или мочегонные, <b>У</b> — упражнения, чтобы «сжечь» еду.</p>
+  <h3>Пример</h3>
+  <div class="scroll"><table class="wide example">
+    <tr><th style="width:10%">Время</th><th style="width:30%">Что я съел(а) и выпил(а)</th><th style="width:12%">Где</th><th style="width:6%">*</th><th style="width:8%">Р / С / У</th><th>Ситуация, мысли, чувства</th></tr>
+    <tr><td>8:10</td><td>Кофе с молоком</td><td>Кухня</td><td></td><td></td><td>Не хочу есть, лучше сэкономлю на вечер</td></tr>
+    <tr><td>14:30</td><td>Салат, чай</td><td>Работа</td><td></td><td></td><td>Голодна, но держусь</td></tr>
+    <tr><td>19:00–19:40</td><td>Полбатона, сыр, печенье, мороженое</td><td>Дома, у холодильника</td><td>*</td><td>Р</td><td>Пришла уставшая и злая, ела стоя. Потом стыд, «завтра вообще не ем»</td></tr>
+  </table></div>
+  <div class="cards" id="days"></div>
+  <button class="no-print" onclick="addCard(this)">+ день</button>
+</section>
+
+<!-- 7 -->
+<section class="num">
+  <h2>Регулярное питание</h2>
+  <p>Цель первых недель — есть по плану: три приёма пищи и два-три перекуса, промежутки не больше 3–4 часов. Сначала меняется расписание, а не состав еды. Сколько есть, вы обсуждаете с врачом.</p>
+  <ul>
+    <li>Ешьте в запланированное время, даже если не голодны.</li>
+    <li>Между запланированными приёмами по возможности не ешьте.</li>
+    <li>Если случилось переедание, ничего не компенсируйте. Просто ешьте следующий приём по плану.</li>
+    <li>Если пропустили приём, не ждите следующего дня. Поешьте при первой возможности.</li>
+  </ul>
+  <h3>Мой план на день</h3>
+  <div class="scroll"><table>
+    <tr><th style="width:30%">Приём пищи</th><th style="width:20%">Время</th><th>Где и как (с кем, что заранее подготовить)</th></tr>
+    <tr><td>Завтрак</td><td><input type="text"></td><td><textarea></textarea></td></tr>
+    <tr><td>Перекус</td><td><input type="text"></td><td><textarea></textarea></td></tr>
+    <tr><td>Обед</td><td><input type="text"></td><td><textarea></textarea></td></tr>
+    <tr><td>Перекус</td><td><input type="text"></td><td><textarea></textarea></td></tr>
+    <tr><td>Ужин</td><td><input type="text"></td><td><textarea></textarea></td></tr>
+    <tr><td>Перекус, если нужен</td><td><input type="text"></td><td><textarea></textarea></td></tr>
+  </table></div>
+  <div class="field"><label>Что может помешать и что я с этим сделаю</label><textarea placeholder="например: на работе нет времени — беру еду с собой и ставлю будильник"></textarea></div>
+</section>
+
+<!-- 8 -->
+<section class="num">
+  <h2>Взвешивание раз в неделю</h2>
+  <p>Вы взвешиваетесь раз в неделю на сессии, вместе с врачом. Дома не взвешивайтесь. Если вы давно избегаете весов, теперь вы будете знать свой вес, но только раз в неделю.</p>
+  <div class="box">Смотрите на линию из 3–4 последних точек, а не на одну цифру. Одно взвешивание показывает воду и еду в кишечнике, а не изменение тела.</div>
+  <div class="chart" id="w-chart"></div>
+  <div class="tblock scroll"><table class="wide">
+    <thead><tr><th style="width:7%">№</th><th style="width:15%">Дата</th><th style="width:13%">Вес, кг</th><th>Что я подумал(а) и почувствовал(а)</th><th>Что я с этим сделал(а)</th></tr></thead>
+    <tbody id="w-body" data-num="1"></tbody>
+  </table>
+  <button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+</section>
+
+<!-- 9 -->
+<section class="num page">
+  <h2>Когда тянет переесть или очиститься</h2>
+  <p>Позыв похож на волну: он нарастает, достигает пика и спадает, обычно за минуты. Если не делать то, к чему он толкает, волна проходит сама.</p>
+  <ol>
+    <li>Заметьте позыв и запишите его.</li>
+    <li>Отложите действие хотя бы на 15–20 минут.</li>
+    <li>Сделайте что-то из своего списка. Лучше то, что несовместимо с едой и уводит из места, где еда.</li>
+    <li>Если всё-таки сорвались, запишите это без самобичевания и ешьте следующий приём по плану.</li>
+  </ol>
+  <h3>Что может помочь переждать волну</h3>
+  <div class="checks" id="alts"></div>
+  <div class="field"><label>Мой список (что реально работает у меня)</label><textarea></textarea></div>
+  <h3>Записи позывов</h3>
+  <div class="tblock scroll"><table class="wide">
+    <thead><tr><th style="width:14%">Когда</th><th>Что запустило</th><th style="width:12%">Сила 0–10</th><th>Что я сделал(а)</th><th style="width:16%">Через сколько ослаб</th></tr></thead>
+    <tbody id="urge-body"></tbody>
+  </table>
+  <button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+</section>
+
+<!-- 10 -->
+<section class="num">
+  <h2>Решение проблем</h2>
+  <p>Часто переедание или срыв запускает конкретная проблема: ссора, завал на работе, пустой вечер. Когда вы заметили такую проблему, разберите её по шагам. Лучше это делать заранее, а не в момент срыва.</p>
+  <div class="cards" id="problems"></div>
+  <button class="no-print" onclick="addCard(this)">+ ещё одна проблема</button>
+</section>
+
+<!-- 11 -->
+<section class="num page">
+  <h2>Из чего складывается моя самооценка</h2>
+  <p>Подумайте, от чего зависит, как вы к себе относитесь. Распределите 100% между сферами жизни. У многих с РПП фигура, вес и контроль над едой занимают больше половины. Тогда любая неудача с едой ощущается как провал всей жизни.</p>
+  <div class="grid2">
+    <div>
+      <h3>Сейчас</h3>
+      <div class="chart pie" id="pie-now"></div>
+      <div class="tblock"><table><thead><tr><th>Сфера</th><th style="width:28%">%</th></tr></thead><tbody id="pie-now-body"></tbody></table>
+      <button class="small no-print" onclick="addRow(this)">+ сфера</button></div>
+    </div>
+    <div>
+      <h3>Как бы я хотел(а)</h3>
+      <div class="chart pie" id="pie-want"></div>
+      <div class="tblock"><table><thead><tr><th>Сфера</th><th style="width:28%">%</th></tr></thead><tbody id="pie-want-body"></tbody></table>
+      <button class="small no-print" onclick="addRow(this)">+ сфера</button></div>
+    </div>
+  </div>
+  <div class="field"><label>Что я сделаю на этой неделе для других частей пирога</label><textarea placeholder="например: схожу на занятие, о котором давно думала; позвоню подруге"></textarea></div>
+</section>
+
+<!-- 12 -->
+<section class="num">
+  <h2>Проверка тела и избегание</h2>
+  <p>Частые проверки тела усиливают недовольство им: чем пристальнее смотришь, тем больше видишь «недостатков». Избегание, наоборот, оставляет страх без проверки. Обе привычки держат РПП.</p>
+  <h3>Как я проверяю тело</h3>
+  <div class="checks" id="checking"></div>
+  <h3>Чего я избегаю</h3>
+  <div class="checks" id="avoid"></div>
+  <h3>Записи за 1–2 дня</h3>
+  <div class="tblock scroll"><table class="wide">
+    <thead><tr><th style="width:12%">Время</th><th>Как проверял(а)</th><th>Что искал(а)</th><th>Как стало после</th></tr></thead>
+    <tbody id="check-body"></tbody>
+  </table>
+  <button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+  <div class="grid2">
+    <div class="field"><label>Что прекращу сразу</label><textarea></textarea></div>
+    <div class="field"><label>Что буду сокращать постепенно и как</label><textarea></textarea></div>
+  </div>
+  <div class="field"><label>С каких ситуаций начну возвращать то, чего избегаю</label><textarea></textarea></div>
+</section>
+
+<!-- 13 -->
+<section class="num">
+  <h2>«Я чувствую себя толстым(-ой)»</h2>
+  <p>Это ощущение обычно появляется в определённые моменты, а вес за час не меняется. Часто за ним стоят другие состояния: скука, грусть, тревога, одиночество, полный живот, тесная одежда, жара. Разберитесь, что стоит за ним у вас.</p>
+  <div class="tblock scroll"><table class="wide">
+    <thead><tr><th style="width:14%">Когда</th><th>Что было перед этим</th><th>Что я на самом деле чувствовал(а), что было в теле</th><th>Что я сделал(а)</th></tr></thead>
+    <tbody id="fat-body"></tbody>
+  </table>
+  <button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+  <div class="field"><label>Что я замечаю: какие чувства чаще всего прячутся за «я толстый(-ая)»</label><textarea></textarea></div>
+</section>
+
+<!-- 14 -->
+<section class="num page">
+  <h2>Пищевые правила и избегаемые продукты</h2>
+  <p>Жёсткие правила делают еду опасной, а срывы — неизбежными. Цель не «есть всё подряд», а гибкость: чтобы еда снова стала обычной частью жизни.</p>
+  <h3>Мои правила</h3>
+  <div class="tblock scroll"><table class="wide">
+    <thead><tr><th>Правило</th><th>Что, по-моему, случится, если нарушу</th><th style="width:16%">Насколько верю, %</th></tr></thead>
+    <tbody id="rules-body"></tbody>
+  </table>
+  <button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+  <h3>Лестница продуктов</h3>
+  <p class="hint">Перечислите продукты, которых избегаете, и оцените тревогу от 0 до 10. Начинают с середины лестницы, а не с самого страшного.</p>
+  <div class="tblock scroll"><table>
+    <thead><tr><th>Продукт или ситуация (кафе, гости, еда при других)</th><th style="width:16%">Тревога 0–10</th><th style="width:16%">Попробовал(а)</th></tr></thead>
+    <tbody id="ladder-body"></tbody>
+  </table>
+  <button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+  <h3>Эксперименты с едой</h3>
+  <div class="cards" id="exps"></div>
+  <button class="no-print" onclick="addCard(this)">+ эксперимент</button>
+</section>
+
+<!-- 15 -->
+<section class="num">
+  <h2>События, эмоции и еда</h2>
+  <p>Еда может стать способом справиться с чувствами: заглушить, отвлечься, наказать себя или успокоиться. Разберите один такой эпизод по цепочке.</p>
+  <div class="cards" id="chains"></div>
+  <button class="no-print" onclick="addCard(this)">+ эпизод</button>
+  <h3>Что помогает пережить сильное чувство без еды</h3>
+  <div class="checks" id="skills"></div>
+  <div class="field"><label>Мои способы</label><textarea></textarea></div>
+</section>
+
+<!-- 16 -->
+<section class="num">
+  <h2>Перфекционизм и самокритика</h2>
+  <p>Если планка всегда очень высокая, а самооценка зависит от того, удалось ли её взять, жизнь превращается в постоянный экзамен. Еда и тело часто становятся ещё одним экзаменом.</p>
+  <div class="scroll"><table>
+    <tr><th style="width:50%">Что мне дают высокие стандарты</th><th>Чего они мне стоят</th></tr>
+    <tr><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+  </table></div>
+  <div class="field"><label>Эксперимент «достаточно хорошо»: где на этой неделе сделаю на 80% вместо 100% и что из этого выйдет</label><textarea></textarea></div>
+  <h3>Журнал фактов про себя</h3>
+  <p class="hint">Каждый день записывайте одну вещь, которую сделали или в которой проявились, даже маленькую. Самокритика замечает только плохое, этот журнал собирает остальное.</p>
+  <div class="tblock scroll"><table>
+    <thead><tr><th style="width:18%">Дата</th><th>Что я сделал(а) или какой(-ая) я был(а)</th></tr></thead>
+    <tbody id="facts-body"></tbody>
+  </table>
+  <button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+</section>
+
+<!-- 17 -->
+<section class="num page">
+  <h2>Если вы аутичны или у вас СДВГ</h2>
+  <p>Аутизм и СДВГ часто сочетаются с РПП. Еду при этом могут ограничивать не только из-за страха поправиться, но и из-за сенсорики, предсказуемости или потому, что поесть просто забывается. Это не капризы. Разделите вместе с врачом, что из этого про РПП, а что про ваши особенности.</p>
+  <h3>Сенсорика и еда</h3>
+  <div class="scroll"><table>
+    <tr><th style="width:24%"></th><th>Подходит мне</th><th>Не подходит, неприятно</th></tr>
+    <tr><td>Текстура</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Вкус</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Запах</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Температура</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Вид, смешивание на тарелке</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Обстановка (шум, люди, свет)</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+  </table></div>
+  <div class="field"><label>Мои «безопасные» продукты, которые почти всегда получается съесть</label><textarea></textarea></div>
+  <p class="hint">Расширять рацион лучше через похожие продукты и маленькие изменения (другой бренд, другая форма нарезки), а не через «потерпеть неприятное».</p>
+  <h3>Как я замечаю голод и сытость</h3>
+  <div class="checks" id="intero"></div>
+  <div class="field"><label>Мои признаки голода</label><textarea></textarea></div>
+  <h3>Если у вас СДВГ</h3>
+  <div class="checks" id="adhd"></div>
+  <div class="field"><label>Что я настрою</label><textarea></textarea></div>
+  <p class="hint">Если вы работаете с тетрадями «Сенсорика» и «Учёт энергии», их записи тоже пригодятся здесь.</p>
+</section>
+
+<!-- 18 -->
+<section class="num page">
+  <h2>Памятка для близких</h2>
+  <p class="hint">Эту страницу можно распечатать и отдать человеку, которому вы доверяете. Вы сами решаете кому.</p>
+  <div class="box">
+    <b>Что обычно помогает</b>
+    <ul>
+      <li>Не комментировать вес, фигуру и то, что в тарелке, даже в виде комплиментов.</li>
+      <li>Не обсуждать диеты, калории и «вредную еду» при мне.</li>
+      <li>Есть вместе в спокойной обстановке, говорить за едой о другом.</li>
+      <li>Побыть рядом или заняться чем-то вместе после еды, если мне трудно.</li>
+      <li>Спрашивать, как мне помочь, а не следить и проверять без договорённости.</li>
+      <li>Помнить, что РПП — болезнь, а не упрямство или каприз.</li>
+    </ul>
+  </div>
+  <div class="box red"><b>Срочно 112 или 103</b>, если я потерял(а) сознание, жалуюсь на боль в груди или перебои в сердце, у меня судороги, спутанность или рвота с кровью.</div>
+  <div class="field"><label>Мне особенно помогает</label><textarea></textarea></div>
+  <div class="field"><label>Мне особенно мешает</label><textarea></textarea></div>
+  <div class="field"><label>Если ты заметишь, что мне хуже, сделай так</label><textarea></textarea></div>
+</section>
+
+<!-- 19 -->
+<section class="num page">
+  <h2>План поддержания результата</h2>
+  <p>Срыв — это один эпизод, а не возвращение болезни. Рецидив начинается, когда после срыва человек снова садится на строгие правила. План нужен, чтобы срыв оставался срывом.</p>
+  <h3>Мои ранние сигналы</h3>
+  <div class="checks" id="early"></div>
+  <div class="field"><label>Ещё мои сигналы</label><textarea></textarea></div>
+  <h3>Что я делаю, если заметил(а) сигналы</h3>
+  <ol>
+    <li>Возвращаюсь к дневнику питания на 1–2 недели.</li>
+    <li>Возвращаюсь к регулярному питанию по плану из раздела 7.</li>
+    <li>Разбираю, что запустило сигналы, по разделу 10.</li>
+    <li>Говорю близкому человеку.</li>
+    <li>Если за 2 недели не стало лучше, записываюсь к врачу.</li>
+  </ol>
+  <div class="field"><label>Трудные ситуации впереди (праздники, переезд, сессия, отпуск, диета у кого-то рядом) и мой план на них</label><textarea></textarea></div>
+  <div class="field"><label>Что я узнал(а) о себе за время терапии</label><textarea></textarea></div>
+  <div class="field"><label>Что я хочу сказать себе на случай трудного дня</label><textarea></textarea></div>
+</section>
+
+<!-- 20 -->
+<section class="num">
+  <h2>Разбор недели к сессии</h2>
+  <div class="cards" id="weeks"></div>
+  <button class="no-print" onclick="addCard(this)">+ неделя</button>
+</section>
+
+<footer>
+  <p>РПП: рабочая тетрадь. Толкачев Павел @psymozg</p>
+  <p>При составлении использованы: Fairburn C. G. Cognitive Behavior Therapy and Eating Disorders (2008); Fairburn C. G. Overcoming Binge Eating, 2nd ed. (2013); Waller G. et al. Cognitive-Behavioral Therapy for Eating Disorders: A Comprehensive Treatment Guide (2007) и протокол CBT-T (2019); NICE NG69 (2017/2020); RCPsych, Medical Emergencies in Eating Disorders (2022); Tchanturia K. et al., PEACE Pathway (2020–2025); Keys A. et al. The Biology of Human Starvation (1950).</p>
+</footer>
+</div>
+
+<script>
+const DOCNAME = 'РПП - рабочая тетрадь';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const T = '<textarea></textarea>', I = '<input type="text">', C = '<input type="checkbox">';
+
+const L = {
+  signs: ['Я оцениваю себя в основном по фигуре, весу или тому, насколько контролирую еду', 'У меня есть строгие правила про еду', 'Я подолгу не ем, а потом переедаю', 'При переедании я теряю контроль и не могу остановиться', 'После еды вызываю рвоту, пью слабительные или мочегонные', 'Тренируюсь, чтобы «отработать» еду', 'Много думаю о еде, калориях, фигуре', 'Часто проверяю тело: зеркало, щипаю, меряю, взвешиваюсь', 'Избегаю смотреть на себя, взвешиваться, носить облегающее', 'Чувствую себя толстым(-ой), когда плохо', 'Ем тайно или стыжусь есть при других', 'Есть продукты, которые я не ем никогда'],
+  alts: ['Выйти из кухни или из дома, прогуляться', 'Позвонить или написать кому-то', 'Принять душ', 'Занять руки: рисовать, вязать, собрать что-то', 'Посмотреть серию или видео в другой комнате', 'Сделать дело, которое давно откладывал(а)', 'Написать в тетради, что сейчас чувствую', 'Поиграть с питомцем', 'Медленно подышать: выдох длиннее вдоха'],
+  checking: ['Смотрю в зеркало на «проблемные» места', 'Щипаю, трогаю живот, бёдра, руки', 'Проверяю, сходятся ли пальцы вокруг запястья', 'Меряю сантиметром', 'Проверяю, как сидит одежда', 'Взвешиваюсь чаще раза в неделю', 'Сравниваю себя с другими', 'Фотографирую себя, чтобы проверить'],
+  avoid: ['Не смотрю в зеркало', 'Ношу мешковатую одежду', 'Не взвешиваюсь совсем', 'Избегаю пляжа, бассейна, примерочных', 'Не даю себя фотографировать', 'Избегаю близости и прикосновений'],
+  skills: ['Назвать чувство словами: «мне сейчас тревожно»', 'Отложить решение на 20 минут', 'Медленно подышать несколько минут', 'Подвигаться спокойно: пройтись, растянуться', 'Поговорить с кем-то', 'Записать мысли на бумагу', 'Сделать что-то приятное и безопасное', 'Сменить обстановку'],
+  intero: ['Урчит в животе', 'Слабость, трудно сосредоточиться', 'Раздражаюсь без причины', 'Болит голова', 'Начинаю много думать о еде', 'Сытость: тяжесть или тепло в животе', 'Не замечаю голода совсем, понимаю по времени'],
+  adhd: ['Будильники на каждый приём пищи', 'Еда, которую не нужно готовить, всегда под рукой', 'Перекус в сумке', 'План еды на день с вечера', 'Короткий дневник в телефоне вместо длинного', 'Замечаю, когда забыл(а) поесть, а потом переедаю'],
+  early: ['Снова считаю калории', 'Пропускаю приёмы пищи', 'Чаще смотрю в зеркало и взвешиваюсь', 'Снова избегаю определённых продуктов', 'Больше думаю о фигуре', 'Появились переедания', 'Тренируюсь, чтобы «отработать» еду', 'Отказываюсь от встреч, где есть еда']
+};
+
+function checks(id) {
+  const el = document.getElementById(id);
+  if (!el || el.children.length) return;
+  el.innerHTML = L[id].map(t => '<label><input type="checkbox"><span>' + esc(t) + '</span></label>').join('');
+}
+function rows(id, n, cells) {
+  const tb = document.getElementById(id);
+  if (!tb || tb.children.length) return;
+  let h = '';
+  for (let i = 0; i < n; i++) h += '<tr>' + cells.map(c => '<td' + (c === 'N' ? ' class="n"' : '') + '>' + (c === 'N' ? '' : (typeof c === 'function' ? c(i) : c)) + '</td>').join('') + '</tr>';
+  tb.innerHTML = h;
+}
+function clearIn(el) {
+  el.querySelectorAll('input').forEach(i => {
+    if (i.type === 'checkbox') { i.checked = false; i.removeAttribute('checked'); }
+    else { i.value = ''; i.removeAttribute('value'); }
+  });
+  el.querySelectorAll('textarea').forEach(t => { t.value = ''; t.textContent = ''; t.style.height = ''; });
+}
+function addRow(btn) {
+  const tb = btn.closest('.tblock').querySelector('tbody');
+  const r = tb.lastElementChild.cloneNode(true);
+  clearIn(r); tb.appendChild(r); refresh(); autosave();
+}
+function addCard(btn) {
+  const box = btn.previousElementSibling;
+  const c = box.lastElementChild.cloneNode(true);
+  clearIn(c); box.appendChild(c); refresh(); autosave();
+}
+function cards(id, n, html) {
+  const box = document.getElementById(id);
+  if (!box || box.children.length) return;
+  box.innerHTML = Array.from({ length: n }, () => html).join('');
+}
+function qa(pairs) {
+  return '<table>' + pairs.map(p => '<tr><td style="width:42%">' + p[0] + '</td><td>' + (p[1] || T) + '</td></tr>').join('') + '</table>';
+}
+
+function build() {
+  const toc = document.getElementById('toc');
+  document.querySelectorAll('section.num').forEach((s, i) => {
+    s.id = 's' + (i + 1);
+    if (toc && toc.children.length < i + 1) toc.insertAdjacentHTML('beforeend', '<li><a href="#s' + (i + 1) + '">' + esc(s.querySelector('h2').textContent.trim()) + '</a></li>');
+  });
+  Object.keys(L).forEach(checks);
+
+  const dayRow = [I, T, I, '<input type="text" class="tiny">', '<input type="text" class="tiny">', T];
+  const dayRows = Array.from({ length: 8 }, () => '<tr>' + dayRow.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('');
+  cards('days', 7, '<div class="card"><h3 class="ctitle" data-label="День"></h3><div class="field inline"><label>Дата</label><input type="text"></div><div class="tblock scroll"><table class="wide"><thead><tr><th style="width:10%">Время</th><th style="width:30%">Что я съел(а) и выпил(а)</th><th style="width:12%">Где</th><th style="width:6%">*</th><th style="width:8%">Р / С / У</th><th>Ситуация, мысли, чувства</th></tr></thead><tbody>' + dayRows + '</tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div></div>');
+
+  rows('w-body', 12, ['N', I, '<input type="text" inputmode="decimal">', T, T]);
+  rows('urge-body', 6, [I, T, I, T, I]);
+  rows('check-body', 6, [I, T, T, T]);
+  rows('fat-body', 5, [I, T, T, T]);
+  rows('rules-body', 5, [T, T, I]);
+  rows('ladder-body', 8, [T, I, C]);
+  rows('facts-body', 7, [I, T]);
+  const spheres = ['Фигура и вес', 'Контроль над едой', 'Работа или учёба', 'Отношения, семья', 'Друзья', 'Увлечения', 'Другое'];
+  rows('pie-now-body', 7, [i => '<input type="text" value="' + esc(spheres[i]) + '">', '<input type="text" inputmode="numeric">']);
+  rows('pie-want-body', 7, [i => '<input type="text" value="' + esc(spheres[i]) + '">', '<input type="text" inputmode="numeric">']);
+
+  cards('problems', 2, '<div class="card"><h3 class="ctitle" data-label="Проблема"></h3>' + qa([
+    ['<b>1. Опишите проблему</b> конкретно: что, где, когда'], ['<b>2. Варианты решения</b>: как можно больше, даже странные'], ['<b>3. Плюсы и минусы</b> каждого варианта'], ['<b>4. Что выбираю</b>'], ['<b>5. План</b>: шаги, когда начну'], ['<b>6. Как прошло</b> (заполнить позже)']]) + '</div>');
+
+  cards('exps', 3, '<div class="card"><h3 class="ctitle" data-label="Эксперимент"></h3>' + qa([
+    ['Продукт и ситуация'], ['Чего я боюсь'], ['Насколько верю в это до, %', I], ['Что было на самом деле'], ['Насколько верю теперь, %', I], ['Вывод и следующий шаг']]) + '</div>');
+
+  cards('chains', 2, '<div class="card"><h3 class="ctitle" data-label="Эпизод"></h3>' + qa([
+    ['<b>Событие.</b> Что случилось?'], ['<b>Чувства.</b> Что я почувствовал(а), где в теле?'], ['<b>Мысли.</b> Что я себе сказал(а)?'], ['<b>Что сделал(а) с едой</b>'], ['<b>Сразу после.</b> Что стало легче?'], ['<b>Позже.</b> Чего это стоило?'], ['<b>Что можно сделать в следующий раз</b>']]) + '</div>');
+
+  cards('weeks', 1, '<div class="card"><h3 class="ctitle" data-label="Неделя"></h3><div class="field inline"><label>Даты</label><input type="text"></div><table><tr><th style="width:60%">Сколько раз за неделю</th><th>Число</th></tr><tr><td>Переедания</td><td>' + I + '</td></tr><tr><td>Рвота</td><td>' + I + '</td></tr><tr><td>Слабительные или мочегонные</td><td>' + I + '</td></tr><tr><td>Упражнения, чтобы «сжечь» еду</td><td>' + I + '</td></tr><tr><td>Дней, когда ел(а) по плану, из 7</td><td>' + I + '</td></tr></table>' + qa([
+    ['Что получилось на этой неделе'], ['Что было трудно'], ['Что я хочу обсудить на сессии'], ['Один шаг на следующую неделю']]) + '</div>');
+  refresh();
+}
+
+function refresh() {
+  document.querySelectorAll('.cards').forEach(box => [...box.children].forEach((c, i) => {
+    const t = c.querySelector('.ctitle'); if (t) t.textContent = t.dataset.label + ' ' + (i + 1);
+  }));
+  document.querySelectorAll('tbody[data-num]').forEach(tb => [...tb.children].forEach((tr, i) => {
+    const td = tr.querySelector('td.n'); if (td) td.textContent = i + 1;
+  }));
+  drawWeight(); drawPie('pie-now'); drawPie('pie-want');
+  document.querySelectorAll('textarea').forEach(fit);
+}
+function fit(t) { if (!t.value) { t.style.height = ''; return; } t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+const num = v => parseFloat(String(v).replace(',', '.').replace(/[^0-9.\-]/g, ''));
+
+function drawWeight() {
+  const el = document.getElementById('w-chart'); if (!el) return;
+  const pts = [];
+  document.querySelectorAll('#w-body tr').forEach((tr, i) => {
+    const inp = tr.querySelectorAll('input')[1]; const v = inp ? num(inp.value) : NaN;
+    if (!isNaN(v) && v > 0) pts.push([i + 1, v]);
+  });
+  if (pts.length < 2) { el.innerHTML = '<p class="hint">График появится, когда будет хотя бы две записи веса.</p>'; return; }
+  const W = 600, H = 220, l = 46, r = 16, t = 14, b = 30;
+  const n = document.querySelectorAll('#w-body tr').length;
+  const lo = Math.floor(Math.min(...pts.map(p => p[1])) - 1), hi = Math.ceil(Math.max(...pts.map(p => p[1])) + 1);
+  const X = i => l + (i - 1) / Math.max(n - 1, 1) * (W - l - r), Y = v => t + (hi - v) / (hi - lo) * (H - t - b);
+  let g = '';
+  const step = Math.max(1, Math.ceil((hi - lo) / 5));
+  for (let v = lo; v <= hi; v += step) g += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="grid"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+  const ev = n > 10 ? 2 : 1;
+  for (let i = 1; i <= n; i += ev) g += '<text x="' + X(i) + '" y="' + (H - 10) + '" text-anchor="middle">' + i + '</text>';
+  const line = pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
+  const dots = pts.map(p => '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="4"/>').join('');
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="График веса по неделям">' + g + '<polyline points="' + line + '" class="wl"/>' + dots + '</svg><p class="hint">По горизонтали номер взвешивания, по вертикали вес в килограммах.</p>';
+}
+const PAL = ['#c0607a', '#d4914a', '#3d7a6e', '#4a86b5', '#8a6bb5', '#b89422', '#7d8b88', '#5aa58f', '#a3655a'];
+function drawPie(id) {
+  const el = document.getElementById(id); if (!el) return;
+  const items = [];
+  document.querySelectorAll('#' + id + '-body tr').forEach(tr => {
+    const ins = tr.querySelectorAll('input'); const v = num(ins[1] && ins[1].value);
+    if (!isNaN(v) && v > 0) items.push([ins[0].value || '—', v]);
+  });
+  const sum = items.reduce((a, b) => a + b[1], 0);
+  if (!sum) { el.innerHTML = '<p class="hint">Впишите проценты, и здесь появится круг.</p>'; return; }
+  let a = -Math.PI / 2, s = '';
+  items.forEach((it, i) => {
+    const f = it[1] / sum, a2 = a + f * 2 * Math.PI, c = PAL[i % PAL.length];
+    if (f >= 0.999) s += '<circle cx="100" cy="100" r="90" fill="' + c + '"/>';
+    else s += '<path d="M100 100 L' + (100 + 90 * Math.cos(a)).toFixed(2) + ' ' + (100 + 90 * Math.sin(a)).toFixed(2) + ' A90 90 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + (100 + 90 * Math.cos(a2)).toFixed(2) + ' ' + (100 + 90 * Math.sin(a2)).toFixed(2) + ' Z" fill="' + c + '"/>';
+    a = a2;
+  });
+  const leg = items.map((it, i) => '<li><i style="background:' + PAL[i % PAL.length] + '"></i>' + esc(it[0]) + ' — ' + Math.round(it[1] / sum * 100) + '%</li>').join('');
+  el.innerHTML = '<svg viewBox="0 0 200 200" role="img" aria-label="Круг самооценки">' + s + '</svg><ul class="legend">' + leg + '</ul>' + (Math.round(sum) !== 100 ? '<p class="hint">Сейчас в сумме ' + Math.round(sum) + '%. Круг считает доли от этой суммы.</p>' : '');
+}
+
+/* сохранение */
+function freeze() {
+  document.querySelectorAll('input').forEach(i => {
+    if (i.type === 'checkbox') { if (i.checked) i.setAttribute('checked', ''); else i.removeAttribute('checked'); }
+    else i.setAttribute('value', i.value);
+  });
+  document.querySelectorAll('textarea').forEach(t => { t.textContent = t.value; });
+}
+let DOCID = document.body.dataset.docid || 'new';
+const key = () => 'rpp-wb-' + DOCID;
+function fileName() {
+  const n = (document.getElementById('pname') || {}).value || '';
+  const clean = n.trim().replace(/[^\p{L}\p{N} ._-]/gu, '');
+  return DOCNAME + (clean ? ' - ' + clean : '') + '.html';
+}
+function saveFilled() {
+  if (DOCID === 'new') { DOCID = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); document.body.dataset.docid = DOCID; }
+  document.getElementById('restore').hidden = true;
+  freeze();
+  document.body.dataset.saved = String(Date.now());
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = fileName();
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  try { localStorage.removeItem(key()); } catch (e) {}
+}
+let timer = null;
+function autosave() {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    try { freeze(); localStorage.setItem(key(), JSON.stringify({ t: Date.now(), html: document.querySelector('.wrap').innerHTML })); } catch (e) {}
+  }, 1500);
+}
+function checkDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(key()) || 'null');
+    const saved = Number(document.body.dataset.saved || 0);
+    if (d && d.t > saved) {
+      document.getElementById('restore-time').textContent = 'от ' + new Date(d.t).toLocaleString('ru-RU');
+      document.getElementById('restore').hidden = false;
+    }
+  } catch (e) {}
+}
+function restoreDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(key()));
+    document.querySelector('.wrap').innerHTML = d.html;
+    document.getElementById('restore').hidden = true;
+    refresh();
+  } catch (e) {}
+}
+function dropDraft() { try { localStorage.removeItem(key()); } catch (e) {} document.getElementById('restore').hidden = true; }
+
+document.addEventListener('input', e => {
+  if (e.target.tagName === 'TEXTAREA') fit(e.target);
+  if (e.target.closest('#w-body')) drawWeight();
+  if (e.target.closest('#pie-now-body')) drawPie('pie-now');
+  if (e.target.closest('#pie-want-body')) drawPie('pie-want');
+  autosave();
+});
+document.addEventListener('change', e => { if (e.target.type === 'checkbox') autosave(); });
+window.addEventListener('beforeprint', () => document.querySelectorAll('textarea').forEach(fit));
+build();
+checkDraft();
+if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+
+</script>
+</body>
+</html>

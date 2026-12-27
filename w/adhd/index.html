@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знаю, но не делаю: рабочая тетрадь</title>
+<meta name="claude:search" content="Рабочая тетрадь для курса психотерапии СДВГ у взрослых, в том числе вместе с аутизмом: страница возврата после срыва, журнал «Где порвалось», цифры недели с графиком, двенадцать встреч, четыре добавочные страницы при РАС, таймер, угадать и засечь время, листы «Факт и приговор», год после курса и страница для близкого. В режиме врача меняются тексты, пункты, таблицы и разделы. adult ADHD CBT workbook, AuDHD.">
+<style data-own>:root{color-scheme:light;--ink:#22313a;--muted:#5b6a72;--line:#cfd8dc;--bg:#faf9f6;--accent:#5b4f9e;--soft:#ecebf6;--yellow:#fbf3d9;--red:#fbeadf;--alarm:#b0531b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:10px 14px 60px}
+.shell{position:sticky;top:0;z-index:7;background:rgba(251,250,247,.97);border-bottom:1px solid var(--line)}
+.shell .in{max-width:880px;margin:0 auto;padding:0 14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 0}
+.docbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 9px;padding:6px 10px;background:#fbf3e2;border:1px solid #ecd9ad;border-radius:12px}
+.docbar .lbl{font-size:.85rem;font-weight:600;color:#7a5a12;margin-right:2px}
+.docbar button{padding:6px 12px}
+.docbar button:disabled{opacity:.45;cursor:default}
+body[data-mode=doctor] .docbar{display:flex}
+body[data-mode=doctor] .only-client{display:none}
+.only-doc{display:none}
+body[data-mode=doctor] .only-doc{display:inline}
+body.editing #b-edit{background:var(--accent);border-color:var(--accent);color:#fff}
+button,select{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+select{max-width:220px;padding:8px 10px}
+button:hover{background:#f1f5f7}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#4a4088}
+button.small{font-size:.85rem;padding:6px 11px;margin-top:6px}
+.hint{color:var(--muted);font-size:.9rem}
+header.top{margin:8px 0 10px}
+h1{font-size:1.9rem;margin:6px 0 4px;line-height:1.2}
+.sub{color:var(--muted);margin:0 0 14px}
+h2{font-size:1.35rem;margin:0 0 8px;line-height:1.3}
+h3{font-size:1.08rem;margin:22px 0 8px}
+h4{font-size:.98rem;margin:14px 0 4px}
+section{scroll-margin-top:70px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:16px 0}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:2px 10px;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.badge.t{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.smeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 10px;font-size:.92rem;color:var(--muted)}
+.smeta input[type=text]{width:130px}
+.smeta label{display:flex;gap:6px;align-items:center}
+.smeta button{margin-top:0}
+.lead{font-size:1.06rem;margin:0 0 10px}
+a{color:var(--accent)}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 16px}
+.field{margin:10px 0}
+.field label,.step label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.grid2 .field,.grid3 .field{margin:4px 0}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:.97rem;background:#fcfdfd;color:var(--ink)}
+textarea{min-height:2.7em;resize:vertical;overflow:hidden;display:block}
+textarea:focus,input:focus,select:focus{outline:2px solid #9cc2d2;border-color:var(--accent)}
+input.tiny{text-align:center;padding:7px 4px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:none;margin:2px 0 0}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+th{background:#f0f4f6;font-size:.86rem;font-weight:600;line-height:1.3}
+td{font-size:.95rem}
+.nb{white-space:nowrap}
+td.n{text-align:center;color:var(--muted)}
+td.c{text-align:center}
+table.week td,table.week th{text-align:center;padding:5px 2px}
+.scroll{overflow-x:auto}
+table.example td{color:var(--muted);font-size:.92rem;background:#fafbfa}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.checks.one{grid-template-columns:1fr}
+.checks label{display:flex;gap:9px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box.warn{background:var(--yellow)}
+.box.red{background:var(--red)}
+.box ul,.box ol{margin:6px 0}
+.box>p{margin:6px 0}
+.box>p:first-child{margin-top:0}
+.box>p:last-child,.thint>p{margin:0}
+.thint>textarea{margin-top:6px}
+.flow{margin:10px 0}
+.flow .step{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 12px;background:#fcfdfd;margin:6px 0}
+.flow .arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1.2}
+.card{border:1px dashed #b9c5cb;border-radius:12px;padding:10px 12px;margin:12px 0}
+.card h3{margin:2px 0 8px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ba>div{border-radius:10px;padding:8px 12px 10px;background:#f6f8f9}
+.ba>div+div{background:var(--soft)}
+.ba h4{margin:0 0 4px;color:var(--accent)}
+.ba .field{margin:8px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.home{border-top:2px solid var(--accent);margin-top:22px;padding-top:4px}
+.home h3{margin-top:12px;color:var(--accent)}
+.thint{border-left:4px solid var(--accent);background:#f6f8f9;border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;font-size:.97rem}
+.map{display:grid;gap:14px;margin:10px 0}
+.map h4{margin:0 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}
+.tile{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);text-decoration:none;font-size:.93rem;line-height:1.25;background:#fff}
+.tile b{flex:none;min-width:28px;height:28px;padding:0 5px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:.86rem}
+.tile.ok{border-color:var(--accent);background:var(--soft)}
+.tile.ok b{background:var(--accent);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem}
+.links a{color:var(--accent)}
+.circle svg{width:100%;max-width:420px;display:block;margin:8px auto}
+.circle text{font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;color:var(--muted);margin:6px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.summary table td{vertical-align:middle}
+.summary .big{font-size:1.06rem;margin:6px 0}
+.summary svg{display:block;width:100%;min-width:140px;max-width:240px;height:22px}
+.summary .nums{font-size:.84rem;color:var(--muted);white-space:nowrap}
+.summary .low{font-weight:600}
+.flag{display:inline-block;background:var(--yellow);border-radius:6px;padding:1px 7px;font-size:.84rem;margin-top:2px}
+.chart svg{width:100%;max-width:640px;display:block;margin:6px auto}
+.chart text{font-family:inherit;font-size:14px;fill:var(--muted)}
+.memo{border:2px solid var(--accent);border-radius:14px;padding:12px 16px;margin:10px 0}
+.memo ol{margin:6px 0;font-size:1.05rem}
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+[hidden]{display:none!important}
+body[data-mode=doctor] section{scroll-margin-top:122px}
+/* свои варианты */
+.add{border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:9px;font-size:.88rem;padding:6px 12px;margin:6px 0 4px}
+.add:hover{background:var(--soft)}
+.checks label.own{align-items:center}
+.checks .own input[type=text]{flex:1;min-width:0;width:auto;margin:0}
+td.head .ot{width:calc(100% - 40px)}
+.x{border:0;background:none;color:#a33a2c;padding:6px 8px;font-size:.95rem;line-height:1;margin:0}
+.blank{display:none!important}
+.only-web{display:none}
+html.web .only-web{display:revert}
+html.web .no-web,html.web:not(.dl) .need-dl{display:none!important}
+#restore{margin:10px 0 4px}
+#restore p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media screen{[inert]{opacity:.35}}
+#note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 28px);background:#22313a;color:#fff;border-radius:10px;padding:10px 16px;font-size:.95rem;text-align:center}
+.pv,.print-only,.po,.po-i{display:none}
+@media screen and (max-width:640px){
+  .grid2,.grid3,.checks,.ba{grid-template-columns:1fr}
+  .toolbar .hint{display:none}
+  .toolbar button,.toolbar select{padding:8px 10px;font-size:.88rem}
+  .toolbar select{max-width:150px}
+  section{padding:16px 14px 12px}
+  .tiles{grid-template-columns:1fr 1fr}
+  textarea,input[type=text]{font-size:16px}
+  table.stack,table.stack tbody{display:block}
+  table.stack thead{display:none}
+  table.stack tr{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0;background:#fcfdfd}
+  table.stack td{display:block;border:0;padding:4px 0;text-align:left}
+  table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+  table.stack td.c{display:flex;gap:10px;align-items:center}
+  table.stack td.c::before{margin:0}
+  table.stack td.head{font-weight:600}
+  table.stack td.head::before{display:none}
+  table.stack td.q{display:inline-block;width:32%;margin-right:1%;vertical-align:bottom}
+  table.stack td.q3{display:inline-block;width:48%;margin-right:1%;vertical-align:bottom}
+  table.stack td.q2 input,table.stack td.q3 input{max-width:150px}
+  table.stack tr.extra{display:none}
+  .summary .wide{display:none}
+  .summary svg{max-width:none}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.4}
+  .no-print,.toolbar{display:none!important}
+  .wrap{max-width:none;padding:0}
+  section{border:none;padding:0;margin:0 0 12px;border-radius:0}
+  section.page{break-before:page}
+  h2,h3,h4{break-after:avoid}
+  h3{margin:14px 0 6px}
+  .card,tr,.step,.box,.thint,.memo,.circle{break-inside:avoid}
+  .card{margin:8px 0;padding:8px 12px}
+  .field{margin:7px 0}
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:7px;counter-reset:st}
+  .flow .arrow{display:none}
+  .flow .step{margin:0;padding:6px 10px;counter-increment:st}
+  .flow .step label::before{content:counter(st) ". "}
+  .circle svg{max-width:330px;margin:0 auto}
+  .tiles{grid-template-columns:repeat(6,1fr);gap:6px}
+  .tile{padding:5px 6px;font-size:8.6pt;gap:5px}
+  .tile b{min-width:22px;height:22px;font-size:8.5pt}
+  .memo{margin:6px 0;padding:6px 14px}
+  .memo ol{font-size:10.5pt}
+  .memo li{margin:3px 0}
+  textarea,input[type=text]{border:none;border-bottom:1px solid #87949b;border-radius:0;background:transparent;resize:none;font-size:10pt;padding:3px 2px}
+  textarea{min-height:3em;height:auto}
+  td textarea,td input[type=text]{border-bottom:none}
+  table{width:calc(100% - 1px)}
+  .sheet textarea{min-height:2.7em}
+  .home{break-inside:avoid}
+  .print-only{display:block;color:var(--muted);font-size:8.6pt;border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+  footer{display:none}
+  .po{display:list-item}
+  .po-i{display:inline}
+  #spare h2{font-size:12pt;margin:0}
+  .pvh{display:none!important}
+  .pv{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt;padding:3px 2px;border-bottom:1px solid #87949b}
+  td .pv{border-bottom:none}
+  .smeta input[type=text]{width:90px}
+  .scroll{overflow:visible}
+  .badge,.box,.thint,.ba>div,.ba>div+div,th,.tile b,.tile.ok,.flag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  ::placeholder{color:transparent}
+  body.one .wrap>*:not(.only){display:none!important}
+  body.one section.page{break-before:auto}
+}
+
+@media screen{[data-mirror]:empty::before{content:attr(data-e);color:#6f7f88;font-weight:400;font-style:italic}}
+
+/* ---------- режим врача ---------- */
+#menu{position:fixed;inset:0;z-index:20;background:rgba(36,48,46,.4);display:flex;align-items:center;justify-content:center;padding:14px}
+#menu .pn{background:#fff;border-radius:16px;width:min(480px,100%);max-height:88vh;overflow:auto;padding:18px;display:grid;gap:8px}
+#menu .pn>button{text-align:left;padding:11px 14px}
+#menu input{width:100%}
+#menu small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35;margin-top:2px}
+.dng,#menu .dng b{color:#a33a2c}
+#ubar{position:absolute;z-index:6;display:flex;align-items:center;gap:2px;background:#22313a;color:#fff;border-radius:11px;padding:3px 5px;box-shadow:0 6px 20px rgba(36,48,46,.28);font-size:.86rem;white-space:nowrap}
+#ubar span{padding:0 6px;opacity:.75}
+#ubar button{border:0;background:transparent;color:#fff;min-width:36px;height:36px;padding:0 8px;font-size:.9rem;border-radius:8px}
+#ubar button:hover{background:rgba(255,255,255,.14)}
+@media screen{
+  body.editing .wrap input,body.editing .wrap textarea{pointer-events:none;opacity:.5}
+  body.editing [contenteditable]{background:#fffaf0;box-shadow:0 0 0 1px #eadfc2;border-radius:4px;cursor:text;min-width:2em;min-height:1.3em}
+  body.editing [contenteditable]:hover{box-shadow:0 0 0 1px #c9a74a}
+  body.editing [contenteditable]:focus{outline:none;background:#fff;box-shadow:0 0 0 2px var(--accent)}
+  body.editing .badge[contenteditable]{color:var(--ink)}
+  body.editing .wrap button.no-print:not(.ui):not(.add):not(.x):not([onclick^=addRow]):not([onclick^=addCard]){display:none}
+  body.editing .circle text{cursor:pointer}
+  .sel{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+  .secbar{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .secbar button{padding:6px 10px;font-size:.86rem}
+}
+@media screen and (max-width:640px){
+  .docbar{padding:6px 8px;gap:6px}
+  .docbar .lbl{display:none}
+  .docbar button{flex:1;padding:7px 8px;font-size:.88rem}
+  #menu{align-items:flex-end;padding:0}
+  #menu .pn{border-radius:16px 16px 0 0;width:100%}
+  body.editing table.stack thead{display:block}
+  body.editing table.stack thead tr{display:flex;flex-wrap:wrap;gap:8px;border-style:dashed}
+  body.editing table.stack th{display:block;width:auto!important;border:0}
+}
+@media print{
+  .checks .blank{display:flex!important}
+  tbody.blank{display:table-row-group!important}
+  tbody.blank td{height:26px}
+  .summary .hint,.chart .hint{display:none}
+  .blank span{flex:1;border-bottom:1px solid #87949b;min-height:1.5em}
+  .checks:has(.own) .blank{display:none!important}
+}
+
+/* ---------- эта тетрадь: план, карточка, волны ---------- */
+button.plan{background:var(--alarm);border-color:var(--alarm);color:#fff;font-weight:600}
+button.plan:hover{background:#97301f}
+#mine{max-width:880px;margin:0 auto;padding:8px 14px 0;font-size:.9rem;color:var(--muted)}
+#mine p{margin:0}
+.lnk{border:0;background:none;color:var(--accent);text-decoration:underline;padding:6px 2px;font-size:inherit}
+.lnk:hover{background:none}
+#now{margin:0 0 14px;border:1px solid #efc3bc}
+#now h3{margin:0 0 6px;color:var(--alarm);font-size:1.18rem}
+#now ol{margin:4px 0}
+#now a{color:var(--alarm);font-weight:600;white-space:nowrap}
+.sos{margin:0 0 12px;font-size:.92rem;color:var(--muted)}
+.sos a{color:var(--alarm);font-weight:600}
+.pstep{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:14px 0 10px}
+.pstep:first-of-type{border-top:0}
+.pstep .no{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.05rem}
+.pstep h3{margin:4px 0 2px}
+.pstep .hint{margin:0 0 6px}
+.pstep .field{margin:6px 0}
+.half{max-width:190px}
+.pcard{border:2px solid var(--alarm);border-radius:18px;padding:16px 18px;max-width:420px;margin:12px auto;background:#fff}
+.pcard h4{margin:0 0 6px;font-size:1.15rem}
+.pcard ol{margin:0;padding-left:24px;font-size:1.06rem}
+.pcard li{margin:7px 0;overflow-wrap:anywhere}
+.pcard [data-mirror]{font-weight:600}
+.pcard .hold{margin:10px 0 0}
+.pcard .alarm{margin:0 0 12px;background:var(--alarm);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700;font-size:1.12rem;text-align:center}
+.pcard a{color:inherit;white-space:nowrap}
+.pcard .alarm a{color:#fff}
+.pcard .hold:has([data-mirror]:empty){display:none}
+.stop a{color:var(--alarm)}
+.memo.out{border-color:var(--accent);background:var(--soft)}
+.po-b{display:none}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+a[href^='tel:']{white-space:nowrap}
+@media screen and (max-width:640px){.wide-only{display:none}.tiles{grid-template-columns:1fr}#scales table.stack td.q{width:23.5%}#scales table.stack tr{padding:6px 10px;margin:7px 0}}
+@media print{
+  .po-b{display:block}
+  .sos{display:none}
+  .field,.grid2,.grid3{break-inside:avoid}
+  .long textarea{min-height:14em}
+  .sw:has(.summary>.hint:only-child){display:none}
+  #plan>.intro{display:none}
+  .stop{padding:6px 10px;margin:4px 0 6px}
+  .pstep{break-inside:avoid;padding:5px 0 3px;grid-template-columns:24px minmax(0,1fr);gap:8px}
+  .pstep .no{width:22px;height:22px;font-size:9.5pt}
+  .pstep h3{display:inline;margin:0 8px 0 0}
+  .pstep .hint{display:inline;margin:0;font-size:9pt}
+  .pstep .field{margin:2px 0}
+  .pstep input[type=text],.pstep .pv{padding:2px 2px 1px}
+  .pstep table{margin:4px 0 2px}
+  .pstep th{padding:2px 6px;font-size:8.5pt}
+  .pstep td{padding:3px 6px}
+  .pcard{break-inside:avoid;max-width:320px;padding:10px 14px;margin:8px 0}
+  .pcard ol{font-size:10pt}
+  .pcard li{margin:3px 0}
+  .pcard .alarm,.pstep .no,#now{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pcard [data-mirror]:empty{display:inline-block;min-width:110px;border-bottom:1px solid #87949b}
+  .tiles{grid-template-columns:repeat(5,1fr)}
+}
+
+/* ---------- добавлено: страницы для РАС, отметка в одно касание, таймер ---------- */
+.wrap:not([data-tracks~=ras]) [data-track=ras]{display:none!important}
+.chips{min-width:0}
+.chips label{display:inline-flex;gap:6px;align-items:center;margin:2px 10px 2px 0;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.pickbox{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0;background:#fff;cursor:pointer}
+.pickbox span{line-height:1.4}
+.tm{padding:0 0 10px}
+.tmrow{display:flex;gap:14px;align-items:center}
+.tmrow b{font-size:1.7rem;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.tmbar{flex:1;height:16px;border-radius:8px;background:#e6eaec;overflow:hidden}
+.tmbar i{display:block;height:100%;width:100%;background:var(--accent);border-radius:8px}
+.tm .btns{margin-top:8px}
+.tm .btns button{padding:7px 12px;font-size:.9rem}
+#b-tm{font-variant-numeric:tabular-nums}
+#b-tm.done{background:var(--alarm);border-color:var(--alarm);color:#fff}
+.hbar{display:block;height:12px;border-radius:6px;background:var(--accent);min-width:3px}
+.summary td.w{width:46%}
+.hours td.head{width:62%}
+.out{font-weight:600}
+.long textarea{min-height:7em}
+.circle.wide svg{max-width:470px}
+@media screen and (max-width:640px){
+  table.stack td.chips label{margin:4px 14px 4px 0}
+  .summary table.keep,.summary table.keep tbody{display:table;width:100%}
+  .summary table.keep tbody{display:table-row-group}
+  .summary table.keep tr{display:table-row}
+  .summary table.keep td{display:table-cell;padding:5px 4px;border-bottom:1px solid var(--line)}
+}
+@media print{
+  .hbar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pickbox{display:none}
+  .chips label{margin-right:8px;font-size:9pt}
+  .wrap p{margin:5px 0}
+  .wrap .lead{margin:2px 0 6px}
+  .wrap h3{margin:11px 0 4px}
+  .wrap .checks label{padding:2px 0}
+  .smeta{margin:2px 0 4px}
+  .memo.out{margin:8px 0}
+  .home{margin-top:12px}
+  .home h3{margin-top:6px}
+  .wrap .pstep h3{margin:0 8px 0 0}
+  .wrap .pstep .hint{margin:0}
+}
+</style>
+</head>
+<body data-mode="doctor" data-docid="v1s">
+<div class="shell no-print" data-own><div class="in">
+<div id="restore" class="box warn" hidden>
+  <p><b>В этом браузере остались записи.</b> Последние: <span id="restore-time"></span>. Вернуть их сюда или стереть и начать чистую тетрадь?</p>
+  <div class="btns"><button class="primary" onclick="restoreDraft()">Вернуть</button> <button onclick="dropDraft(this)">Стереть</button></div>
+</div>
+<div class="toolbar">
+  <button class="plan" onclick="goPlan()">Сорвалось</button>
+  <button id="b-tm" onclick="tmToggle()">Таймер</button>
+  <button class="primary need-dl" onclick="saveFilled()">Сохранить</button>
+  <button class="no-web wide-only" onclick="window.print()">Печать</button>
+  <select id="jump" class="no-print" onchange="jump(this)" aria-label="Перейти к разделу"><option value="">Перейти к…</option></select>
+</div>
+<div class="tm" id="tm" hidden>
+  <div class="tmrow"><b id="tm-left">0:00</b><div class="tmbar"><i></i></div></div>
+  <div class="btns"><button onclick="tmGo(2)">2 мин</button><button onclick="tmGo(5)">5</button><button onclick="tmGo(10)">10</button><button onclick="tmGo(15)">15</button><button onclick="tmGo(25)">25</button><button id="tm-p" onclick="tmPause()" disabled>Пауза</button><button onclick="tmStop()">Стоп</button></div>
+</div>
+<div class="docbar" id="docbar">
+  <span class="lbl">Режим врача</span>
+  <button id="b-edit" onclick="toggleEdit()">Редактировать</button>
+  <button id="b-undo" onclick="undoLast()" disabled>Отменить</button>
+  <button onclick="openFile()">Файл</button>
+</div>
+</div></div>
+<div id="mine" class="no-print" data-own hidden><p>Здесь ваши записи, последние: <span id="mine-time"></span>. <button class="lnk" onclick="eraseAll(this)">Стереть с этого устройства</button></p></div>
+<div class="wrap" data-own>
+<header class="top">
+  <h1>Знаю, но не делаю: рабочая тетрадь</h1>
+  <p class="sub">Двенадцать встреч с терапевтом и год после. Для взрослых с СДВГ, в том числе вместе с аутизмом</p>
+  <div class="box red" id="now">
+    <h3>Сорвалось и всё заброшено</h3>
+    <ol>
+      <li>Откройте свой список.</li>
+      <li>Вычеркните то, что уже никому не нужно.</li>
+      <li>Выберите одно дело и сделайте две минуты. Остальное подождёт.</li>
+    </ol>
+    <p>Подробнее на странице <a href="#plan">«Вернуться за пятнадцать минут»</a>. Туда же ведёт кнопка «Сорвалось» вверху.</p>
+  </div>
+  <div class="grid2"><div class="field"><label>Имя или инициалы</label><input type="text" id="pname"></div><div class="field"><label>Дата начала</label><input type="text"></div><div class="field"><label>Мой терапевт и как с ним связаться</label><input type="text" data-src="th" data-keep></div><div class="field"><label>Дни и время встреч</label><input type="text"></div></div>
+  <label class="pickbox"><input type="checkbox" data-pick="ras"><span><b>У меня ещё и аутизм, или мы это проверяем.</b> Поставьте галочку, и появятся четыре добавочные страницы и подсказки.</span></label>
+</header>
+<section class="" id="intro"><h2>Карта курса</h2>
+<p>Дальше идём, когда получилось то, что было до этого. Нужна ещё одна встреча на ту же тему? При СДВГ это обычный ход.</p>
+<div class="map"><div><h4>Вынести наружу</h4><div class="tiles" data-stage="1"></div></div><div><h4>Начать и довести</h4><div class="tiles" data-stage="2"></div></div><div><h4>Вернуться</h4><div class="tiles" data-stage="3"></div></div></div>
+<p class="links no-print"><a href="#plan">Вернуться за пятнадцать минут</a><a href="#log">Где порвалось</a><a href="#scales">Цифры недели</a><a href="#boost">Год после курса</a><a href="#family">Страница для близкого</a><a href="#spare">Чистые листы</a></p>
+<div class="print-only"></div>
+</section>
+<section class="page" id="plan" data-short="возврат"><h2>Вернуться за пятнадцать минут</h2>
+<div class="smeta"><button class="small no-print no-web" onclick="printOne(this)">Распечатать страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+<p class="intro">Страница на тот день, когда всё заброшено. Начинаем заполнять на второй встрече, дописываем на двенадцатой.</p>
+<div class="pstep"><b class="no">1</b><div><h3>Останавливаю суд</h3><p class="hint">Одна короткая фраза вместо «опять всё испортил». Например: «Сорвалось. Возвращаюсь».</p><div class="field"><input type="text" placeholder="Моя фраза возврата" data-src="ph"></div></div></div><div class="pstep"><b class="no">2</b><div><h3>Открываю одно место</h3><p class="hint">Там, где лежит мой список.</p><div class="field"><input type="text" placeholder="Где лежит мой список" data-src="place"></div></div></div><div class="pstep"><b class="no">3</b><div><h3>Вычёркиваю старое</h3><p class="hint">Пять минут по таймеру. Просрочено и никому не нужно, значит, вычёркиваю. Переписывать список заново не надо.</p></div></div><div class="pstep"><b class="no">4</b><div><h3>Выбираю одно дело</h3><p class="hint">Если непонятно, за что взяться, беру вот это. Дело должно быть лёгким и заметным.</p><div class="field"><input type="text" placeholder="Например: разобрать раковину" data-src="first"></div></div></div><div class="pstep"><b class="no">5</b><div><h3>Две минуты</h3><p class="hint">Таймер вверху страницы. Продолжать не обязательно.</p></div></div><div class="pstep"><b class="no">6</b><div><h3>Зову человека</h3><p class="hint">Объяснять ничего не нужно, хватит одного слова.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:30%">Кто</th><th style="width:32%">Телефон или чат</th><th>Что напишу</th></tr></thead><tbody><tr><td data-l="Кто"><input type="text" data-src="p1"></td><td data-l="Телефон или чат"><input type="text" data-src="t1"></td><td data-l="Что напишу"><input type="text" placeholder="вернулся, побудь на связи"></td></tr></tbody></table></div></div></div><div class="pstep"><b class="no">♥</b><div><h3>Остаётся насовсем</h3><p class="hint">Три опоры, без которых всё рассыпается. Их не бросаю даже в плохую неделю.</p><div class="field"><input type="text" placeholder="Например: один подъём" data-src="k1"></div><div class="field"><input type="text" data-src="k2"></div><div class="field"><input type="text" data-src="k3"></div></div></div>
+<h3>Карточка на телефон</h3>
+<p class="no-print">Заполняется сама. Сделайте снимок экрана и поставьте в избранное.</p>
+<p class="po-b">Вырежьте и повесьте там, где лежит список.</p>
+<div class="pcard" id="card"><h4>Сорвалось. Так бывает</h4><ol>
+<li>Говорю себе: <span data-mirror="ph" data-e="моя фраза"></span></li>
+<li>Открываю: <span data-mirror="place" data-e="где лежит список"></span></li>
+<li>Пять минут вычёркиваю старое</li>
+<li>Одно дело: <span data-mirror="first" data-e="лёгкое и заметное"></span></li>
+<li>Две минуты. Дальше можно не делать</li>
+<li>Не идёт: <span data-mirror="p1" data-e="человек"></span>, <span data-mirror="t1" data-e="телефон или чат" data-tel></span></li>
+</ol><p class="hold">Держит: <span data-mirror="k1" data-e="опора"></span> · <span data-mirror="k2" data-e="опора"></span> · <span data-mirror="k3" data-e="опора"></span></p></div>
+</section>
+<section class="page" id="how"><h2>Как пользоваться тетрадью</h2>
+<p>СДВГ врождённый, и терапия его не убирает. Мы чиним другое: место, где «знаю» не доходит до «делаю». Для этого учимся держать снаружи то, что голова не удерживает, и быстро возвращаться после срыва.</p>
+<ul>
+  <li><b>На каждую встречу своя страница.</b> Читать вперёд не нужно.</li>
+  <li><b>Пишите коротко.</b> Пустые поля остаются пустыми, это нормально.</li>
+  <li><b>Забросили тетрадь на две недели?</b> Откройте сегодняшнюю страницу и продолжайте. Догонять пропущенное не надо.</li>
+  <li class="no-print"><b>Таймер вверху</b> показывает время полоской. Когда оно выйдет, будет звук.</li>
+  <li><b>Не нашли в списке своё?</b> <span class="no-print">Нажмите под ним «+ своё» и впишите.</span><span class="po-i">Впишите в пустую строку.</span></li>
+  <li class="po"><b>Тетрадь берите на каждую встречу.</b></li>
+  <li class="no-print"><b>Чужие глаза.</b> Записи лежат в этом браузере на этом устройстве. Если им пользуется кто-то ещё, сохраните файл себе, а записи здесь сотрите. <button class="small" onclick="eraseAll(this)">Стереть мои записи с этого устройства</button></li>
+  <li class="no-print"><b>Перед встречей можно отправить ответы терапевту.</b> Кнопка «Скопировать ответы» есть на каждой странице. <span class="need-dl">Или сохраните файл кнопкой вверху и отправьте его.</span> Пока вы сами ничего не отправили, ответы никто не видит.</li>
+  <li class="no-web no-print"><b>На телефоне</b> открывайте файл в браузере, а не прямо в мессенджере. На айфоне он может открыться только для просмотра. Тогда заполняйте на компьютере или распечатайте.</li>
+  <li class="only-web"><b>Это версия по ссылке.</b> Ответы видны только на этом устройстве и в этом браузере. Распечатать можно из файла<span class="only-client">, попросите его у терапевта</span><span class="only-doc">: «Файл», «Бланк для клиента»</span>.</li>
+</ul>
+</section>
+<section class="page" id="log" data-short="срывы"><h2>Где порвалось</h2>
+<p>Записывайте дело, которое собирались сделать и не сделали. Отметьте, в каком месте порвалось. Одной строки хватит.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:10%">Когда</th><th style="width:23%">Что собирался(ась) сделать</th><th style="width:35%">Где порвалось</th><th style="width:12%">Вернулся(ась) через, дней</th><th>Чего не хватило: какой опоры</th></tr></thead><tbody data-grow="1"><tr class="exp rip"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Что собирался(ась) сделать"><textarea data-f="what"></textarea></td><td class="chips" data-l="Где порвалось"><label><input type="checkbox" data-c="a"><span>забыл(а)</span></label><label><input type="checkbox" data-c="b"><span>уплыл(а)</span></label><label><input type="checkbox" data-c="c"><span>не начал(а)</span></label><label><input type="checkbox" data-c="d"><span>вспыхнул(а)</span></label><label><input type="checkbox" data-c="e"><span>отвернулся(ась)</span></label></td><td class="q q3" data-l="Вернулся(ась) через, дней"><input type="text" class="tiny" inputmode="numeric" data-f="ret"></td><td data-l="Чего не хватило: какой опоры"><textarea></textarea></td></tr><tr class="exp rip"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Что собирался(ась) сделать"><textarea data-f="what"></textarea></td><td class="chips" data-l="Где порвалось"><label><input type="checkbox" data-c="a"><span>забыл(а)</span></label><label><input type="checkbox" data-c="b"><span>уплыл(а)</span></label><label><input type="checkbox" data-c="c"><span>не начал(а)</span></label><label><input type="checkbox" data-c="d"><span>вспыхнул(а)</span></label><label><input type="checkbox" data-c="e"><span>отвернулся(ась)</span></label></td><td class="q q3" data-l="Вернулся(ась) через, дней"><input type="text" class="tiny" inputmode="numeric" data-f="ret"></td><td data-l="Чего не хватило: какой опоры"><textarea></textarea></td></tr><tr class="exp rip"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Что собирался(ась) сделать"><textarea data-f="what"></textarea></td><td class="chips" data-l="Где порвалось"><label><input type="checkbox" data-c="a"><span>забыл(а)</span></label><label><input type="checkbox" data-c="b"><span>уплыл(а)</span></label><label><input type="checkbox" data-c="c"><span>не начал(а)</span></label><label><input type="checkbox" data-c="d"><span>вспыхнул(а)</span></label><label><input type="checkbox" data-c="e"><span>отвернулся(ась)</span></label></td><td class="q q3" data-l="Вернулся(ась) через, дней"><input type="text" class="tiny" inputmode="numeric" data-f="ret"></td><td data-l="Чего не хватило: какой опоры"><textarea></textarea></td></tr><tr class="exp rip"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Что собирался(ась) сделать"><textarea data-f="what"></textarea></td><td class="chips" data-l="Где порвалось"><label><input type="checkbox" data-c="a"><span>забыл(а)</span></label><label><input type="checkbox" data-c="b"><span>уплыл(а)</span></label><label><input type="checkbox" data-c="c"><span>не начал(а)</span></label><label><input type="checkbox" data-c="d"><span>вспыхнул(а)</span></label><label><input type="checkbox" data-c="e"><span>отвернулся(ась)</span></label></td><td class="q q3" data-l="Вернулся(ась) через, дней"><input type="text" class="tiny" inputmode="numeric" data-f="ret"></td><td data-l="Чего не хватило: какой опоры"><textarea></textarea></td></tr><tr class="exp rip"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Что собирался(ась) сделать"><textarea data-f="what"></textarea></td><td class="chips" data-l="Где порвалось"><label><input type="checkbox" data-c="a"><span>забыл(а)</span></label><label><input type="checkbox" data-c="b"><span>уплыл(а)</span></label><label><input type="checkbox" data-c="c"><span>не начал(а)</span></label><label><input type="checkbox" data-c="d"><span>вспыхнул(а)</span></label><label><input type="checkbox" data-c="e"><span>отвернулся(ась)</span></label></td><td class="q q3" data-l="Вернулся(ась) через, дней"><input type="text" class="tiny" inputmode="numeric" data-f="ret"></td><td data-l="Чего не хватило: какой опоры"><textarea></textarea></td></tr><tr class="exp rip"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Что собирался(ась) сделать"><textarea data-f="what"></textarea></td><td class="chips" data-l="Где порвалось"><label><input type="checkbox" data-c="a"><span>забыл(а)</span></label><label><input type="checkbox" data-c="b"><span>уплыл(а)</span></label><label><input type="checkbox" data-c="c"><span>не начал(а)</span></label><label><input type="checkbox" data-c="d"><span>вспыхнул(а)</span></label><label><input type="checkbox" data-c="e"><span>отвернулся(ась)</span></label></td><td class="q q3" data-l="Вернулся(ась) через, дней"><input type="text" class="tiny" inputmode="numeric" data-f="ret"></td><td data-l="Чего не хватило: какой опоры"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="sw"><h3>Мои места разрыва</h3><div class="summary" data-sum="rips"></div></div>
+<p class="no-print"><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p></section>
+<section class="page" id="scales" data-short="цифры"><h2>Цифры недели</h2>
+<p>Заполняем перед каждой встречей, хватит минуты. Если список не открывали ни разу, ставьте ноль. Стыд: 0 не было, 10 сильнее не бывает.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:24%">Когда</th><th>Открывал(а) список, дней из 7</th><th>Возврат после пропуска, дней</th><th>Стыд за несделанное, <span class="nb">0–10</span></th><th data-track="ras">Батарейка, <span class="nb">0–10</span></th></tr></thead><tbody id="scales-body"><tr><td class="head">Встреча 1</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 2</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 3</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 4</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 5</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 6</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 7</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 8</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 9</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 10</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 11</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Встреча 12</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Через месяц</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Через 3 месяца</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Через полгода</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Через год</td><td class="q" data-l="Открывал(а) список, дней из 7"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Возврат после пропуска, дней"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Стыд за несделанное, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td data-track="ras" class="q" data-l="Батарейка, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr></tbody></table><button class="small no-print" onclick="addOwnRow(this)">+ строка</button></div><div class="chart" id="scale-chart"></div>
+<p class="no-print"><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p></section>
+<section class="page" id="s1" data-short="1" data-stage="1">
+  <span class="badge">Встреча 1</span>
+  <h2>Карта разрыва</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="1"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Разбираем один недавний срыв и находим место, где «знаю» не доходит до «делаю».</p>
+  
+<h3>Последний срыв по шагам</h3><p>Возьмите дело, которое собирались сделать и не сделали. Свежее лучше важного.</p><div class="flow"><div class="step"><label>Что собирался(ась) сделать</label><textarea placeholder="отправить письмо, оплатить счёт"></textarea></div><div class="arrow">↓</div><div class="step"><label>Когда о нём вспомнил(а)</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что почувствовал(а), когда подумал(а) о нём</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что сделал(а) вместо</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что было потом</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Когда вернулся(ась) к делу</label><textarea></textarea></div></div><h3>Где у меня рвётся чаще</h3><p>Пять петель держат разрыв между «знаю» и «делаю». Отметьте одну или две свои.</p><div class="circle wide"><svg viewBox="0 0 480 448" role="img" aria-label="Цветок: пять петель держат разрыв между знаю и делаю"><defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d86bd"/></marker></defs><path d="M220 182C152 144 128 16 240 16S328 144 260 180" fill="#fff" stroke="#b9b5d6" stroke-width="2" marker-end="url(#pa)"/><text x="240" y="94" text-anchor="middle" font-size="18" font-weight="600" fill="#22313a">Забыл(а)</text><path d="M287 202C302 125 417 63 451 169S357 293 301 239" fill="#fff" stroke="#b9b5d6" stroke-width="2" marker-end="url(#pa)"/><text x="383" y="198" text-anchor="middle" font-size="18" font-weight="600" fill="#22313a">Уплыл(а)</text><path d="M289 272C366 262 461 352 370 418S224 366 258 297" fill="#fff" stroke="#b9b5d6" stroke-width="2" marker-end="url(#pa)"/><text x="328" y="365" text-anchor="middle" font-size="18" font-weight="600" fill="#22313a">Не начал(а)</text><path d="M223 295C256 366 200 483 110 418S114 262 190 273" fill="#fff" stroke="#b9b5d6" stroke-width="2" marker-end="url(#pa)"/><text x="152" y="365" text-anchor="middle" font-size="18" font-weight="600" fill="#22313a">Вспыхнул(а)</text><path d="M181 240C123 293 -6 276 29 169S178 125 191 201" fill="#fff" stroke="#b9b5d6" stroke-width="2" marker-end="url(#pa)"/><text x="97" y="198" text-anchor="middle" font-size="15" font-weight="600" fill="#22313a">Отвернулся(ась)</text><circle cx="240" cy="238" r="54" fill="#ecebf6" stroke="#5b4f9e" stroke-width="2.5"/><text x="240" y="233" text-anchor="middle" font-size="18" font-weight="600" fill="#22313a">знаю, но</text><text x="240" y="255" text-anchor="middle" font-size="18" font-weight="600" fill="#22313a">не делаю</text></svg></div><div class="checks one"><label><input type="checkbox"><span><b>Забыл(а).</b> Вылетело из головы</span></label><label><input type="checkbox"><span><b>Уплыл(а).</b> Очнулся(ась) через три часа</span></label><label><input type="checkbox"><span><b>Не начал(а).</b> Весь день собирался(ась)</span></label><label><input type="checkbox"><span><b>Вспыхнул(а).</b> Наговорил(а), теперь жалею</span></label><label><input type="checkbox"><span><b>Отвернулся(ась).</b> Даже открывать не хочу</span></label></div><h3>Кладбище систем</h3><p>Планеры, приложения, доски. Важно, на какой день вы их бросили: этот день мы и подстрахуем.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:34%">Что пробовал(а)</th><th style="width:22%">На какой день бросил(а)</th><th>Что надоело или сломалось</th></tr></thead><tbody data-grow="1"><tr><td data-l="Что пробовал(а)"><textarea></textarea></td><td data-l="На какой день бросил(а)"><input type="text"></td><td data-l="Что надоело или сломалось"><textarea></textarea></td></tr><tr><td data-l="Что пробовал(а)"><textarea></textarea></td><td data-l="На какой день бросил(а)"><input type="text"></td><td data-l="Что надоело или сломалось"><textarea></textarea></td></tr><tr><td data-l="Что пробовал(а)"><textarea></textarea></td><td data-l="На какой день бросил(а)"><input type="text"></td><td data-l="Что надоело или сломалось"><textarea></textarea></td></tr><tr><td data-l="Что пробовал(а)"><textarea></textarea></td><td data-l="На какой день бросил(а)"><input type="text"></td><td data-l="Что надоело или сломалось"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><h3>Одна цель</h3><p>Выберите то, что заметил бы другой человек: «счета оплачены до пятого числа», «на работе к десяти четыре дня из пяти».</p><div class="grid2"><div class="field"><label>Моя цель</label><textarea></textarea></div><div class="field"><label>Как это увидит другой человек</label><textarea></textarea></div></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Встречу делим на две. Запишите, что бывает с вами, когда меняются планы, и после чего вам нужна тишина.</p><textarea></textarea></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: три строки</h3><p>Открываем страницу <a href="#log">«Где порвалось»</a>. Первую строку пишем прямо на встрече.</p><div class="checks"><label><input type="checkbox"><span>Первая строка записана вместе</span></label><label><input type="checkbox"><span>Вторая</span></label><label><input type="checkbox"><span>Третья</span></label></div></div>
+</section>
+<section class="page" id="sa" data-short="А" data-stage="1" data-track="ras">
+  <span class="badge t">Добавочная встреча А</span>
+  <h2>Две тяги</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="А"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Одной части вас нужно новое, другой привычное. Обе правы. Даём каждой своё место.</p>
+  
+<h3>Моя последняя новая система</h3><div class="grid3"><div class="field"><label>Чем радовала</label><textarea></textarea></div><div class="field"><label>На какой день надоела</label><textarea></textarea></div><div class="field"><label>Чем перегрузила</label><textarea></textarea></div></div><h3>Что вам даёт одинаковое и что новое</h3><div class="ba"><div><h4>Успокаивает, потому что всегда одинаково</h4><textarea></textarea></div><div><h4>Оживляет, потому что новое</h4><textarea></textarea></div></div><h3>Каркас</h3><p>Три вещи, которые не меняются месяц. Например: где лежит список, во сколько подъём, день обзора.</p><div class="grid3"><div class="field"><label>Первая</label><input type="text"></div><div class="field"><label>Вторая</label><input type="text"></div><div class="field"><label>Третья</label><input type="text"></div></div><h3>Начинка</h3><p>Что можно менять хоть каждый день: цвет, музыку, порядок дел, кресло.</p><div class="field"><label>Мои мелочи для разнообразия</label><textarea></textarea></div><h3>Две шкалы</h3><p>Любую опору проверяем дважды: интересно ли и спокойно ли. Дела ставим туда, где есть и то и другое.</p><div class="circle wide"><svg viewBox="0 0 460 226" role="img" aria-label="Рабочее окно там, где интересно и спокойно"><rect x="4" y="4" width="214" height="96" rx="12" fill="#fff" stroke="#cfd8dc" stroke-width="2"/><text x="111" y="48" text-anchor="middle" font-size="17" font-weight="600" fill="#22313a">Уплываю</text><text x="111" y="72" text-anchor="middle" font-size="15" fill="#5b6a72">скучно и спокойно</text><rect x="242" y="4" width="214" height="96" rx="12" fill="#ecebf6" stroke="#5b4f9e" stroke-width="2"/><text x="349" y="48" text-anchor="middle" font-size="17" font-weight="600" fill="#22313a">Рабочее окно</text><text x="349" y="72" text-anchor="middle" font-size="15" fill="#5b6a72">интересно и спокойно</text><rect x="4" y="124" width="214" height="96" rx="12" fill="#fff" stroke="#cfd8dc" stroke-width="2"/><text x="111" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#22313a">Встаю совсем</text><text x="111" y="192" text-anchor="middle" font-size="15" fill="#5b6a72">скучно и перегружает</text><rect x="242" y="124" width="214" height="96" rx="12" fill="#fff" stroke="#cfd8dc" stroke-width="2"/><text x="349" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#22313a">Горю и падаю</text><text x="349" y="192" text-anchor="middle" font-size="15" fill="#5b6a72">интересно и перегружает</text></svg></div><div class="tblock"><table class="stack"><thead><tr><th style="width:34%">Опора или место</th><th style="width:15%">Интересно, <span class="nb">0–10</span></th><th style="width:15%">Спокойно, <span class="nb">0–10</span></th><th>Что поправить</th></tr></thead><tbody data-grow="1"><tr><td data-l="Опора или место"><textarea></textarea></td><td class="q" data-l="Интересно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Спокойно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поправить"><textarea></textarea></td></tr><tr><td data-l="Опора или место"><textarea></textarea></td><td class="q" data-l="Интересно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Спокойно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поправить"><textarea></textarea></td></tr><tr><td data-l="Опора или место"><textarea></textarea></td><td class="q" data-l="Интересно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Спокойно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поправить"><textarea></textarea></td></tr><tr><td data-l="Опора или место"><textarea></textarea></td><td class="q" data-l="Интересно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Спокойно, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поправить"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: неделя с каркасом</h3><div class="checks"><label><input type="checkbox"><span>Каркас держится</span></label><label><input type="checkbox"><span>Внутри одна новая мелочь</span></label></div></div>
+</section>
+<section class="page" id="s2" data-short="2" data-stage="1">
+  <span class="badge">Встреча 2</span>
+  <h2>Одно место</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="2"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Всё, что надо помнить, лежит в одном месте. Голове больше не нужно это держать.</p>
+  
+<h3>Моё место</h3><p>Одно. Лучше то, чем вы уже пользуетесь.</p><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Заметки или задачи в телефоне</span></label><label><input type="checkbox"><span>Календарь в телефоне</span></label><label><input type="checkbox"><span>Бумажный блокнот</span></label><label><input type="checkbox"><span>Доска на стене</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><p>Впишите его на страницу <a href="#plan">«Вернуться за пятнадцать минут»</a>. <span class="no-print">Сейчас там: <b><span data-mirror="place" data-e="пока пусто"></span></b></span></p><h3>Вытряхнуть голову</h3><p>Пять минут по таймеру. Пишите всё подряд, порядок наведём потом.</p><div class="field long"><textarea></textarea></div><h3>Разложить</h3><div class="grid3"><div class="field"><label>С датой: сразу в календарь</label><textarea></textarea></div><div class="field"><label>Без даты: в список</label><textarea></textarea></div><div class="field"><label>Чужое и неважное: вычеркнуть</label><textarea></textarea></div></div><h3>Напоминание там, где дело делают</h3><p>Таблетки у чайника. Пакет на ручке двери.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:30%">Дело</th><th style="width:30%">Где его делают</th><th>Что туда положу</th></tr></thead><tbody data-grow="1"><tr><td data-l="Дело"><textarea></textarea></td><td data-l="Где его делают"><textarea></textarea></td><td data-l="Что туда положу"><textarea></textarea></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td data-l="Где его делают"><textarea></textarea></td><td data-l="Что туда положу"><textarea></textarea></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td data-l="Где его делают"><textarea></textarea></td><td data-l="Что туда положу"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><h3>Якорь</h3><p>После чего я открываю список. Берите то, что точно бывает каждый день.</p><div class="grid2"><div class="field"><label>Если я…</label><input type="text" placeholder="налил кофе"></div><div class="field"><label>то открываю список и смотрю</label><input type="text" placeholder="две минуты"></div></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Оформляйте не дольше пятнадцати минут по таймеру. Вид выбрали, дальше его не трогаем. Для разнообразия меняйте мелочь внутри: цвет недели, порядок дел.</p></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: две минуты в день</h3><p>Открыть список после якоря. Делать что-то из него необязательно.</p><div class="scroll"><table class="week"><thead><tr><th style="width:34%"></th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody><tr><td class="head">Открыл(а) список</td><td data-l="Пн"><input type="checkbox" aria-label="Открыл(а) список, Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="Открыл(а) список, Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="Открыл(а) список, Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="Открыл(а) список, Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="Открыл(а) список, Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="Открыл(а) список, Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="Открыл(а) список, Вс"></td></tr></tbody></table></div></div>
+</section>
+<section class="page" id="s3" data-short="3" data-stage="1">
+  <span class="badge">Встреча 3</span>
+  <h2>Время и ночь</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="3"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Внутренние часы врут. Вешаем настоящие и выбираем один подъём.</p>
+  
+<h3>Угадать и засечь</h3><p>Сначала цифра на глаз, потом секундомер. Первое дело засекаем на встрече.</p><div class="tblock" data-kind="guess"><table class="stack"><thead><tr><th style="width:40%">Дело</th><th style="width:18%">Думаю, минут</th><th style="width:18%">На деле, минут</th><th>Что съело время</th></tr></thead><tbody data-grow="1"><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="sw"><div class="summary" data-sum="time"></div></div><h3>Время на виду</h3><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Часы видно из каждой комнаты</span></label><label><input type="checkbox"><span>Будильник «пора выходить»</span></label><label><input type="checkbox"><span>Считаю назад от минуты, когда закрывается дверь</span></label><label><input type="checkbox"><span>К своей оценке прибавляю запас</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><h3>Назад от двери</h3><p>Возьмите завтрашний выход.</p><div class="grid2"><div class="field"><label>Во сколько надо быть на месте</label><input type="text"></div><div class="field"><label>Дорога, минут</label><input type="text"></div><div class="field"><label>Сборы, минут, с запасом</label><input type="text"></div><div class="field"><label>Значит, дверь закрываю в</label><input type="text"></div></div><h3>Вечер</h3><div class="grid3"><div class="field"><label>Хотел(а) лечь в</label><input type="text"></div><div class="field"><label>Лёг(ла) на самом деле в</label><input type="text"></div><div class="field"><label>Что украло вечер</label><textarea></textarea></div></div><h3>Один подъём</h3><p>Встаём в одно время каждый день, и в выходные тоже. Утром яркий свет.</p><div class="grid3"><div class="field"><label>Встаю в</label><input type="text"></div><div class="field"><label>Свет утром: где</label><input type="text"></div><div class="field"><label>Экран выключаю в</label><input type="text"></div></div><div class="thint"><p>Неделями лежите без сна, храпите или ноги не находят места? Скажите терапевту, для этого есть отдельное лечение.</p></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Сдвигайте подъём по пятнадцать минут. Проверьте спальню: свет, ткань, звук. Что мешает:</p><textarea></textarea></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: подъём и один замер в день</h3><div class="scroll"><table class="week"><thead><tr><th style="width:34%"></th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody><tr><td class="head">Встал(а) вовремя</td><td data-l="Пн"><input type="checkbox" aria-label="Встал(а) вовремя, Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="Встал(а) вовремя, Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="Встал(а) вовремя, Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="Встал(а) вовремя, Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="Встал(а) вовремя, Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="Встал(а) вовремя, Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="Встал(а) вовремя, Вс"></td></tr><tr><td class="head">Угадал(а) и засёк(ла)</td><td data-l="Пн"><input type="checkbox" aria-label="Угадал(а) и засёк(ла), Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="Угадал(а) и засёк(ла), Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="Угадал(а) и засёк(ла), Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="Угадал(а) и засёк(ла), Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="Угадал(а) и засёк(ла), Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="Угадал(а) и засёк(ла), Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="Угадал(а) и засёк(ла), Вс"></td></tr></tbody></table></div></div>
+</section>
+<section class="page" id="sb" data-short="Б" data-stage="1" data-track="ras">
+  <span class="badge t">Добавочная встреча Б</span>
+  <h2>Батарейка и сенсорика</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="Б"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Узнаём, что забирает силы и что возвращает. Восстановление ставим в календарь раньше дел.</p>
+  
+<h3>Вчерашний день</h3><div class="tblock"><table class="stack"><thead><tr><th style="width:14%">Когда</th><th style="width:28%">Что было</th><th style="width:14%">Батарейка до, <span class="nb">0–10</span></th><th style="width:14%">Батарейка после, <span class="nb">0–10</span></th><th>Что забрало или дало силы</th></tr></thead><tbody data-grow="1"><tr><td data-l="Когда"><input type="text"></td><td data-l="Что было"><textarea></textarea></td><td class="q" data-l="Батарейка до, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Батарейка после, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что забрало или дало силы"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Что было"><textarea></textarea></td><td class="q" data-l="Батарейка до, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Батарейка после, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что забрало или дало силы"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Что было"><textarea></textarea></td><td class="q" data-l="Батарейка до, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Батарейка после, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что забрало или дало силы"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Что было"><textarea></textarea></td><td class="q" data-l="Батарейка до, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Батарейка после, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что забрало или дало силы"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Что было"><textarea></textarea></td><td class="q" data-l="Батарейка до, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Батарейка после, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что забрало или дало силы"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="ba"><div><h4>Сажает</h4><div class="cblock"><div class="checks one"><label><input type="checkbox"><span>Шум</span></label><label><input type="checkbox"><span>Яркий свет</span></label><label><input type="checkbox"><span>Запахи</span></label><label><input type="checkbox"><span>Ткань, швы, бирки</span></label><label><input type="checkbox"><span>Толпа</span></label><label><input type="checkbox"><span>Разговоры подряд</span></label><label><input type="checkbox"><span>Спешка</span></label><label><input type="checkbox"><span>Неясные правила</span></label><label><input type="checkbox"><span>Смена планов</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div></div><div><h4>Заряжает</h4><div class="cblock"><div class="checks one"><label><input type="checkbox"><span>Тишина</span></label><label><input type="checkbox"><span>Полумрак</span></label><label><input type="checkbox"><span>Движение</span></label><label><input type="checkbox"><span>Мой интерес</span></label><label><input type="checkbox"><span>Тяжёлое одеяло</span></label><label><input type="checkbox"><span>Вода</span></label><label><input type="checkbox"><span>Музыка в наушниках</span></label><label><input type="checkbox"><span>Животное рядом</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div></div></div><h3>Цена дел</h3><p>Минус забирает, плюс возвращает. Неделя не должна уходить в минус.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:38%">Дело недели</th><th style="width:18%">Цена, от −5 до +5</th><th>Что поставлю рядом, чтобы восстановиться</th></tr></thead><tbody data-grow="1"><tr><td data-l="Дело недели"><textarea></textarea></td><td class="q q3" data-l="Цена, от −5 до +5"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поставлю рядом, чтобы восстановиться"><textarea></textarea></td></tr><tr><td data-l="Дело недели"><textarea></textarea></td><td class="q q3" data-l="Цена, от −5 до +5"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поставлю рядом, чтобы восстановиться"><textarea></textarea></td></tr><tr><td data-l="Дело недели"><textarea></textarea></td><td class="q q3" data-l="Цена, от −5 до +5"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поставлю рядом, чтобы восстановиться"><textarea></textarea></td></tr><tr><td data-l="Дело недели"><textarea></textarea></td><td class="q q3" data-l="Цена, от −5 до +5"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поставлю рядом, чтобы восстановиться"><textarea></textarea></td></tr><tr><td data-l="Дело недели"><textarea></textarea></td><td class="q q3" data-l="Цена, от −5 до +5"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что поставлю рядом, чтобы восстановиться"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><h3>Набор в сумку</h3><div class="field"><label>Что ношу с собой: наушники, очки, запасная футболка</label><textarea></textarea></div><div class="grid2"><div class="field"><label>Куда ухожу, если стало много</label><input type="text"></div><div class="field"><label>На какой цифре останавливаюсь и что делаю</label><input type="text"></div></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: три замера в день</h3><p>Поставьте в телефон вопрос «какая сейчас цифра?» на утро, день и вечер.</p><div class="scroll"><table class="week"><thead><tr><th style="width:34%"></th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody><tr><td class="head">Утро</td><td data-l="Пн"><input type="checkbox" aria-label="Утро, Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="Утро, Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="Утро, Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="Утро, Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="Утро, Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="Утро, Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="Утро, Вс"></td></tr><tr><td class="head">День</td><td data-l="Пн"><input type="checkbox" aria-label="День, Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="День, Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="День, Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="День, Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="День, Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="День, Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="День, Вс"></td></tr><tr><td class="head">Вечер</td><td data-l="Пн"><input type="checkbox" aria-label="Вечер, Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="Вечер, Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="Вечер, Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="Вечер, Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="Вечер, Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="Вечер, Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="Вечер, Вс"></td></tr></tbody></table></div><div class="checks one"><label><input type="checkbox"><span>После самого тяжёлого дела недели в календаре стоит восстановление</span></label></div></div>
+</section>
+<section class="page" id="s4" data-short="4" data-stage="1">
+  <span class="badge">Встреча 4</span>
+  <h2>Неделя по размеру</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="4"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Кладём в неделю столько, сколько в неё помещается.</p>
+  
+<h3>Сколько у меня часов</h3><p>В неделе 168 часов. Впишите, сколько уходит на обязательное, остаток посчитается сам.</p><table class="hours calc"><tbody><tr><td class="head">Сон</td><td data-l="часов в неделю"><input type="text" class="tiny" inputmode="numeric" data-h></td></tr><tr><td class="head">Работа или учёба</td><td data-l="часов в неделю"><input type="text" class="tiny" inputmode="numeric" data-h></td></tr><tr><td class="head">Дорога и сборы</td><td data-l="часов в неделю"><input type="text" class="tiny" inputmode="numeric" data-h></td></tr><tr><td class="head">Еда, быт, дети</td><td data-l="часов в неделю"><input type="text" class="tiny" inputmode="numeric" data-h></td></tr><tr><td class="head">Лечение, спорт, обязательное</td><td data-l="часов в неделю"><input type="text" class="tiny" inputmode="numeric" data-h></td></tr></tbody></table><div class="summary" data-sum="hours"></div><h3>Три дела недели</h3><p>Остальное ждёт в списке.</p><div class="grid3"><div class="field"><label>Первое</label><input type="text"></div><div class="field"><label>Второе</label><input type="text"></div><div class="field"><label>Третье</label><input type="text"></div></div><h3>Раздробить одно</h3><div class="tblock"><table class="stack"><thead><tr><th style="width:46%">Шаг на пятнадцать минут</th><th style="width:28%">День и час</th><th>Сделано</th></tr></thead><tbody data-grow="1"><tr><td data-l="Шаг на пятнадцать минут"><textarea></textarea></td><td data-l="День и час"><input type="text"></td><td class="c" data-l="Сделано"><input type="checkbox"></td></tr><tr><td data-l="Шаг на пятнадцать минут"><textarea></textarea></td><td data-l="День и час"><input type="text"></td><td class="c" data-l="Сделано"><input type="checkbox"></td></tr><tr><td data-l="Шаг на пятнадцать минут"><textarea></textarea></td><td data-l="День и час"><input type="text"></td><td class="c" data-l="Сделано"><input type="checkbox"></td></tr><tr><td data-l="Шаг на пятнадцать минут"><textarea></textarea></td><td data-l="День и час"><input type="text"></td><td class="c" data-l="Сделано"><input type="checkbox"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><h3>Когда докидывают дела</h3><div class="box"><p>«Возьму, если сдвинем вот это».</p></div><div class="field"><label>Или своими словами</label><input type="text"></div><h3>Проверка: идём дальше?</h3><p>Нужны все три. Если чего-то нет, остаёмся на этой теме ещё на встречу или две.</p><div class="checks one"><label><input type="checkbox"><span>Список открывал(а) хотя бы пять дней из семи</span></label><label><input type="checkbox"><span>После пропуска вернулся(ась) за два дня</span></label><label><input type="checkbox"><span>Цель с первой встречи хоть раз сдвинулась</span></label></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Пустых мест нужно вдвое больше. Тишину после тяжёлых событий ставьте в календарь заранее, наравне с делами.</p></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: обзор недели</h3><div class="field"><label>День и час, пятнадцать минут</label><input type="text"></div><div class="checks one"><label><input type="checkbox"><span>Отметил(а) сделанное</span></label><label><input type="checkbox"><span>Переставил(а) то, что переезжает</span></label><label><input type="checkbox"><span>Вычеркнул(а) лишнее. Это тоже считается</span></label></div></div>
+</section>
+<section class="page" id="s5" data-short="5" data-stage="2">
+  <span class="badge">Встреча 5</span>
+  <h2>Первый шаг</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="5"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Если не начинается, первый шаг слишком большой.</p>
+  
+<div class="grid2"><div class="field"><label>Дело, которое висит</label><textarea></textarea></div><div class="field"><label>Сколько недель висит</label><input type="text"></div></div><h3>Что останавливает</h3><div class="cblock"><div class="checks one"><label><input type="checkbox"><span><b>Скучно.</b> Таймер, музыка, человек рядом</span></label><label><input type="checkbox"><span><b>Непонятно, с чего начать.</b> Первый шаг «спросить»</span></label><label><input type="checkbox"><span><b>Слишком много.</b> Беру кусок на пятнадцать минут</span></label><label><input type="checkbox"><span><b>Страшно или стыдно.</b> Открываю <a href="#s7">встречу 7</a></span></label><label><input type="checkbox"><span><b>Совсем нет сил.</b> Говорю терапевту</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><h3>Режем</h3><p>Режем, пока шаг не станет смешным. Он начинается с глагола: открыть, достать, позвонить.</p><div class="flow"><div class="step"><label>Дело целиком</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Кусок на пятнадцать минут</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Шаг на две минуты</label><textarea placeholder="открыть файл"></textarea></div></div><h3>Начинаем сейчас</h3><p>Поставьте таймер на две минуты. Терапевт сидит рядом и молчит.</p><div class="field"><label>Что получилось</label><textarea></textarea></div><h3>Чтобы начать в следующий раз</h3><div class="grid2"><div class="field"><label>Если</label><input type="text" placeholder="сел за стол после обеда"></div><div class="field"><label>то</label><input type="text" placeholder="открываю файл и пишу одну строку"></div></div><div class="grid2"><div class="field"><label>Награда в ту же минуту</label><input type="text"></div><div class="field"><label>Кто может посидеть рядом или на связи</label><input type="text"></div></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Не идёт даже любимое дело? Похоже на инерцию, лень тут ни при чём. Помогает толчок снаружи: звонок, человек, похожее действие рядом. Если люди забирают силы, хватит сообщения «начал(а)».</p></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: три старта по две минуты</h3><p>Продолжать не обязательно. Засчитывается начало.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:32%">Дело</th><th style="width:36%">Шаг на две минуты</th><th style="width:14%">Начал(а)</th><th>Пошло дальше</th></tr></thead><tbody data-grow="1"><tr><td data-l="Дело"><textarea></textarea></td><td data-l="Шаг на две минуты"><textarea></textarea></td><td class="c" data-l="Начал(а)"><input type="checkbox"></td><td class="c" data-l="Пошло дальше"><input type="checkbox"></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td data-l="Шаг на две минуты"><textarea></textarea></td><td class="c" data-l="Начал(а)"><input type="checkbox"></td><td class="c" data-l="Пошло дальше"><input type="checkbox"></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td data-l="Шаг на две минуты"><textarea></textarea></td><td class="c" data-l="Начал(а)"><input type="checkbox"></td><td class="c" data-l="Пошло дальше"><input type="checkbox"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div></div>
+</section>
+<section class="page" id="s6" data-short="6" data-stage="2">
+  <span class="badge">Встреча 6</span>
+  <h2>Отвлёкся и залип</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="6"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Отвлекаться вы будете, это нормально. Тренируем возвращение.</p>
+  
+<h3>Длина моего внимания</h3><p>Скучное дело и секундомер. Останавливаем, когда впервые отвлеклись.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:44%">Дело</th><th style="width:26%">Минут до первого отвлечения</th><th>Что отвлекло</th></tr></thead><tbody data-grow="1"><tr><td data-l="Дело"><textarea></textarea></td><td class="q q3" data-l="Минут до первого отвлечения"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что отвлекло"><textarea></textarea></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td class="q q3" data-l="Минут до первого отвлечения"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что отвлекло"><textarea></textarea></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td class="q q3" data-l="Минут до первого отвлечения"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что отвлекло"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="field half"><label>Мой отрезок, минут</label><input type="text"></div><h3>Лист отвлечений</h3><p>Пришла мысль: записали и вернулись. Прочитаете после отрезка.</p><div class="field long"><textarea></textarea></div><h3>Убираю приманку</h3><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Телефон в другой комнате</span></label><label><input type="checkbox"><span>Уведомления выключены</span></label><label><input type="checkbox"><span>Лишние вкладки закрыты</span></label><label><input type="checkbox"><span>Наушники или ровный шум</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><h3>Рамка для залипания</h3><p>Залипать можно. Рамка нужна, чтобы это не съедало ночь.</p><div class="grid2"><div class="field"><label>Во что проваливаюсь</label><input type="text"></div><div class="field"><label>Во сколько выхожу</label><input type="text"></div><div class="field"><label>Что или кто меня позовёт</label><input type="text"></div><div class="field"><label>Что делаю первым: встать, вода, список</label><input type="text"></div></div><div class="field"><label>Перед выходом пишу себе, на чём остановился(ась). Тогда уйти не жалко</label><textarea></textarea></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> После этого сил больше или меньше? Если больше, это ваше восстановление. Поставьте его в календарь и берегите. О выходе пусть предупреждают за пятнадцать и за пять минут.</p></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: четыре отрезка</h3><div class="tblock"><table class="stack"><thead><tr><th style="width:46%">Дело</th><th style="width:16%">Минут</th><th>Сколько раз вернулся(ась)</th></tr></thead><tbody data-grow="1"><tr><td data-l="Дело"><textarea></textarea></td><td class="q q3" data-l="Минут"><input type="text" class="tiny" inputmode="numeric"></td><td class="q q3" data-l="Сколько раз вернулся(ась)"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td class="q q3" data-l="Минут"><input type="text" class="tiny" inputmode="numeric"></td><td class="q q3" data-l="Сколько раз вернулся(ась)"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td class="q q3" data-l="Минут"><input type="text" class="tiny" inputmode="numeric"></td><td class="q q3" data-l="Сколько раз вернулся(ась)"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td class="q q3" data-l="Минут"><input type="text" class="tiny" inputmode="numeric"></td><td class="q q3" data-l="Сколько раз вернулся(ась)"><input type="text" class="tiny" inputmode="numeric"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div></div>
+</section>
+<section class="page" id="s7" data-short="7" data-stage="2">
+  <span class="badge">Встреча 7</span>
+  <h2>Страшная папка</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="7"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Открываем на десять минут то, от чего отворачивались. Сегодня только смотрим.</p>
+  
+<p>Не открыли, полегчало на час, а завтра папка страшнее. Поэтому открываем ненадолго и вместе.</p><h3>Мои папки</h3><div class="tblock"><table class="stack"><thead><tr><th style="width:28%">Что не открываю</th><th style="width:15%">Жду, насколько плохо, <span class="nb">0–10</span></th><th style="width:11%">Открыл(а)</th><th style="width:15%">Оказалось, <span class="nb">0–10</span></th><th>Один следующий шаг</th></tr></thead><tbody data-grow="1"><tr class="exp folder"><td data-l="Что не открываю"><textarea data-f="what"></textarea></td><td class="q" data-l="Жду, насколько плохо, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="c" data-l="Открыл(а)"><input type="checkbox"></td><td class="q" data-l="Оказалось, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Один следующий шаг"><textarea></textarea></td></tr><tr class="exp folder"><td data-l="Что не открываю"><textarea data-f="what"></textarea></td><td class="q" data-l="Жду, насколько плохо, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="c" data-l="Открыл(а)"><input type="checkbox"></td><td class="q" data-l="Оказалось, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Один следующий шаг"><textarea></textarea></td></tr><tr class="exp folder"><td data-l="Что не открываю"><textarea data-f="what"></textarea></td><td class="q" data-l="Жду, насколько плохо, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="c" data-l="Открыл(а)"><input type="checkbox"></td><td class="q" data-l="Оказалось, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Один следующий шаг"><textarea></textarea></td></tr><tr class="exp folder"><td data-l="Что не открываю"><textarea data-f="what"></textarea></td><td class="q" data-l="Жду, насколько плохо, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="c" data-l="Открыл(а)"><input type="checkbox"></td><td class="q" data-l="Оказалось, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Один следующий шаг"><textarea></textarea></td></tr><tr class="exp folder"><td data-l="Что не открываю"><textarea data-f="what"></textarea></td><td class="q" data-l="Жду, насколько плохо, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="c" data-l="Открыл(а)"><input type="checkbox"></td><td class="q" data-l="Оказалось, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Один следующий шаг"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="sw"><div class="summary" data-sum="folders"></div></div><h3>После какой фразы дело уезжает</h3><div class="cblock"><div class="checks"><label><input type="checkbox"><span>«Успею потом»</span></label><label><input type="checkbox"><span>«Сначала разберусь с почтой»</span></label><label><input type="checkbox"><span>«Сделаю, когда будут силы»</span></label><label><input type="checkbox"><span>«Надо сразу всё и хорошо»</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своя</button></div><h3>Если внутри правда плохо</h3><p>Теперь это задача с датой, и нести её одному не нужно.</p><div class="field"><label>Кто поможет: юрист, бухгалтер, банк, врач, друг</label><input type="text"></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Пугает звонок? Напишите заранее: кто я, что мне нужно, что спрошу, чем закончу. Или замените звонок письмом.</p><textarea></textarea></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: две папки по десять минут</h3><div class="grid2"><div class="field"><label>Первая: день и час</label><input type="text"></div><div class="field"><label>Вторая: день и час</label><input type="text"></div></div><p>После каждой впишите в таблицу, что оказалось.</p></div>
+</section>
+<section class="page" id="s8" data-short="8" data-stage="2">
+  <span class="badge">Встреча 8</span>
+  <h2>Подстроить среду</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="8"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Если каждый раз приходится стараться, система плохая. Делаем так, чтобы стараться не пришлось.</p>
+  
+<h3>Три места, где рвётся</h3><p>Пройдите обычный день от подъёма до сна. Меняем предметы, характер не трогаем.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:38%">Где и когда рвётся</th><th style="width:44%">Что поменяю в предметах</th><th>Сделано</th></tr></thead><tbody data-grow="1"><tr><td data-l="Где и когда рвётся"><textarea></textarea></td><td data-l="Что поменяю в предметах"><textarea></textarea></td><td class="c" data-l="Сделано"><input type="checkbox"></td></tr><tr><td data-l="Где и когда рвётся"><textarea></textarea></td><td data-l="Что поменяю в предметах"><textarea></textarea></td><td class="c" data-l="Сделано"><input type="checkbox"></td></tr><tr><td data-l="Где и когда рвётся"><textarea></textarea></td><td data-l="Что поменяю в предметах"><textarea></textarea></td><td class="c" data-l="Сделано"><input type="checkbox"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><h3>Идеи</h3><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Прозрачные коробки</span></label><label><input type="checkbox"><span>Крючок для ключей у двери</span></label><label><input type="checkbox"><span>Второй комплект зарядок</span></label><label><input type="checkbox"><span>Автоплатёж</span></label><label><input type="checkbox"><span>Сумка на завтра собрана с вечера</span></label><label><input type="checkbox"><span>Задачи на работе письменно</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><h3>Одна просьба</h3><p>О диагнозе говорить не обязательно. Можно так:</p><div class="box"><p>«Мне удобнее получать задачи письменно, тогда я ничего не теряю. Давай попробуем две недели».</p></div><div class="grid2"><div class="field"><label>Кого прошу</label><input type="text"></div><div class="field"><label>На какой срок пробуем</label><input type="text"></div></div><div class="field"><label>Моими словами</label><textarea></textarea></div><h3>Проверка: идём дальше?</h3><p>Нужны все три.</p><div class="checks one"><label><input type="checkbox"><span>Сам(а) начал(а) дело, которое висело</span></label><label><input type="checkbox"><span>Открыл(а) одну страшную папку</span></label><label><input type="checkbox"><span>Одна перемена в предметах уже работает</span></label></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Добавьте сюда свет, звук, запахи и предсказуемость. Меняйте по одной вещи и сразу ставьте дату, когда решите, оставлять ли. Просьбу можно отправить текстом.</p></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: одна перемена и одна просьба</h3><div class="checks one"><label><input type="checkbox"><span>Перемена сделана в первые сутки</span></label><label><input type="checkbox"><span>Просьба сказана или отправлена</span></label></div></div>
+</section>
+<section class="page" id="sv" data-short="В" data-stage="2" data-track="ras">
+  <span class="badge t">Добавочная встреча В</span>
+  <h2>Перемены и мосты</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="В"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Учимся переходить от дела к делу и переживать смену плана без потери дня.</p>
+  
+<h3>Последняя смена плана</h3><div class="grid2"><div class="field"><label>Что изменилось</label><textarea></textarea></div><div class="field"><label>Сколько времени ушло, чтобы прийти в себя</label><textarea></textarea></div></div><h3>Мост между делами</h3><p>Переход занимает силы, поэтому у него тоже есть шаги. Пробуем прямо на встрече.</p><div class="flow"><div class="step"><label>Записываю, где остановился(ась)</label><textarea placeholder="одна строка"></textarea></div><div class="arrow">↓</div><div class="step"><label>Двигаюсь</label><textarea placeholder="встать, пройтись, потянуться"></textarea></div><div class="arrow">↓</div><div class="step"><label>Пауза для тела</label><textarea placeholder="вода, наушники, полумрак"></textarea></div><div class="arrow">↓</div><div class="step"><label>Первое действие следующего дела</label><textarea placeholder="открыть, достать, сесть"></textarea></div></div><h3>План Б</h3><div class="tblock"><table class="stack"><thead><tr><th style="width:46%">Если изменилось…</th><th>то я</th></tr></thead><tbody data-grow="1"><tr><td data-l="Если изменилось…"><textarea></textarea></td><td data-l="то я"><textarea></textarea></td></tr><tr><td data-l="Если изменилось…"><textarea></textarea></td><td data-l="то я"><textarea></textarea></td></tr><tr><td data-l="Если изменилось…"><textarea></textarea></td><td data-l="то я"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="field"><label>Кого прошу предупреждать о переменах заранее и письменно</label><input type="text"></div><h3>Маленькая неожиданность недели</h3><p>Выбираете только вы, и остановиться можно в любой момент. Например: другая дорога до магазина.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:38%">Что сделаю</th><th style="width:18%">Напряжение до, <span class="nb">0–10</span></th><th style="width:18%">Напряжение после, <span class="nb">0–10</span></th><th>Что заметил(а)</th></tr></thead><tbody data-grow="1"><tr><td data-l="Что сделаю"><textarea></textarea></td><td class="q" data-l="Напряжение до, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Напряжение после, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что заметил(а)"><textarea></textarea></td></tr><tr><td data-l="Что сделаю"><textarea></textarea></td><td class="q" data-l="Напряжение до, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q" data-l="Напряжение после, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что заметил(а)"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: мост два раза в день</h3><div class="scroll"><table class="week"><thead><tr><th style="width:34%"></th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead><tbody><tr><td class="head">Первый мост</td><td data-l="Пн"><input type="checkbox" aria-label="Первый мост, Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="Первый мост, Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="Первый мост, Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="Первый мост, Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="Первый мост, Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="Первый мост, Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="Первый мост, Вс"></td></tr><tr><td class="head">Второй мост</td><td data-l="Пн"><input type="checkbox" aria-label="Второй мост, Пн"></td><td data-l="Вт"><input type="checkbox" aria-label="Второй мост, Вт"></td><td data-l="Ср"><input type="checkbox" aria-label="Второй мост, Ср"></td><td data-l="Чт"><input type="checkbox" aria-label="Второй мост, Чт"></td><td data-l="Пт"><input type="checkbox" aria-label="Второй мост, Пт"></td><td data-l="Сб"><input type="checkbox" aria-label="Второй мост, Сб"></td><td data-l="Вс"><input type="checkbox" aria-label="Второй мост, Вс"></td></tr></tbody></table></div></div>
+</section>
+<section class="page" id="s9" data-short="9" data-stage="3">
+  <span class="badge">Встреча 9</span>
+  <h2>Пауза</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="9"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Ставим хотя бы минуту между «задело» и ответом.</p>
+  
+<h3>Последняя вспышка по секундам</h3><div class="flow"><div class="step"><label>Что задело</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что было в теле</label><textarea placeholder="жар, челюсть, быстрая речь"></textarea></div><div class="arrow">↓</div><div class="step"><label>Что сделал(а)</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Чем кончилось</label><textarea></textarea></div></div><div class="field"><label>Мой самый ранний знак</label><textarea></textarea></div><h3>Моя пауза</h3><div class="grid2"><div class="field"><label>Куда ухожу</label><input type="text"></div><div class="field"><label>Что делаю с телом</label><input type="text" placeholder="вода, долгий выдох"></div><div class="field"><label>Что говорю перед уходом</label><input type="text" placeholder="вернусь через двадцать минут"></div><div class="field"><label>Во сколько возвращаюсь</label><input type="text"></div></div><p>Обещанное время важно соблюдать. Иначе паузу начнут принимать за побег.</p><h3>Правило суток</h3><p>На пике я этого не делаю, жду до завтра:</p><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Не отправляю длинных сообщений</span></label><label><input type="checkbox"><span>Не увольняюсь и не расстаюсь</span></label><label><input type="checkbox"><span>Не трачу крупных денег</span></label><label><input type="checkbox"><span>Ничего не публикую</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><h3>Обидел чей-то ответ</h3><div class="grid2"><div class="field"><label>Что именно он написал, слово в слово</label><textarea></textarea></div><div class="field"><label>Что я услышал(а)</label><textarea></textarea></div></div><h3>Если паузы не вышло</h3><div class="box"><p>«Я сорвался, прости. Договорим вечером».</p></div><div class="field"><label>Или своими словами</label><input type="text"></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Вспышка быстрая и проходит за минуты. Перегрузка копится часами от шума, людей и перемен, и разговор её усиливает. Тогда нужны тишина и полумрак. Как близкие поймут, что это перегрузка:</p><textarea></textarea></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: две тренировки</h3><p>Берите мелкое раздражение: очередь, сеть, чужая машина.</p><div class="checks"><label><input type="checkbox"><span>Карточка паузы лежит в телефоне</span></label><label><input type="checkbox"><span>Первая тренировка</span></label><label><input type="checkbox"><span>Вторая тренировка</span></label></div></div>
+</section>
+<section class="page" id="s10" data-short="10" data-stage="3">
+  <span class="badge">Встреча 10</span>
+  <h2>«Я ленивый»</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="10"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Отделяем факт от приговора и возвращаемся к делу, пока стыд ещё не прошёл.</p>
+  
+<div class="field"><label>Фраза, которой я себя ругаю</label><textarea></textarea></div><div class="grid2"><div class="field"><label>Чей это голос</label><input type="text"></div><div class="field"><label>Сколько мне было лет, когда я услышал(а) её впервые</label><input type="text"></div></div><h3>Два голоса</h3><p>Можно пересаживаться с одного стула на другой, можно писать в две колонки.</p><div class="ba"><div><h4>Говорит критик</h4><textarea></textarea></div><div><h4>Отвечает взрослый, который знает про СДВГ</h4><textarea></textarea></div></div><h3>Факт и приговор</h3><p>«Отчёт не отправлен» это факт. «Я ленивый» это приговор, его выносит критик.</p><div class="sblock"><div class="cards"><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сразу</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Факт: что увидела бы камера</label><textarea data-k="k2"></textarea></div><div class="field"><label>Приговор: что говорит критик</label><textarea data-k="k3" data-f="what"></textarea></div><div class="field half"><label>Верю, %</label><input data-k="k4" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>Через час</h4><div class="field"><label>Где порвалось и какой опоры не хватило</label><textarea data-k="k5"></textarea></div><div class="field"><label>Что бы я сказал(а) другу</label><textarea data-k="k6"></textarea></div><div class="field half"><label>Верю теперь, %</label><input data-k="k7" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div></div><button class="no-print" onclick="addCard(this)">+ ещё лист</button></div><div class="sw"><div class="summary short" data-sum="verdicts"></div></div><h3>Моя фраза возврата</h3><p>Короткая, своими словами. Впишите её на страницу <a href="#plan">«Вернуться за пятнадцать минут»</a>. <span class="no-print">Сейчас там: <b><span data-mirror="ph" data-e="пока пусто"></span></b></span></p><h3>Что у меня получается</h3><p>Три примера из жизни. Их будет с чем сравнить, когда критик снова начнёт.</p><div class="grid3"><div class="field"><label>Первый</label><textarea></textarea></div><div class="field"><label>Второй</label><textarea></textarea></div><div class="field"><label>Третий</label><textarea></textarea></div></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Вас правда травили или высмеивали? Тогда спорить с этим не нужно. Запишите, что было, и расскажите терапевту.</p><textarea></textarea></div><div class="box warn"><p><b>Приходят мысли, что без вас всем было бы легче, или мысли убить себя?</b> Скажите терапевту сразу, прямо этими словами. Боитесь не удержаться: <a href="tel:112">112</a> или <a href="tel:103">103</a>. Поговорить круглосуточно: линия МЧС <a href="tel:+74959895050">+7&nbsp;495&nbsp;989-50-50</a>.</p></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: после каждого срыва</h3><p>Фраза возврата, потом две минуты дела. Ждать, пока стыд пройдёт, не нужно.</p><div class="checks"><label><input type="checkbox"><span>Первый раз</span></label><label><input type="checkbox"><span>Второй раз</span></label><label><input type="checkbox"><span>Третий раз</span></label></div></div>
+</section>
+<section class="page" id="s11" data-short="11" data-stage="3">
+  <span class="badge">Встреча 11</span>
+  <h2>Человек рядом</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="11"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Договариваемся, чем помогать и что прекратить.</p>
+  
+<p>Встреча втроём. Если близкий не придёт, заполните страницу сами и покажите её дома. Подойдёт и друг, и коллега.</p><div class="ba"><div><h4>Что тяжело близкому</h4><textarea></textarea></div><div><h4>Что тяжело мне</h4><textarea></textarea></div></div><h3>Прекращаем</h3><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Напоминать десятый раз</span></label><label><input type="checkbox"><span>Молча доделывать, а потом злиться</span></label><label><input type="checkbox"><span>Стыдить при детях или друзьях</span></label><label><input type="checkbox"><span>Решать важное в ссоре</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><h3>Договор</h3><div class="tblock"><table class="stack"><thead><tr><th style="width:18%">Кто</th><th style="width:52%">О чём прошу</th><th>С какого дня</th></tr></thead><tbody><tr><td class="head">Я прошу</td><td data-l="О чём прошу"><textarea></textarea></td><td data-l="С какого дня"><input type="text"></td></tr><tr><td class="head">Близкий просит</td><td data-l="О чём прошу"><textarea></textarea></td><td data-l="С какого дня"><input type="text"></td></tr></tbody></table></div><div class="grid2"><div class="field"><label>Слово, после которого оба берут паузу</label><input type="text"></div><div class="field"><label>Десять минут по воскресеньям: во сколько</label><input type="text"></div></div><div class="field"><label>Кто что делает, если всё рухнуло</label><textarea></textarea></div><p class="no-print">Дома можно дать почитать <a href="#family">страницу для близкого</a>.</p><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Объясните про батарейку: молчание после гостей это восстановление, обиды в нём нет. Договоритесь говорить прямо, без намёков.</p></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: первое воскресенье</h3><div class="checks one"><label><input type="checkbox"><span>Десять минут: что у нас на неделе и кто за что отвечает</span></label></div></div>
+</section>
+<section class="page" id="sg" data-short="Г" data-stage="3" data-track="ras">
+  <span class="badge t">Добавочная встреча Г</span>
+  <h2>Люди и маска</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="Г"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Решаем, где маска ещё нужна, а где её можно снять.</p>
+  
+<h3>Что я прячу</h3><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Рассеянность</span></label><label><input type="checkbox"><span>Движения руками</span></label><label><input type="checkbox"><span>Усталость от людей</span></label><label><input type="checkbox"><span>Незнание правил</span></label><label><input type="checkbox"><span>Прямоту</span></label><label><input type="checkbox"><span>Свои интересы</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div><div class="grid2"><div class="field"><label>Батарейка утром дня в маске, 0–10</label><input type="text"></div><div class="field"><label>Вечером, 0–10</label><input type="text"></div></div><h3>Три места</h3><p>Где травля или увольнение настоящие, маска защищает. Снимать её там не нужно.</p><div class="grid3"><div class="field"><label>Маска защищает</label><textarea></textarea></div><div class="field"><label>Можно наполовину</label><textarea></textarea></div><div class="field"><label>Можно снять</label><textarea></textarea></div></div><h3>Одна фраза о себе</h3><p>С диагнозом или без него.</p><div class="box"><p>«Я быстро устаю от шума, поэтому уйду пораньше. Мне у вас хорошо».</p></div><div class="field"><label>Моя фраза</label><textarea></textarea></div><div class="grid2"><div class="field"><label>Кому скажу</label><input type="text"></div><div class="field"><label>Где есть похожие на меня</label><input type="text"></div></div><div class="memo out"><div class="field"><label>Мой вывод: что пригодится потом</label><textarea></textarea></div></div><div class="home"><h3>Домой: один человек и один час</h3><div class="checks one"><label><input type="checkbox"><span>Сказал(а) фразу одному человеку</span></label><label><input type="checkbox"><span>Час без маски там, где безопасно</span></label></div></div>
+</section>
+<section class="page" id="s12" data-short="12" data-stage="3">
+  <span class="badge">Встреча 12</span>
+  <h2>План возврата</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="12"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту встречу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Система сломается, это нормально. Готовим первые пятнадцать минут.</p>
+  
+<h3>Срыв, которого ещё не было</h3><p>Представьте самый вероятный: отпуск, болезнь, новый начальник. Список закрыт месяц.</p><div class="flow"><div class="step"><label>Что случилось</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что я брошу первым</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что скажет критик</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что делаю в первые пятнадцать минут</label><textarea></textarea></div></div><h3>Первые признаки</h3><div class="cblock"><div class="checks"><label><input type="checkbox"><span>Список закрыт три дня</span></label><label><input type="checkbox"><span>Подъём поплыл</span></label><label><input type="checkbox"><span>Копятся непрочитанные</span></label><label><input type="checkbox"><span>Избегаю писем и звонков</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ свой</button></div><h3>Три опоры, которые остаются</h3><p>Их вписываем на страницу <a href="#plan">«Вернуться за пятнадцать минут»</a>. <span class="no-print">Сейчас там: <b><span data-mirror="k1" data-e="первая"></span>, <span data-mirror="k2" data-e="вторая"></span>, <span data-mirror="k3" data-e="третья"></span></b></span></p><h3>Было и стало</h3><div class="tblock"><table class="stack"><thead><tr><th style="width:34%">Что</th><th style="width:33%">На первой встрече</th><th>Сейчас</th></tr></thead><tbody><tr><td class="head">Моя цель</td><td data-l="На первой встрече"><textarea></textarea></td><td data-l="Сейчас"><textarea></textarea></td></tr><tr><td class="head">Список, дней из 7</td><td data-l="На первой встрече"><textarea></textarea></td><td data-l="Сейчас"><textarea></textarea></td></tr><tr><td class="head">Возврат после пропуска, дней</td><td data-l="На первой встрече"><textarea></textarea></td><td data-l="Сейчас"><textarea></textarea></td></tr><tr><td class="head">Стыд, от 0 до 10</td><td data-l="На первой встрече"><textarea></textarea></td><td data-l="Сейчас"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addOwnRow(this)">+ строка</button></div><h3>Курс закончен, если</h3><p>Нужны все три. Если чего-то нет, добавляем встречи.</p><div class="checks one"><label><input type="checkbox"><span>Сам(а) нахожу, в каком месте порвалось</span></label><label><input type="checkbox"><span>После последнего срыва вернулся(ась) без звонка терапевту</span></label><label><input type="checkbox"><span>Знаю три опоры, которые остаются</span></label></div><h3>Даты</h3><div class="grid2"><div class="field"><label>Через месяц</label><input type="text"></div><div class="field"><label>Через 3 месяца</label><input type="text"></div><div class="field"><label>Через полгода</label><input type="text"></div><div class="field"><label>Через год</label><input type="text"></div></div><div class="thint" data-track="ras"><p><b>Если вы аутичны.</b> Конец курса сам по себе перемена. Попросите предупредить о нём за четыре встречи и снижать частоту постепенно.</p></div><div class="memo out"><div class="field"><label>Письмо себе на плохую неделю</label><textarea></textarea></div></div><div class="home"><h3>Домой: страница возврата рядом со списком</h3><div class="checks"><label><input type="checkbox"><span>Карточка в телефоне</span></label><label><input type="checkbox"><span>Карточка там, где лежит список</span></label></div></div>
+</section>
+<section class="page" id="boost" data-short="после"><h2>Год после курса</h2>
+<p>Короткие встречи через 1, 3, 6 и 12 месяцев. Вопросы всегда одни. Перед встречей заполните ещё и <a href="#scales">цифры недели</a>.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:18%">Когда</th><th style="width:28%">Что сломалось</th><th style="width:28%">Чем подпёр(ла)</th><th>Что обновить</th></tr></thead><tbody><tr><td class="head">Через месяц</td><td data-l="Что сломалось"><textarea></textarea></td><td data-l="Чем подпёр(ла)"><textarea></textarea></td><td data-l="Что обновить"><textarea></textarea></td></tr><tr><td class="head">Через 3 месяца</td><td data-l="Что сломалось"><textarea></textarea></td><td data-l="Чем подпёр(ла)"><textarea></textarea></td><td data-l="Что обновить"><textarea></textarea></td></tr><tr><td class="head">Через полгода</td><td data-l="Что сломалось"><textarea></textarea></td><td data-l="Чем подпёр(ла)"><textarea></textarea></td><td data-l="Что обновить"><textarea></textarea></td></tr><tr><td class="head">Через год</td><td data-l="Что сломалось"><textarea></textarea></td><td data-l="Чем подпёр(ла)"><textarea></textarea></td><td data-l="Что обновить"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addOwnRow(this)">+ строка</button></div>
+<p class="no-print"><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p></section>
+<section class="page" id="family" data-short="близкому"><h2>Страница для близкого</h2>
+<p>У близкого вам человека СДВГ. Его мозг хуже держит время, планы и скучные дела, и силой воли это не чинится. Он помнит, что обещал, и ему правда стыдно. Помогают вещи снаружи: список, календарь, будильник, человек рядом.</p>
+<div class="ba"><div><h4>Помогает</h4><ul><li>Одна просьба за раз, лучше сообщением</li><li>Дата и час: «в пятницу до шести»</li><li>Посидеть рядом, пока он начинает. Разговаривать не нужно</li><li>Заметить сделанное в тот же день</li><li>Десять минут по воскресеньям: что у нас на неделе</li></ul></div>
+<div><h4>Мешает</h4><ul><li>Напоминать десятый раз. Пусть напоминает телефон</li><li>Молча доделать за него, а потом злиться</li><li>«Соберись», «ты просто не хочешь»</li><li>Решать важное во время ссоры</li></ul></div></div>
+<div class="thint" data-track="ras"><p><b>Он ещё и аутичен.</b> Тишина после гостей для него отдых, на вас он не обижен. О переменах говорите заранее и письменно. Говорите прямо, намёк может не дойти. Когда он перегружен, вопросов не задавайте: приглушите свет и звук и подождите.</p></div>
+<h3>И о вас</h3>
+<p>Скорее всего, вы несёте больше, чем договаривались. Выберите одно дело, которое отдадите насовсем, даже если сделают его по-своему. И найдите в неделе время, которое принадлежит только вам.</p>
+<div class="grid2"><div class="field"><label>Дело, которое я отдаю</label><input type="text"></div><div class="field"><label>Моё время</label><input type="text"></div></div>
+<div class="box warn"><p><b>Он говорит, что не хочет жить?</b> Спросите прямо, думает ли он о самоубийстве, и не оставляйте одного. При опасности сейчас звоните <a href="tel:112">112</a> или <a href="tel:103">103</a>.</p></div>
+<p class="no-print"><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p></section>
+<section class="page" id="spare" data-short="ещё"><h2>Чистые листы</h2><p class="no-print">«Факт и приговор» и замеры времени сверх плана. <button class="small no-web" onclick="printOne(this)">Распечатать только листы</button> <button class="small" onclick="copyOne(this)">Скопировать ответы</button></p>
+<h3>Угадать и засечь</h3><div class="tblock" data-kind="guess"><table class="stack"><thead><tr><th style="width:40%">Дело</th><th style="width:18%">Думаю, минут</th><th style="width:18%">На деле, минут</th><th>Что съело время</th></tr></thead><tbody data-grow="1"><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr><tr class="guess"><td data-l="Дело"><textarea data-f="what"></textarea></td><td class="q q3" data-l="Думаю, минут"><input type="text" class="tiny" inputmode="numeric" data-f="g"></td><td class="q q3" data-l="На деле, минут"><input type="text" class="tiny" inputmode="numeric" data-f="r"></td><td data-l="Что съело время"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div><h3>Факт и приговор</h3><div class="sblock"><div class="cards"><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сразу</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Факт: что увидела бы камера</label><textarea data-k="k2"></textarea></div><div class="field"><label>Приговор: что говорит критик</label><textarea data-k="k3" data-f="what"></textarea></div><div class="field half"><label>Верю, %</label><input data-k="k4" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>Через час</h4><div class="field"><label>Где порвалось и какой опоры не хватило</label><textarea data-k="k5"></textarea></div><div class="field"><label>Что бы я сказал(а) другу</label><textarea data-k="k6"></textarea></div><div class="field half"><label>Верю теперь, %</label><input data-k="k7" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сразу</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Факт: что увидела бы камера</label><textarea data-k="k2"></textarea></div><div class="field"><label>Приговор: что говорит критик</label><textarea data-k="k3" data-f="what"></textarea></div><div class="field half"><label>Верю, %</label><input data-k="k4" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>Через час</h4><div class="field"><label>Где порвалось и какой опоры не хватило</label><textarea data-k="k5"></textarea></div><div class="field"><label>Что бы я сказал(а) другу</label><textarea data-k="k6"></textarea></div><div class="field half"><label>Верю теперь, %</label><input data-k="k7" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div></div><button class="no-print" onclick="addCard(this)">+ ещё лист</button></div><div class="sw"><h3>Сводка</h3><div class="summary" data-sum="verdicts"></div></div></section>
+<footer>
+  <p>Толкачев Павел @psymozg</p>
+  <p>Построена на КПТ Сафрена и программе Соланто для взрослых с СДВГ, пауза взята из ДПТ, работа с критиком из схема-терапии. Тетрадь дополняет терапию и не заменяет её.</p>
+</footer></div>
+<div id="ubar" class="no-print" data-own hidden></div>
+<div id="menu" class="no-print" data-own hidden></div>
+<div id="note" class="no-print" role="status" data-own hidden></div>
+<template id="t-sheet" data-own><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сразу</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Факт: что увидела бы камера</label><textarea data-k="k2"></textarea></div><div class="field"><label>Приговор: что говорит критик</label><textarea data-k="k3" data-f="what"></textarea></div><div class="field half"><label>Верю, %</label><input data-k="k4" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>Через час</h4><div class="field"><label>Где порвалось и какой опоры не хватило</label><textarea data-k="k5"></textarea></div><div class="field"><label>Что бы я сказал(а) другу</label><textarea data-k="k6"></textarea></div><div class="field half"><label>Верю теперь, %</label><input data-k="k7" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div></template>
+<script data-own>
+const V = 1; /* версия разметки в черновиках */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const num = v => parseFloat(String(v == null ? '' : v).replace(',', '.').replace(/[^0-9.\-]/g, ''));
+const $$ = (q, r) => [...(r || document).querySelectorAll(q)];
+const one = (q, r) => (r || document).querySelector(q);
+const wrapEl = () => one('.wrap');
+const txt = x => x.textContent.replace(/\s+/g, ' ').trim();
+const rnd = () => Math.random().toString(36).slice(2, 8);
+const html = s => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstElementChild; };
+const isDoctor = () => document.body.dataset.mode === 'doctor';
+let editing = false;
+
+/* тетрадь открыта файлом или внутри другой страницы (по ссылке Claude печать и обычное скачивание закрыты) */
+const WEB = !!(window.claude && window.claude.use) || window.self !== window.top;
+let DL = null;
+if (WEB) {
+  document.documentElement.classList.add('web');
+  if (window.claude && window.claude.use) {
+    Promise.resolve(window.claude.use('downloads')).then(d => { if (d) { DL = d; document.documentElement.classList.add('dl'); } }).catch(() => {});
+  }
+}
+let noteTimer = null;
+function note(text) {
+  const n = one('#note');
+  clearTimeout(noteTimer); n.textContent = text; n.hidden = !text;
+  noteTimer = setTimeout(() => { n.hidden = true; }, 4500);
+}
+
+/* ---------- строки, листы, свои варианты ---------- */
+function clearIn(el) {
+  $$('input', el).forEach(i => {
+    if (i.type === 'checkbox') { i.checked = false; i.removeAttribute('checked'); }
+    else { i.value = ''; i.removeAttribute('value'); }
+  });
+  $$('textarea', el).forEach(t => { t.value = ''; t.textContent = ''; t.style.height = ''; });
+}
+const filled = r => $$('input,textarea', r).some(x => x.type === 'checkbox' ? x.checked : x.value.trim() !== '');
+const phone = () => window.matchMedia('(max-width:640px)').matches;
+/* на телефоне видны заполненные строки и одна пустая под ними, на компьютере и в печати все */
+function collapse() {
+  $$('tbody[data-grow]').forEach(tb => {
+    const rs = [...tb.children]; let last = -1;
+    rs.forEach((r, i) => { if (filled(r)) last = i; });
+    const show = Math.max(0, last + 1, Number(tb.dataset.show || 0));
+    rs.forEach((r, i) => r.classList.toggle('extra', i > show));
+  });
+}
+function addRow(btn) {
+  if (editing) pushUndo();
+  const tb = one('tbody', btn.closest('.tblock'));
+  if (phone() && !editing) {
+    const hid = [...tb.children].findIndex(r => r.classList.contains('extra'));
+    if (hid > 0) { tb.dataset.show = String(hid); collapse(); return; }
+    tb.dataset.show = String(tb.children.length);
+  }
+  const r = clean(tb.lastElementChild.cloneNode(true));
+  clearIn(r); tb.appendChild(r); refresh(); if (editing) redecorate(); autosave();
+}
+function addCard(btn) {
+  if (editing) pushUndo();
+  const box = btn.previousElementSibling, last = box.lastElementChild;
+  const c = last ? clean(last.cloneNode(true)) : one('#t-sheet').content.firstElementChild.cloneNode(true);
+  clearIn(c); box.appendChild(c); refresh(); if (editing) redecorate(); autosave();
+}
+const OWNX = '<button type="button" class="x no-print" onclick="dropOwn(this)" aria-label="Убрать">✕</button>';
+/* свой пункт: у клиента это его ответ, у врача часть тетради, она попадает в бланк */
+function addOwn(btn) {
+  const box = btn.previousElementSibling;
+  if (editing) { newItemIn(box); return; }
+  const l = html('<label class="own"' + (isDoctor() ? ' data-keep' : '') + '><input type="checkbox"' + (isDoctor() ? '' : ' checked') + '><input type="text" placeholder="впишите своё">' + OWNX + '</label>');
+  box.insertBefore(l, one('.blank', box)); one('input[type=text]', l).focus(); autosave();
+}
+function addOwnRow(btn) {
+  const tb = one('tbody', btn.closest('.tblock'));
+  if (editing) { newRowIn(tb); return; }
+  if (!tb.lastElementChild) return;
+  const r = tb.lastElementChild.cloneNode(true);
+  clearIn(r); r.classList.remove('own', 'extra'); r.removeAttribute('data-keep');
+  const next = nextName(r);
+  if (next) { one('td.head', r).textContent = next; tb.appendChild(r); refresh(); one('input,textarea', r).focus(); autosave(); return; }
+  r.classList.add('own'); if (isDoctor()) r.dataset.keep = '';
+  $$('td.head,td.say', r).forEach((td, i) => { td.innerHTML = '<input type="text" class="ot" placeholder="впишите своё">' + (i ? '' : OWNX); });
+  tb.appendChild(r); refresh(); one('.ot', r).focus(); autosave();
+}
+/* «Неделя 8» продолжается как «Неделя 9» */
+function nextName(r) {
+  const h = one('td.head', r); if (!h || one('input', h)) return '';
+  const m = /^(\D*?)(\d+)$/.exec(txt(h)); return m ? m[1] + (Number(m[2]) + 1) : '';
+}
+function dropOwn(btn) { btn.closest('.own').remove(); refresh(); autosave(); }
+
+/* ---------- карта, повторы ответов ---------- */
+const LET = { a: 'А', b: 'Б', c: 'В', d: 'Г', e: 'Д' };
+const picks = () => $$('[data-pick]').filter(i => i.checked).map(i => i.dataset.pick);
+function applyTracks() {
+  const on = picks(), w = wrapEl();
+  if (on.length) w.setAttribute('data-tracks', on.join(' ')); else w.removeAttribute('data-tracks');
+}
+function applyDone() {
+  $$('.tile').forEach(t => { const c = one('[data-done="' + t.dataset.tile + '"]'); t.classList.toggle('ok', !!(c && c.checked)); });
+}
+function mirror() {
+  $$('[data-mirror]').forEach(m => {
+    const src = one('[data-src="' + m.dataset.mirror + '"]');
+    const v = src ? src.value.trim() : '', p = 'tel' in m.dataset ? /\+?\d[\d\s()\-]{5,}\d/.exec(v) : null;
+    m.textContent = v;
+    if (p) { /* номер на карточке можно нажать */
+      const a = document.createElement('a'); a.href = 'tel:' + p[0].replace(/[^\d+]/g, ''); a.textContent = p[0];
+      m.textContent = ''; m.append(v.slice(0, p.index), a, v.slice(p.index + p[0].length));
+    }
+  });
+}
+const seenBy = s => !s.dataset.track || picks().includes(s.dataset.track);
+const titleOf = s => { const b = one('.badge', s), h = one('h2', s); return [b, h].filter(Boolean).map(txt).filter(Boolean).join('. '); };
+/* карта, список разделов и имена дорожек собираются из самих разделов: их можно переименовать, скопировать, удалить */
+function nav() {
+  const secs = $$('.wrap > section');
+  $$('.tiles[data-stage]').forEach(box => {
+    $$('.tile:not([data-fix])', box).forEach(t => t.remove());
+    const fix = one('[data-fix]', box);
+    secs.filter(s => s.dataset.stage === box.dataset.stage && seenBy(s)).forEach(s => {
+      const a = document.createElement('a'), b = document.createElement('b'), t = document.createElement('span');
+      a.className = 'tile'; a.href = '#' + s.id; a.dataset.tile = s.dataset.short; b.textContent = s.dataset.short; t.textContent = txt(one('h2', s));
+      a.append(b, t); box.insertBefore(a, fix);
+    });
+  });
+  Object.keys(LET).forEach(k => {
+    const s = one('.wrap > section[data-track="' + k + '"]'), p = one('[data-pick="' + k + '"]');
+    if (!p) return;
+    p.closest('label').hidden = !s;
+    if (!s) { p.checked = false; return; }
+    const name = txt(one('h2', s)) || 'Без названия';
+    p.nextElementSibling.textContent = LET[k] + '. ' + name;
+    $$('.thint[data-track="' + k + '"] .tn').forEach(b => { b.textContent = name + '.'; });
+  });
+  $$('.links a').forEach(a => { a.hidden = !one(a.getAttribute('href')); });
+  const j = one('#jump'), on = picks();
+  if (j) {
+    j.textContent = ''; j.append(new Option('Перейти к…', ''));
+    secs.forEach(s => { if (s.id !== 'intro' && seenBy(s)) j.append(new Option(titleOf(s), s.id)); });
+    j.append(new Option(isDoctor() ? 'Закрыть режим врача' : 'Режим врача', '@doc'));
+  }
+  const po = one('.print-only'), f = one('footer'); if (po && f) po.innerHTML = clean(f.cloneNode(true)).innerHTML;
+}
+function jump(s) {
+  const v = s.value; s.value = '';
+  if (v === '@doc') { setDoctor(!isDoctor()); return; }
+  const t = v && document.getElementById(v);
+  if (t) t.scrollIntoView();
+}
+
+/* ---------- сводки ---------- */
+const cellOf = e => f => { const x = one('[data-f="' + f + '"]', e); return x ? x.value.trim() : ''; };
+const mean = (es, k) => es.reduce((x, e) => x + e[k], 0) / es.length;
+const show1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const plural = (n, a, b, c) => { const d = n % 100, k = n % 10; return d > 10 && d < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
+function bar(e, max, words) {
+  const X = v => 8 + Math.max(0, Math.min(max, v)) / max * 184;
+  let s = '<svg viewBox="0 0 200 22" role="img" aria-label="' + words[0] + ' ' + show1(e.b) + (isNaN(e.a) ? '' : ', ' + words[1] + ' ' + show1(e.a)) + '">';
+  s += '<line x1="8" x2="192" y1="11" y2="11" stroke="#dfe5e8" stroke-width="2"/>';
+  if (!isNaN(e.a)) s += '<line x1="' + X(e.b) + '" x2="' + X(e.a) + '" y1="11" y2="11" stroke="#5b4f9e" stroke-width="3"/>';
+  s += '<circle cx="' + X(e.b) + '" cy="11" r="5.5" fill="#fff" stroke="#5b6a72" stroke-width="2.5"/>';
+  if (!isNaN(e.a)) s += '<circle cx="' + X(e.a) + '" cy="11" r="6" fill="#5b4f9e" stroke="#fff" stroke-width="1.5"/>';
+  return s + '</svg>';
+}
+const dot = (fill, line) => '<svg viewBox="0 0 14 14" style="width:14px;min-width:14px;height:14px"><circle cx="7" cy="7" r="' + (line ? 5 : 6) + '" fill="' + fill + '"' + (line ? ' stroke="' + line + '" stroke-width="2.5"' : '') + '/></svg>';
+const legend = w => '<div class="legend"><span>' + dot('#fff', '#5b6a72') + w[0] + '</span><span>' + dot('#5b4f9e') + w[1] + '</span></div>';
+/* пары «было и стало» из строк или листов */
+const pairs = q => $$('.wrap ' + q).map(e => { const g = cellOf(e); return { what: g('what'), b: num(g('b')), a: num(g('a')) }; });
+function pairTable(es, max, words, head, unit) {
+  return legend(words) + '<table class="stack"><thead><tr><th>' + head + '</th><th style="width:40%">От 0 до ' + max + unit + '</th></tr></thead><tbody>' +
+    es.map(e => '<tr><td>' + esc(e.what || 'без названия') + '</td><td>' + bar(e, max, words) + '<span class="nums">' + show1(e.b) + ' → ' + show1(e.a) + unit + '</span></td></tr>').join('') + '</tbody></table>';
+}
+const KIND = { a: ['Забыл(а)', 'встреча 2', '#s2'], b: ['Уплыл(а)', 'встречи 3 и 6', '#s6'], c: ['Не начал(а)', 'встреча 5', '#s5'], d: ['Вспыхнул(а)', 'встреча 9', '#s9'], e: ['Отвернулся(ась)', 'встречи 7 и 10', '#s7'] };
+const SUMS = {
+  rips(box) {
+    const rows = $$('.wrap tr.rip').map(r => ({ k: $$('[data-c]', r).filter(i => i.checked).map(i => i.dataset.c), d: num(cellOf(r)('ret')) })).filter(r => r.k.length);
+    if (!rows.length) return '<p class="hint">Здесь будет видно, где рвётся чаще всего. Отметьте место хотя бы в одной строке.</p>';
+    const cnt = Object.keys(KIND).map(k => [k, rows.filter(r => r.k.includes(k)).length]).filter(x => x[1]).sort((x, y) => y[1] - x[1]);
+    const ds = rows.filter(r => !isNaN(r.d)), max = cnt[0][1], n = rows.length, lead = cnt.filter(x => x[1] === max);
+    let h = '<p class="big">Записано срывов: <b>' + n + '</b>. ' + (n > 2 && lead.length === 1 ? 'Чаще всего: <b>' + KIND[lead[0][0]][0].toLowerCase() + '</b>. ' : '') + (ds.length ? 'Возврат в среднем через <b>' + show1(ds.reduce((x, r) => x + r.d, 0) / ds.length) + '</b> ' + plural(Math.round(ds.reduce((x, r) => x + r.d, 0) / ds.length), 'день', 'дня', 'дней') + '.' : '') + '</p>';
+    return h + '<table class="keep"><tbody>' + cnt.map(x => '<tr><td>' + KIND[x[0]][0] + '</td><td class="w"><span class="hbar" style="width:' + Math.round(x[1] / max * 100) + '%"></span></td><td class="nums">' + x[1] + '</td><td><a href="' + KIND[x[0]][2] + '">' + KIND[x[0]][1] + '</a></td></tr>').join('') + '</tbody></table>';
+  },
+  time() {
+    const es = $$('.wrap tr.guess').map(r => { const g = cellOf(r); return { g: num(g('g')), r: num(g('r')) }; }).filter(e => e.g > 0 && e.r > 0);
+    if (!es.length) return '<p class="hint">Когда в строке будут обе цифры, здесь появится ваш личный запас времени.</p>';
+    const k = es.reduce((x, e) => x + e.r, 0) / es.reduce((x, e) => x + e.g, 0), pc = Math.round((k - 1) * 20) * 5;
+    return '<p class="big">Замеров: <b>' + es.length + '</b>. ' + (pc >= 5 ? 'Дела занимают в среднем в <b>' + show1(k) + '</b> раза больше времени, чем кажется. Прибавляйте к своей оценке <b>' + pc + '%</b>.' : pc <= -5 ? 'Дела занимают меньше времени, чем кажется: примерно <b>' + Math.round(k * 100) + '%</b> от вашей оценки.' : 'Вы угадываете почти точно.') + '</p>' + (es.length < 5 ? '<p class="hint">После пяти замеров цифра станет надёжнее.</p>' : '');
+  },
+  folders() {
+    const es = pairs('tr.folder').filter(e => !isNaN(e.b) && !isNaN(e.a));
+    if (!es.length) return '<p class="hint">Сводка появится, когда в строке будут обе цифры: чего ждали и что оказалось.</p>';
+    const b = mean(es, 'b'), a = mean(es, 'a');
+    return '<p class="big">Открыто папок: <b>' + es.length + '</b>. Ждали в среднем <b>' + show1(b) + '</b>, оказалось <b>' + show1(a) + '</b>.</p>' + pairTable(es, 10, ['ждал(а)', 'оказалось'], 'Папка', '');
+  },
+  verdicts(box) {
+    const es = pairs('.sheet.exp').filter(e => !isNaN(e.b) && !isNaN(e.a));
+    if (!es.length) return '<p class="hint">Сводка появится, когда на листе будут обе цифры: верю и верю теперь.</p>';
+    let h = '<p class="big">Проверено приговоров: <b>' + es.length + '</b>. Верили в среднем на <b>' + Math.round(mean(es, 'b')) + '%</b>, теперь на <b>' + Math.round(mean(es, 'a')) + '%</b>.</p>';
+    return box.classList.contains('short') ? h : h + pairTable(es, 100, ['верил(а)', 'верю теперь'], 'Приговор', '%');
+  },
+  hours() {
+    const v = $$('.wrap [data-h]').map(i => num(i.value)).filter(x => !isNaN(x));
+    if (v.length < 2) return '<p class="hint">Остаток посчитается, когда будут хотя бы две цифры.</p>';
+    const left = Math.round(168 - v.reduce((x, y) => x + y, 0));
+    if (left <= 0) return '<p class="big">Уже больше 168 часов. Что-то из этого делается за счёт сна.</p>';
+    const free = Math.round(left / 4);
+    return '<p class="big">Остаётся <b>' + left + '</b> ' + plural(left, 'час', 'часа', 'часов') + '. Четверть, примерно <b>' + free + '</b>, оставьте пустой. На дела и отдых <b>' + (left - free) + '</b>.</p>';
+  }
+};
+function summary() { $$('.summary').forEach(box => { const f = SUMS[box.dataset.sum]; if (f) box.innerHTML = f(box); }); }
+
+/* ---------- график шкал ---------- */
+const COL = ['#5b4f9e', '#1f7a6d', '#b0531b'];
+const abbr = t => { let m; if ((m = /^Встреча\s+([\d.]+)/.exec(t))) return m[1]; if (/^Через\s+месяц/.test(t)) return '+1'; if ((m = /^Через\s+(\d+)\s+мес/.exec(t))) return '+' + m[1]; if (/^Через\s+полгода/.test(t)) return '+6'; if (/^Через\s+год/.test(t)) return '+12'; return t.length > 7 ? t.slice(0, 6) + '…' : t; };
+function drawScales() {
+  const el = one('#scale-chart'), body = one('#scales-body'); if (!el || !body) return;
+  const rows = [...body.rows], heads = [...body.closest('table').rows[0].cells].slice(1, 4).map(th => txt(th).replace(/,?\s*0.10\s*$/, '').replace(/^Открывал\(а\) список, дней из 7$/, 'Список, дней из 7').replace(/^Возврат после пропуска, дней$/, 'Возврат, дней').replace(/^Стыд за несделанное$/, 'Стыд'));
+  const names = rows.map(r => { const h = r.cells[0], i = one('input', h); return abbr(i ? i.value.trim() : txt(h)); });
+  const data = heads.map((s, k) => rows.map((tr, i) => { const x = $$('input[data-s]', tr)[k]; const v = x ? num(x.value) : NaN; return [i, v]; }).filter(p => !isNaN(p[1])));
+  if (!data.some(d => d.length >= 2)) { el.innerHTML = '<p class="hint">График появится, когда будут заполнены хотя бы две строки.</p>'; return; }
+  const W = Math.max(300, Math.min(640, el.clientWidth || 640)), H = 250, l = 34, r = 16, t = 12, b = 30, n = Math.max(1, names.length - 1);
+  const skip = Math.ceil(26 / ((W - l - r - 34) / n)); /* на узком экране подписываем через одну */
+  const X2 = i => l + 14 + i / n * (W - l - r - 34), Y = v => t + (10 - Math.max(0, Math.min(10, v))) / 10 * (H - t - b);
+  let g = '';
+  [0, 5, 10].forEach(v => { g += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e3e9e7"/><text x="' + (l - 8) + '" y="' + (Y(v) + 5) + '" text-anchor="end">' + v + '</text>'; });
+  names.forEach((s, i) => { if (i % skip) return; g += '<text x="' + X2(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(s) + '</text>'; });
+  data.forEach((d, k) => {
+    if (d.length > 1) g += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="2.5" stroke-linejoin="round" points="' + d.map(p => X2(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ') + '"/>';
+    d.forEach(p => { g += '<circle cx="' + X2(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="5" fill="' + COL[k] + '" stroke="#fff" stroke-width="2"/>'; });
+  });
+  el.innerHTML = '<div class="legend">' + heads.map((s, k) => '<span><svg viewBox="0 0 14 14" style="width:14px;height:14px;margin:0"><circle cx="7" cy="7" r="6" fill="' + COL[k] + '"/></svg>' + esc(s) + '</span>').join('') + '</div><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(heads.join(', ')) + ' по ходу курса">' + g + '</svg>';
+}
+
+function refresh() {
+  const h1 = one('.wrap h1'); if (h1 && txt(h1)) document.title = txt(h1);
+  $$('.wrap .sheet .ctitle').forEach((t, i) => { t.textContent = 'Лист ' + (i + 1); });
+  $$('tbody[data-num]').forEach(tb => [...tb.children].forEach((tr, i) => { const td = one('td.n', tr); if (td) td.textContent = i + 1; }));
+  applyTracks(); nav(); applyDone(); mirror(); summary(); drawScales(); collapse(); 
+  $$('textarea').forEach(fit);
+}
+function fit(t) { if (!t.offsetParent) return; if (!t.value) { t.style.height = ''; return; } t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+
+/* ---------- печать ---------- */
+/* поля меняем на обычный текст, чтобы длинные ответы не обрезались */
+function plainOn() {
+  plainOff();
+  $$('.wrap textarea, .wrap input[type=text]:not(.tiny)').forEach(t => {
+    if (!t.value.trim()) return;
+    const d = document.createElement('div'); d.className = 'pv'; d.textContent = t.value;
+    t.after(d); t.classList.add('pvh');
+  });
+}
+function plainOff() { $$('.pv').forEach(d => d.remove()); $$('.pvh').forEach(t => t.classList.remove('pvh')); }
+function printOne(btn) {
+  const s = btn.closest('section');
+  document.body.classList.add('one'); s.classList.add('only');
+  const back = () => { document.body.classList.remove('one'); s.classList.remove('only'); window.removeEventListener('afterprint', back); document.removeEventListener('pointerdown', back, true); };
+  window.addEventListener('afterprint', back);
+  setTimeout(() => document.addEventListener('pointerdown', back, true), 800);
+  window.print();
+}
+
+/* ---------- сохранение ---------- */
+function freeze() {
+  plainOff();
+  $$('.wrap input').forEach(i => {
+    if (i.type === 'checkbox') { if (i.checked) i.setAttribute('checked', ''); else i.removeAttribute('checked'); }
+    else i.setAttribute('value', i.value);
+  });
+  $$('.wrap textarea').forEach(t => { t.textContent = t.value; });
+}
+/* убирает из копии следы правки */
+function clean(root) {
+  $$('.ui', root).forEach(x => x.remove());
+  $$('[data-was]', root).forEach(calm);
+  const all = [root, ...$$('[contenteditable],.sel,label[for="-"]', root)];
+  all.forEach(x => {
+    x.removeAttribute('contenteditable');
+    if (x.getAttribute('for') === '-') x.removeAttribute('for');
+    if (x.classList.contains('sel')) { x.classList.remove('sel'); if (!x.className) x.removeAttribute('class'); }
+  });
+  return root;
+}
+const wrapHtml = () => { freeze(); return clean(wrapEl().cloneNode(true)).innerHTML; };
+let DOCID = document.body.dataset.docid || 'new';
+const key = () => 'sdvg-wb-' + DOCID;
+const homeKey = key();
+function baseName() {
+  const h = one('.wrap h1');
+  return (h ? txt(h) : '').replace(/\s*:\s*/g, ' - ').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/^[ .]+|[ .]+$/g, '') || 'Рабочая тетрадь';
+}
+function fileName(tail) {
+  const c = String(tail || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/^[ .]+|[ .]+$/g, '');
+  return baseName() + (c ? ' - ' + c : '') + '.html';
+}
+/* черновик лежит под именем открытого файла и под именем сохранённого: если файл не скачался, записи не пропадут */
+function store() {
+  const v = JSON.stringify({ v: V, t: Date.now(), html: wrapHtml() });
+  new Set([homeKey, key()]).forEach(k => { try { localStorage.setItem(k, v); } catch (e) {} });
+}
+let timer = null;
+function autosave() { clearTimeout(timer); timer = setTimeout(() => { timer = null; store(); }, 1200); }
+/* свернули браузер или закрыли вкладку раньше, чем сработал таймер: сохраняем сразу */
+const flush = () => { if (timer) { clearTimeout(timer); timer = null; store(); } };
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+window.addEventListener('pagehide', flush);
+
+function pageCopy(mode) {
+  freeze();
+  const c = document.documentElement.cloneNode(true), b = one('body', c);
+  [...c.attributes].forEach(x => { if (x.name !== 'lang') c.removeAttribute(x.name); });
+  $$('head > *, body > *', c).forEach(x => { if (!x.matches('[data-own],title,meta[charset],meta[name=viewport]')) x.remove(); });
+  clean(b); b.removeAttribute('class'); b.dataset.mode = mode;
+  $$('[inert]', b).forEach(x => x.removeAttribute('inert'));
+  ['#note', '#ubar', '#menu'].forEach(q => { const x = one(q, b); x.innerHTML = ''; x.hidden = true; });
+  one('#restore', b).hidden = true; one('#mine', b).hidden = true; one('#tm', b).hidden = true; { const x = one('#b-tm', b); x.textContent = 'Таймер'; x.className = ''; }
+  return c;
+}
+const asFile = c => '<!DOCTYPE html>\n' + c.outerHTML;
+function give(name, data) {
+  if (WEB) {
+    if (!DL) { note('Здесь файл не сохранить. Откройте тетрадь в браузере'); return; }
+    DL.save({ filename: name, data: data }).then(() => note('Файл сохранён'), e => {
+      if (e && e.code === 'declined') return;
+      note(e && e.code === 'host_unavailable' ? 'Приложение не умеет сохранять файлы. Откройте тетрадь в браузере' : 'Сохранить не получилось. Попробуйте ещё раз');
+    });
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type: 'text/html' })); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  note('Файл ищите в загрузках');
+}
+/* файл с ответами всегда открывается как у клиента и получает своё имя черновика, чтобы записи разных клиентов не смешались */
+function saveFilled() {
+  if (DOCID[0] !== 'd') { DOCID = 'd' + Date.now().toString(36) + rnd(); document.body.dataset.docid = DOCID; }
+  store();
+  document.body.dataset.saved = String(Date.now() + 1);
+  give(fileName((one('#pname') || {}).value), asFile(pageCopy('client')));
+}
+/* чистый файл: правки и дорожка остаются, ответы стираются */
+function wipe(root, keepOwn) {
+  $$('.own', root).forEach(x => {
+    if (!keepOwn || !('keep' in x.dataset)) { x.remove(); return; }
+    const own = $$(x.matches('tr') ? '.ot' : 'input[type=text]', x);
+    if (!own.some(i => (i.getAttribute('value') || '').trim())) { x.remove(); return; }
+    if (x.matches('tr')) {
+      own.forEach(i => { const td = i.closest('td'), v = i.getAttribute('value') || ''; td.textContent = v; });
+      x.classList.remove('own'); x.removeAttribute('data-keep'); if (!x.className) x.removeAttribute('class');
+    } else x.replaceWith(html('<label><input type="checkbox"><span>' + esc(own[0].getAttribute('value')) + '</span></label>'));
+  });
+  $$('input', root).forEach(i => { if (!i.matches('[data-pick],[data-keep]')) { i.removeAttribute('checked'); i.removeAttribute('value'); } });
+  $$('textarea', root).forEach(t => { if (!t.matches('[data-keep]')) t.textContent = ''; t.removeAttribute('style'); });
+  $$('.summary,.chart', root).forEach(x => { x.innerHTML = ''; });
+  $$('[data-mirror]', root).forEach(x => { x.textContent = ''; });
+  $$('.tile.ok', root).forEach(x => x.classList.remove('ok'));
+  $$('tbody[data-show]', root).forEach(x => x.removeAttribute('data-show'));
+  return root;
+}
+function blankOf(mode, keepOwn) {
+  const c = pageCopy(mode), b = one('body', c);
+  wipe(one('.wrap', b), keepOwn);
+  b.dataset.docid = (mode === 'client' ? 'c' : 'm') + Date.now().toString(36) + rnd();
+  b.removeAttribute('data-saved');
+  return asFile(c);
+}
+
+/* пункты, вписанные в режиме врача, могут быть и заготовкой, и ответом клиента: перед чистым файлом показываем их и спрашиваем */
+function askOwn(run) {
+  const a = $$('.wrap .own[data-keep]').map(x => $$('input[type=text]', x).map(i => i.value.trim()).filter(Boolean).join(': ')).filter(Boolean);
+  if (!a.length) { run(true); return; }
+  openMenu('Вписанные пункты: ' + a.length, [
+    { t: 'Оставить в тетради', d: a.slice(0, 6).join('; ') + (a.length > 6 ? ' и ещё ' + (a.length - 6) : ''), run: () => run(true) },
+    { t: 'Убрать', d: 'Если это ответы клиента', run: () => run(false) }
+  ]);
+}
+
+/* ---------- прошлые записи ---------- */
+const ORIG = wrapHtml();
+/* пока человек не решил, вернуть прошлые записи или стереть, остальное закрыто: иначе новый текст затрёт старый */
+function lock(on) {
+  one('#restore').hidden = !on;
+  [wrapEl(), one('.toolbar'), one('#docbar')].forEach(x => { if (x) x.toggleAttribute('inert', on); });
+}
+const when = t => new Date(t).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+function draft() { try { return JSON.parse(localStorage.getItem(key()) || 'null'); } catch (e) { return null; } }
+function checkDraft() {
+  const d = draft();
+  if (!d || !(d.t > Number(document.body.dataset.saved || 0))) return;
+  if (!isDoctor()) { putBack(d); refresh(); one('#mine-time').textContent = when(d.t); one('#mine').hidden = false; return; }
+  one('#restore-time').textContent = when(d.t);
+  lock(true);
+}
+function putBack(d) {
+  if (d.v >= V) { wrapEl().innerHTML = d.html; keepSheet(); } else transfer(html('<div>' + d.html + '</div>'), wrapEl());
+}
+function restoreDraft() { const d = draft(); if (d) putBack(d); lock(false); refresh(); }
+function dropDraft(btn) {
+  if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'Точно стереть?'; return; }
+  try { localStorage.removeItem(key()); } catch (e) {}
+  delete btn.dataset.sure; btn.textContent = 'Стереть'; lock(false);
+}
+/* кнопка «Стереть» возвращается в обычный вид; в сохранённую копию её взведённое состояние не попадает */
+function calm(x) { if (x.dataset.was) { x.textContent = x.dataset.was; x.removeAttribute('data-was'); } x.removeAttribute('data-sure'); }
+/* стереть всё с этого устройства: второе нажатие подтверждает */
+function eraseAll(btn) {
+  if (!btn.dataset.sure) {
+    btn.dataset.was = btn.textContent; btn.dataset.sure = '1'; btn.textContent = 'Точно стереть? Нажмите ещё раз';
+    setTimeout(() => { if (btn.isConnected) calm(btn); }, 6000);
+    return;
+  }
+  clearTimeout(timer); timer = null;
+  new Set([homeKey, key()]).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  wrapEl().innerHTML = ORIG; keepSheet(); one('#mine').hidden = true; calm(btn);
+  refresh(); window.scrollTo(0, 0);
+  note(document.body.dataset.saved ? 'Записи в браузере стёрты. Этот файл с ответами удалите отдельно' : 'Записи стёрты. Сохранённые файлы удалите отдельно');
+}
+/* заполненный план открывается сразу на карточке: на пике читать длинное трудно */
+function goPlan() {
+  const full = ['ph', 'place', 'first'].filter(k => { const x = one('[data-src="' + k + '"]'); return x && x.value.trim(); }).length > 1;
+  const p = (full && one('#card')) || one('#plan'); if (p) p.scrollIntoView({ behavior: 'instant', block: full ? 'center' : 'start' });
+}
+/* записи из первой версии тетради: разметка другая, поэтому переносим ответы по названиям полей */
+function transfer(from, to) {
+  const get = f => f.type === 'checkbox' ? f.hasAttribute('checked') : f.tagName === 'TEXTAREA' ? f.textContent : f.getAttribute('value') || '';
+  const put = (f, v) => { if (f.type === 'checkbox') f.checked = !!v; else f.value = v; };
+  $$('header.top,section', from).forEach(os => {
+    const ns = os.id ? one('#' + os.id, to) : one('header.top', to); if (!ns) return;
+    const used = new Set(), lost = [];
+    const give1 = (a, b) => { const v = get(a); if (!v) return; if (b && !used.has(b)) { used.add(b); put(b, v); } else if (a.type !== 'checkbox') lost.push(v); };
+    const F = 'input,textarea', body = r => $$('tbody', r).filter(t => one(F, t));
+    const nc = $$('.card.sheet', ns), nb = body(ns);
+    $$('.card.sheet', os).forEach((c, i) => {
+      let n = nc[i];
+      if (!n) { if (!filled2(c)) return; n = nc[nc.length - 1].cloneNode(true); clearIn(n); nc[nc.length - 1].after(n); nc.push(n); }
+      const nf = $$(F, n); $$(F, c).forEach((f, k) => give1(f, nf[k]));
+    });
+    body(os).forEach((t, i) => {
+      const n = nb[i];
+      [...t.rows].forEach((r, k) => {
+        if (n && !n.rows[k] && filled2(r)) { const x = n.rows[n.rows.length - 1].cloneNode(true); clearIn(x); n.appendChild(x); }
+        const nf = n && n.rows[k] ? $$(F, n.rows[k]) : []; $$(F, r).forEach((f, m) => give1(f, nf[m]));
+      });
+    });
+    const rest = r => $$(F, r).filter(f => !f.closest('.card.sheet,tbody,.blank') && !f.matches('[data-new]'));
+    const name = f => { const l = f.closest('label') || (f.closest('.field,.step') && one('label', f.closest('.field,.step'))); return f.type + '|' + (l ? txt(l) : ''); };
+    const nr = rest(ns); rest(os).forEach(f => give1(f, nr.find(x => !used.has(x) && name(x) === name(f))));
+    if (lost.length) { const x = html('<div class="field"><label>Из прошлой версии тетради</label><textarea></textarea></div>'); one('textarea', x).value = lost.join('\n'); ns.append(x); }
+  });
+}
+const filled2 = r => $$('input,textarea', r).some(f => f.type === 'checkbox' ? f.hasAttribute('checked') : (f.tagName === 'TEXTAREA' ? f.textContent : f.getAttribute('value') || '').trim());
+
+/* ---------- ответы раздела обычным текстом: вставить в сообщение врачу ---------- */
+function answers(s) {
+  const val = x => x.type === 'checkbox' ? (x.checked ? 'да' : '') : x.value.trim();
+  const out = []; let h3 = '', h4 = '';
+  const put = t => { if (h3) { out.push('', h3); h3 = ''; } if (h4) { out.push(h4 + ':'); h4 = ''; } out.push(t); };
+  $$('h3,h4,tbody tr,.field,.step,.thint,.checks label,.summary .big', s).forEach(el => {
+    if (el.matches('.blank')) return;
+    if (el.matches('h3')) { h3 = txt(el); h4 = ''; return; }
+    if (el.matches('h4')) { h4 = txt(el); return; }
+    if (el.matches('.big')) { put(txt(el)); return; }
+    if (el.matches('tr')) {
+      const hd = one('td.head', el), hi = hd && one('input', hd), ht = hi ? hi.value.trim() : hd ? txt(hd) : '';
+      const cells = $$('td', el).filter(td => td !== hd).map(td => {
+        const f = one('input,textarea', td), m = one('[data-mirror]', td);
+        const v = td.matches('.chips') ? $$('label', td).filter(l => one('input', l).checked).map(txt).join(', ') : f ? val(f) : m ? txt(m) : '';
+        const l = (td.dataset.l || '').replace(/\u2060/g, '');
+        return v ? (l ? l + (l.endsWith('…') ? ' ' : ': ') : '') + v : '';
+      }).filter(Boolean);
+      if (cells.length || (hi && ht)) put('• ' + [ht, cells.join('; ')].filter(Boolean).join('. '));
+      return;
+    }
+    if (el.matches('.checks label')) {
+      const c = one('input[type=checkbox]', el), own = one('input[type=text]', el), t = own ? own.value.trim() : txt(el);
+      if (t && c && c.checked) put('✓ ' + t); return;
+    }
+    if (el.matches('.thint')) { const f = one('textarea', el); if (f && val(f)) put(txt(one('.tn', el) || el) + ' ' + val(f)); return; }
+    const f = one(':scope > textarea, :scope > input', el), l = one(':scope > label', el);
+    if (f && val(f)) put((l ? txt(l) + ': ' : '') + val(f));
+  });
+  if (!out.length) return '';
+  const name = (one('#pname') || {}).value || '', dt = one('.smeta input[type=text]', s);
+  return [name.trim(), titleOf(s) + (dt && dt.value.trim() ? ', ' + dt.value.trim() : '')].filter(Boolean).join('\n') + '\n' + out.join('\n');
+}
+async function copyOne(btn) {
+  const t = answers(btn.closest('section'));
+  if (!t) { note('Здесь пока нет ответов'); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(x); x.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    x.remove();
+  }
+  note(ok ? 'Ответы скопированы, вставьте их в сообщение' : 'Скопировать не получилось');
+}
+
+/* ================= режим врача ================= */
+const PLAIN = (() => { const d = document.createElement('div'); try { d.contentEditable = 'plaintext-only'; } catch (e) { return 'true'; } return d.contentEditable === 'plaintext-only' ? 'plaintext-only' : 'true'; })();
+const undo = [];
+let sel = null, typed = false;
+/* тексты, которые можно менять прямо на странице */
+const TEXT = 'h1,h2,h3,h4,p,li,th,td,.badge,.field>label,.step>label,.checks>label>span,.smeta>label>span';
+const SKIP = '.summary,.chart,.map,.links,.ui,.own,.blank,.print-only,.ctitle,.n,svg';
+const ITEM = 'li,.checks>label,tbody>tr';
+const UNIT = ITEM + ',th,.step,.field';
+const HOLD = 'section,.home,.memo,.box,.card,.thint,.pair,.ba>div,.grid2,.grid3,.cards,.sblock';
+const FIX = '.badge,h2,.smeta,.secbar,.ctitle,.lead';
+
+function setDoctor(on) {
+  if (!on && editing) toggleEdit();
+  document.body.dataset.mode = on ? 'doctor' : 'client';
+  nav(); note(on ? 'Включён режим врача' : 'Так тетрадь видит клиент');
+}
+function toggleEdit() {
+  if (editing && document.activeElement) document.activeElement.blur();
+  editing = !editing;
+  document.body.classList.toggle('editing', editing);
+  one('#b-edit').textContent = editing ? 'Готово' : 'Редактировать';
+  pick(null);
+  if (editing) { redecorate(); note('Нажмите на любой текст, чтобы его изменить'); }
+  else { clean(wrapEl()); refresh(); store(); }
+}
+function pushUndo() { undo.push(wrapHtml()); if (undo.length > 40) undo.shift(); one('#b-undo').disabled = false; }
+function keepSheet() { const s = one('.wrap .card.sheet'); if (s) { const c = clean(s.cloneNode(true)); clearIn(c); one('#t-sheet').innerHTML = c.outerHTML; } }
+function undoLast() {
+  if (!undo.length) return;
+  const y = window.scrollY; pick(null);
+  wrapEl().innerHTML = undo.pop(); one('#b-undo').disabled = !undo.length; keepSheet();
+  refresh(); if (editing) redecorate(); window.scrollTo(0, y); autosave();
+}
+
+function canEdit(x) {
+  return !x.closest(SKIP) && !(x.matches('span') && x.closest('#intro')) && !one('input,textarea,select,button,p,li,table,[data-mirror]', x) && !(x.matches('td') && one('[data-l]', x));
+}
+const UI = s => { const x = html(s); x.classList.add('ui', 'no-print'); return x; };
+function decorate() {
+  const w = wrapEl();
+  $$(TEXT, w).forEach(x => { if (canEdit(x)) x.setAttribute('contenteditable', PLAIN); });
+  $$('label', w).forEach(l => l.setAttribute('for', '-')); /* нажатие на подпись не ставит галочку */
+  $$('ul,ol', w).forEach(l => { if (!l.closest(SKIP)) l.after(UI('<button class="add" data-add="li">+ пункт</button>')); });
+  $$('.checks', w).forEach(l => { if (!l.closest('.cblock') && !one('[data-pick]', l)) l.after(UI('<button class="add" data-add="check">+ пункт</button>')); });
+  $$('table', w).forEach(t => { const b = t.closest('.tblock'); if (!t.closest(SKIP) && !(b && one(':scope > button', b))) t.after(UI('<button class="add" data-add="row">+ строка</button>')); });
+  $$('.wrap > section').forEach(s => {
+    if (s.id !== 'intro') s.prepend(UI('<div class="secbar"><button data-sec="up" title="Раньше">↑</button><button data-sec="down" title="Позже">↓</button><button data-sec="copy">Копия</button><button data-sec="add">+ Раздел</button><button data-sec="del" class="dng">Удалить</button></div>'));
+    const h = $$(':scope > .home', s).pop(), more = () => UI('<button class="add" data-add="block">+ Добавить блок</button>');
+    if (h) { h.before(more()); h.append(more()); } else s.append(more());
+  });
+}
+function redecorate() { $$('.ui', wrapEl()).forEach(x => x.remove()); decorate(); if (sel && !sel.isConnected) pick(null); else place(); }
+
+/* что выбрано: пункт, строка, столбец, вопрос или целый блок */
+const kids = n => [...n.children].filter(x => !x.matches('.ui,.no-print,.blank'));
+function chain(el) {
+  const out = []; if (el.closest('#intro')) return out;
+  for (let n = el; n && !n.matches('section,.wrap,header,footer'); n = n.parentElement) {
+    if (n.matches('.ui') || n.matches(FIX)) continue;
+    if (n.matches(UNIT) || (n.parentElement && n.parentElement.matches(HOLD))) out.push(n);
+  }
+  return out.filter((n, i) => { const up = out[i + 1]; return !(up && n.parentElement === up && kids(up).length === 1 && !n.matches(ITEM)); });
+}
+const nameOf = u => u.matches('li,.checks>label') ? 'Пункт' : u.matches('tr') ? 'Строка' : u.matches('th') ? 'Столбец' : u.matches('.field') ? 'Вопрос' : u.matches('.step') ? 'Шаг'
+  : u.matches('.tblock,table') ? 'Таблица' : u.matches('ul,ol,.checks,.cblock') ? 'Список' : u.matches('.card.sheet') ? 'Лист' : u.matches('.home') ? 'Домашнее' : u.matches('.thint') ? 'Подсказка'
+  : u.matches('h3,h4') ? 'Заголовок' : u.matches('p') ? 'Текст' : 'Блок';
+const wholeOf = u => u.matches('.tblock,table') ? 'Вся таблица' : u.matches('ul,ol,.checks,.cblock') ? 'Весь список' : u.matches('.card.sheet') ? 'Весь лист' : u.matches('.home') ? 'Всё домашнее' : 'Весь блок';
+function pick(u) {
+  $$('.sel').forEach(x => { x.classList.remove('sel'); if (!x.className) x.removeAttribute('class'); });
+  sel = u; const ub = one('#ubar'); ub.hidden = !u; if (!u) return;
+  u.classList.add('sel');
+  const c = chain(u), up = c[c.indexOf(u) + 1], th = u.matches('th');
+  ub.innerHTML = '<span>' + nameOf(u) + '</span><button data-act="prev" title="' + (th ? 'Левее' : 'Выше') + '">' + (th ? '←' : '↑') + '</button><button data-act="next" title="' + (th ? 'Правее' : 'Ниже') + '">' + (th ? '→' : '↓') + '</button><button data-act="copy"' + (th ? ' title="Новый столбец">+' : '>Копия') + '</button><button data-act="del" title="Удалить">✕</button>' + (up ? '<button data-act="up">' + wholeOf(up) + '</button>' : '');
+  place();
+}
+function place() {
+  const ub = one('#ubar'); if (!sel || ub.hidden) return;
+  const r = sel.getBoundingClientRect(), h = ub.offsetHeight + 8, top0 = one('.shell').getBoundingClientRect().bottom + 6;
+  let y = r.top - h; if (y < top0) y = r.bottom + 8; if (y > window.innerHeight - h) y = top0;
+  ub.style.top = (y + window.scrollY) + 'px';
+  ub.style.left = Math.max(8, Math.min(r.right, document.documentElement.clientWidth - 8) - ub.offsetWidth) + 'px';
+}
+function caret(el, all) {
+  if (!el) return; el.focus();
+  const g = document.createRange(); g.selectNodeContents(el); if (!all) g.collapse(false);
+  const s = window.getSelection(); s.removeAllRanges(); s.addRange(g);
+}
+const firstText = u => u.matches('[contenteditable]') ? u : one('[contenteditable]', u);
+
+/* новые пункты и строки */
+function newItemIn(list, after) {
+  pushUndo();
+  const it = list.matches('.checks') ? html('<label><input type="checkbox"><span></span></label>') : html('<li></li>');
+  if (after) after.after(it); else list.insertBefore(it, one(':scope > .blank', list));
+  redecorate(); caret(firstText(it)); autosave(); return it;
+}
+function newRowIn(tb, after) {
+  pushUndo();
+  const base = after || tb.lastElementChild; if (!base) return;
+  const r = clean(base.cloneNode(true)); clearIn(r); r.classList.remove('own', 'extra'); r.removeAttribute('data-keep');
+  const next = !after && nextName(r);
+  $$('td', r).forEach((td, i) => { if (one('.ot', td)) td.innerHTML = ''; if (!one('input,textarea', td) && !td.matches('.n')) td.textContent = i === 0 && next ? next : ''; });
+  base.after(r); refresh(); redecorate(); caret(firstText(r) || null); autosave();
+}
+/* одинаковые таблицы домашних экспозиций меняются вместе */
+const peers = t => { const b = t.closest('[data-kind]'); return b ? $$('[data-kind="' + b.dataset.kind + '"] table') : [t]; };
+const autoWidth = t => $$('th', t).forEach(h => h.removeAttribute('style'));
+function headText(th) {
+  const i = th.cellIndex, label = txt(th), own = th.closest('table');
+  peers(own).forEach(t => {
+    const h = t.rows[0].cells[i]; if (!h) return;
+    if (t !== own) h.textContent = label;
+    [...t.tBodies[0].rows].forEach(r => { const td = r.cells[i]; if (td && td.hasAttribute('data-l')) td.dataset.l = label.replace(/0–(10+)/g, '0–\u2060$1'); });
+  });
+}
+function colAct(th, a) {
+  const i = th.cellIndex, t0 = th.closest('table'), n = t0.rows[0].cells.length;
+  if (a === 'prev' && i === 0 || a === 'next' && i === n - 1) { note('Дальше некуда'); return null; }
+  if (a === 'del' && n === 1) { note('Последний столбец. Удалите таблицу целиком'); return null; }
+  if (a === 'del' && one('[data-f=b],[data-f=o],[data-f=a]', t0.tBodies[0].rows[0].cells[i])) note('Без этой цифры сводка не посчитается. Вернуть можно кнопкой «Отменить»');
+  peers(t0).forEach(t => {
+    autoWidth(t);
+    $$('tr', t).forEach(r => {
+      const c = r.cells[i]; if (!c) return;
+      if (a === 'del') c.remove();
+      else if (a === 'prev') r.cells[i - 1].before(c);
+      else if (a === 'next') r.cells[i + 1].after(c);
+      else c.after(r.parentElement.matches('thead') ? html('<table><tr><th>Новый столбец</th></tr></table>').rows[0].cells[0] : html('<table><tr><td data-l="Новый столбец"><textarea></textarea></td></tr></table>').rows[0].cells[0]);
+    });
+  });
+  return a === 'del' ? null : a === 'copy' ? t0.rows[0].cells[i + 1] : th;
+}
+/* все листы экспозиции одинаковые: правка одного меняет остальные, ответы остаются на местах */
+function syncSheets(from) {
+  $$('input,textarea', from).forEach(f => { if (!f.dataset.k) f.dataset.k = 'x' + rnd(); });
+  const base = clean(from.cloneNode(true)); clearIn(base);
+  $$('.card.sheet').forEach(c => {
+    if (c === from) return;
+    const v = {}; $$('[data-k]', c).forEach(f => { v[f.dataset.k] = f.type === 'checkbox' ? f.checked : f.value; });
+    const n = base.cloneNode(true);
+    $$('[data-k]', n).forEach(f => { const x = v[f.dataset.k]; if (x === undefined) return; if (f.type === 'checkbox') f.checked = x; else f.value = x; });
+    c.replaceWith(n);
+  });
+  one('#t-sheet').innerHTML = base.outerHTML;
+}
+
+function act(a) {
+  const u = sel; if (!u) return;
+  const c = chain(u);
+  if (a === 'up') { const p = c[c.indexOf(u) + 1]; if (p) pick(p); return; }
+  if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+  if (!u.isConnected) return;
+  pushUndo();
+  const sheet = u.closest('.card.sheet'), inSheet = sheet && sheet !== u;
+  let next = u;
+  if (u.matches('th')) { const w = u.closest('table'); next = colAct(u, a); if (next === null && a !== 'del') { undo.pop(); one('#b-undo').disabled = !undo.length; return; } if (!w.isConnected) next = null; }
+  else if (a === 'prev' || a === 'next') {
+    const step = x => a === 'prev' ? x.previousElementSibling : x.nextElementSibling;
+    let s = step(u); while (s && s.matches('.ui,.blank')) s = step(s);
+    if (!s || s.matches(FIX) || s.matches('p.no-print')) { undo.pop(); one('#b-undo').disabled = !undo.length; note('Дальше некуда'); return; }
+    if (a === 'prev') s.before(u); else s.after(u);
+  } else if (a === 'copy') {
+    next = clean(u.cloneNode(true)); clearIn(next); $$('[data-k]', next).forEach(f => { f.dataset.k = 'x' + rnd(); }); $$('[data-src]', next).forEach(f => f.removeAttribute('data-src')); $$('[id]', next).forEach(f => f.removeAttribute('id'));
+    if (u.matches('.card.sheet')) { const s = clean(u.cloneNode(true)); clearIn(s); next = s; }
+    u.after(next);
+  } else if (a === 'del') {
+    if (one('[data-f=b],[data-f=o],[data-f=a]', u) && inSheet) note('Без этой цифры сводка не посчитается. Вернуть можно кнопкой «Отменить»');
+    else note('Удалено. Вернуть можно кнопкой «Отменить»');
+    u.remove(); next = null;
+  }
+  if (inSheet) syncSheets(sheet);
+  pick(null); refresh(); redecorate(); if (next && next.isConnected) { pick(next); if (a === 'copy') caret(firstText(next), true); }
+  autosave();
+}
+
+/* новые блоки и разделы */
+const NEW = {
+  p: ['Текст', '<p>Новый текст</p>'],
+  h: ['Заголовок', '<h3>Новый заголовок</h3>'],
+  q: ['Вопрос с полем для ответа', '<div class="field"><label>Новый вопрос</label><textarea></textarea></div>'],
+  c: ['Список с галочками', '<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Новый пункт</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ свой вариант</button></div>'],
+  l: ['Обычный список', '<ul><li>Новый пункт</li></ul>'],
+  t: ['Таблица', '<div class="tblock"><table class="stack"><thead><tr><th>Столбец 1</th><th>Столбец 2</th><th>Столбец 3</th></tr></thead><tbody data-grow="1">' + ('<tr>' + [1, 2, 3].map(i => '<td data-l="Столбец ' + i + '"><textarea></textarea></td>').join('') + '</tr>').repeat(4) + '</tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>'],
+  s: ['Лист «Факт и приговор»', '']
+};
+function openMenu(title, items) {
+  const m = one('#menu');
+  m.innerHTML = '<div class="pn" role="dialog" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2>' + items.map((x, i) => '<button data-i="' + i + '"' + (x.dng ? ' class="dng"' : '') + '><b>' + esc(x.t) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</button>').join('') + '<button data-i="-1">Закрыть</button></div>';
+  m.hidden = false; m.items = items; one('button', m).focus();
+}
+/* подпись на схеме меняется в окошке: внутри рисунка курсора нет */
+function askText(title, hint, value, done) {
+  const m = one('#menu');
+  m.innerHTML = '<div class="pn" role="dialog" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><input type="text" id="ask"><small>' + esc(hint) + '</small><div class="btns"><button class="primary" data-i="0">Готово</button><button data-i="-1">Отмена</button></div></div>';
+  m.hidden = false; const i = one('#ask', m); i.value = value; i.focus(); i.select();
+  m.items = [{ run: () => done(i.value.trim()) }];
+  i.addEventListener('keydown', e => { if (e.key === 'Enter') one('[data-i="0"]', m).click(); });
+}
+function addBlock(btn) {
+  openMenu('Что добавить', Object.keys(NEW).map(k => ({ t: NEW[k][0], run: () => {
+    pushUndo();
+    const x = k === 's' ? html('<div class="sblock"><div class="cards"></div><button class="no-print" onclick="addCard(this)">+ ещё лист</button></div>') : html(NEW[k][1]);
+    if (k === 's') one('.cards', x).append(one('#t-sheet').content.firstElementChild.cloneNode(true));
+    btn.before(x); refresh(); redecorate(); const f = firstText(x); if (f) { caret(f, true); pick(chain(f)[0] || null); } x.scrollIntoView({ block: 'center' }); autosave();
+  } })));
+}
+function secAct(btn) {
+  const a = btn.dataset.sec, s = btn.closest('section'), seen = x => x.offsetParent !== null;
+  if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+  pushUndo(); pick(null);
+  let go = s;
+  if (a === 'up' || a === 'down') {
+    const step = x => a === 'up' ? x.previousElementSibling : x.nextElementSibling;
+    let o = step(s); while (o && o.matches('section') && !seen(o)) o = step(o);
+    if (!o || !o.matches('section') || o.id === 'intro') { undo.pop(); one('#b-undo').disabled = !undo.length; note('Дальше некуда'); return; }
+    if (a === 'up') o.before(s); else o.after(s);
+  } else if (a === 'del') {
+    go = null; s.remove(); note('Раздел удалён. Вернуть можно кнопкой «Отменить»');
+  } else if (a === 'copy') {
+    const c = clean(s.cloneNode(true)); clearIn(c); c.id = 'x' + rnd(); $$('[id]', c).forEach(x => x.removeAttribute('id')); $$('[data-src]', c).forEach(x => x.removeAttribute('data-src'));
+    const base = s.dataset.base || s.dataset.short || '', b = one('.badge', c);
+    if (base) {
+      const n = $$('.wrap > section').filter(x => x.dataset.base === base).length + 2;
+      c.dataset.base = base; c.dataset.short = base + '.' + n; $$('[data-done]', c).forEach(x => { x.dataset.done = base + '.' + n; });
+      if (b) b.textContent = txt(b).replace(/, повтор.*$/, '') + ', повтор' + (n > 2 ? ' ' + (n - 1) : '');
+    }
+    if (c.dataset.track) c.removeAttribute('data-track');
+    s.after(c); go = c; note('Копия стоит следом, ответы в ней пустые');
+  } else {
+    go = html('<section class="page" id="x' + rnd() + '"><h2>Новый раздел</h2><p>Новый текст</p><div class="field"><label>Новый вопрос</label><textarea></textarea></div></section>');
+    s.after(go);
+  }
+  refresh(); redecorate(); if (go) { go.scrollIntoView(); if (a === 'add') caret(one('h2', go), true); } autosave();
+}
+function openFile() {
+  openMenu('Файл', [
+    { t: 'Бланк для клиента', d: 'С вашими правками, без ответов', run: () => askOwn(k => give(fileName('бланк'), blankOf('client', k))) },
+    { t: 'Сохранить мастер-файл', d: 'Ваш шаблон с правками, открывается сразу в режиме врача', run: () => askOwn(k => give(fileName('мастер ' + new Date().toLocaleDateString('sv')), blankOf('doctor', k))) },
+    { t: 'Очистить ответы', d: 'Перед новым клиентом. Правки останутся', run: () => askOwn(k => { pushUndo(); freeze(); wipe(wrapEl(), k); $$('.wrap input').forEach(i => { if (i.type === 'checkbox') i.checked = i.hasAttribute('checked'); else i.value = i.getAttribute('value') || ''; }); $$('.wrap textarea').forEach(t => { t.value = t.textContent; }); refresh(); if (editing) redecorate(); store(); note('Ответы очищены. Вернуть можно кнопкой «Отменить»'); }) },
+    { t: 'Убрать все правки', d: 'Тетрадь станет такой, какой была в файле', dng: true, run: () => { pushUndo(); wrapEl().innerHTML = ORIG; keepSheet(); refresh(); if (editing) redecorate(); store(); note('Всё как в файле. Вернуть можно кнопкой «Отменить»'); } }
+  ]);
+}
+
+/* ---------- события ---------- */
+let sumTimer = null;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.isContentEditable) { if (t.matches('th')) headText(t); if (t.matches('h1')) document.title = txt(t) || 'Рабочая тетрадь'; place(); autosave(); return; }
+  if (t.tagName === 'TEXTAREA') fit(t);
+  if (t.dataset && t.dataset.src) mirror();
+  if (t.closest('tbody[data-grow]')) collapse();
+  if (t.closest('.exp,.guess,.calc')) { clearTimeout(sumTimer); sumTimer = setTimeout(summary, 250); }
+  if (t.closest('#scales-body')) drawScales();
+  autosave();
+});
+document.addEventListener('change', e => {
+  if (e.target.type === 'checkbox') { applyTracks(); nav(); applyDone(); collapse(); summary(); drawScales(); $$('textarea').forEach(fit); autosave(); }
+});
+document.addEventListener('click', e => {
+  const m = one('#menu');
+  if (!m.hidden && m.contains(e.target)) {
+    const b = e.target.closest('button[data-i]');
+    if (b || e.target === m) { const x = b && m.items[Number(b.dataset.i)]; m.hidden = true; m.innerHTML = ''; if (x) x.run(); }
+    return;
+  }
+  if (!editing) return;
+  const b = e.target.closest('[data-act],[data-sec],[data-add]');
+  if (b) {
+    e.preventDefault();
+    if (b.dataset.act) act(b.dataset.act);
+    else if (b.dataset.sec) secAct(b);
+    else if (b.dataset.add === 'block') addBlock(b);
+    else if (b.dataset.add === 'row') newRowIn(one('tbody', b.previousElementSibling));
+    else newItemIn(b.previousElementSibling);
+    return;
+  }
+  if (!wrapEl().contains(e.target) || e.target.closest('button')) return;
+  if (e.target.closest('label,a')) e.preventDefault(); /* в правке подпись не ставит галочку, ссылка не уводит */
+  const cap = e.target.closest('.circle text');
+  if (cap) { askText('Подпись на схеме', 'До 20 знаков, иначе не поместится', cap.textContent, v => { pushUndo(); cap.textContent = v; autosave(); }); return; }
+  if (!e.target.closest('[contenteditable]')) pick(chain(e.target)[0] || null);
+});
+/* кнопки у выбранного пункта не сбивают курсор */
+document.addEventListener('pointerdown', e => { if (e.target.closest('#ubar')) e.preventDefault(); });
+document.addEventListener('mousedown', e => { if (e.target.closest('#ubar')) e.preventDefault(); });
+document.addEventListener('focusin', e => {
+  if (!editing || !e.target.matches('[contenteditable]')) return;
+  typed = false; pick(chain(e.target)[0] || null);
+});
+document.addEventListener('focusout', e => {
+  const x = e.target; if (!editing || !x.matches || !x.matches('[contenteditable]') || !x.isConnected) return;
+  if (typed) x.innerHTML = x.innerHTML.replace(/(\s|&nbsp;|<br>)+$/, '');
+  const sheet = x.closest('.card.sheet');
+  if (!txt(x)) {
+    const it = x.closest(ITEM), box = x.closest('p,h3,h4');
+    if (it && (x.matches('li,.checks span') || (x.matches('td') && ![...it.cells].some(td => txt(td)))) && !filled(it)) it.remove();
+    else if (box && !box.matches('.lead')) { const c = chain(box); (c[0] || box).remove(); }
+  }
+  if (typed) { if (sheet) { syncSheets(sheet); setTimeout(() => { if (editing) redecorate(); }, 0); note('Изменилось во всех листах'); } else if (x.matches('th') && peers(x.closest('table')).length > 1) note('Изменилось во всех таких таблицах'); }
+  nav(); setTimeout(() => { if (editing && sel && !sel.isConnected) pick(null); }, 0);
+});
+document.addEventListener('beforeinput', e => {
+  const x = e.target; if (!editing || !x.isContentEditable) return;
+  const enter = e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak';
+  const it = x.matches('li,.checks span') ? x.closest('li,label') : null;
+  if (enter && !x.matches('p,td')) {
+    e.preventDefault();
+    if (it && txt(x)) { const l = it.parentElement; newItemIn(l, it); } else x.blur();
+    return;
+  }
+  if (it && e.inputType === 'deleteContentBackward' && !txt(x)) {
+    e.preventDefault(); const p = it.previousElementSibling; it.remove(); redecorate(); if (p && !p.matches('.ui')) caret(firstText(p)); return;
+  }
+  if (!typed) { pushUndo(); typed = true; }
+});
+document.addEventListener('paste', e => {
+  const x = e.target.closest && e.target.closest('[contenteditable]'); if (!editing || !x) return;
+  e.preventDefault();
+  const rows = (e.clipboardData.getData('text/plain') || '').split(/\r?\n/).map(s => s.replace(/^\s*(?:[-•*–—☐✓]|\d+[.)])\s+/, '').trim()).filter(Boolean);
+  if (!rows.length) return;
+  const it = x.matches('li,.checks span') ? x.closest('li,label') : null;
+  if (!typed) { pushUndo(); typed = true; }
+  if (!it) { document.execCommand('insertText', false, rows.join(' ')); return; }
+  document.execCommand('insertText', false, rows[0]);
+  let last = it;
+  rows.slice(1).forEach(t => { const n = it.matches('li') ? html('<li></li>') : html('<label><input type="checkbox"><span></span></label>'); (n.matches('li') ? n : one('span', n)).textContent = t; last.after(n); last = n; });
+  if (rows.length > 1) { redecorate(); caret(firstText(last)); note('Добавлено пунктов: ' + rows.length); }
+  autosave();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const m = one('#menu'); if (!m.hidden) { m.hidden = true; m.innerHTML = ''; return; }
+  if (editing) { if (document.activeElement) document.activeElement.blur(); pick(null); }
+});
+window.addEventListener('resize', () => { place(); drawScales(); });
+window.addEventListener('beforeprint', plainOn);
+window.addEventListener('afterprint', plainOff);
+
+/* ---------- таймер: время видно глазами ---------- */
+let tmEnd = 0, tmLen = 0, tmRest = 0, tmInt = null, tmAc = null;
+const tmFmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function tmShow(s) {
+  one('#tm-left').textContent = tmFmt(s); one('.tmbar i').style.width = (tmLen ? s / tmLen * 100 : 100) + '%';
+  const b = one('#b-tm'); b.className = ''; b.textContent = tmInt || tmRest ? tmFmt(s) : 'Таймер';
+  one('#tm-p').textContent = tmRest ? 'Дальше' : 'Пауза'; one('#tm-p').disabled = !tmInt && !tmRest;
+}
+function tmToggle() { const t = one('#tm'); t.hidden = !t.hidden; if (!tmInt && !tmRest) { tmLen = 0; tmShow(0); } }
+function tmGo(m) {
+  tmLen = m * 60; tmEnd = Date.now() + tmLen * 1000; tmRest = 0; clearInterval(tmInt); tmInt = setInterval(tmTick, 250);
+  try { tmAc = tmAc || new (window.AudioContext || window.webkitAudioContext)(); tmAc.resume(); } catch (e) {}
+  tmTick();
+}
+function tmTick() { const s = Math.max(0, (tmEnd - Date.now()) / 1000); tmShow(Math.ceil(s)); if (s <= 0) tmDone(); }
+function tmPause() {
+  if (tmInt) { tmRest = Math.max(1, tmEnd - Date.now()); clearInterval(tmInt); tmInt = null; tmShow(Math.ceil(tmRest / 1000)); }
+  else if (tmRest) { tmEnd = Date.now() + tmRest; tmRest = 0; tmInt = setInterval(tmTick, 250); tmTick(); }
+}
+function tmStop() { clearInterval(tmInt); tmInt = null; tmRest = 0; tmLen = 0; tmShow(0); }
+function tmDone() {
+  tmStop(); const b = one('#b-tm'); b.textContent = 'Время вышло'; b.className = 'done';
+  note('Время вышло. Можно остановиться или продолжить');
+  if (navigator.vibrate) { try { navigator.vibrate([250, 120, 250]); } catch (e) {} }
+  try {
+    [0, .35, .7].forEach(d => { const o = tmAc.createOscillator(), g = tmAc.createGain(); o.frequency.value = 660; o.connect(g); g.connect(tmAc.destination); g.gain.setValueAtTime(.0001, tmAc.currentTime + d); g.gain.exponentialRampToValueAtTime(.18, tmAc.currentTime + d + .03); g.gain.exponentialRampToValueAtTime(.0001, tmAc.currentTime + d + .28); o.start(tmAc.currentTime + d); o.stop(tmAc.currentTime + d + .3); });
+  } catch (e) {}
+}
+
+/* ---------- запуск ---------- */
+function start(d) {
+  const back = d && d.html;
+  if (back) putBack(d);
+  if (/doctor|vrach/i.test(location.hash)) document.body.dataset.mode = 'doctor';
+  refresh();
+  if (!back) checkDraft();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => filled(wrapEl()) || undo.length ? { v: V, html: wrapHtml() } : {});
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<script type="application/json" id="qans">{"gender":"n","items":{},"why":{},"rate":{},"text":{},"fields":{},"impact":{},"doc":{"notes":{},"verdict":{}},"updated":0}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опросник РАС</title>
+<style>
+:root{
+  --bg:#f5f3ee; --card:#ffffff; --ink:#1f2328; --muted:#646a73; --line:#e3e0d8;
+  --acc:#2f6f6a; --acc-soft:#e3efed; --doc:#fbf3e2; --doc-line:#ecd9ad; --doc-ink:#7a5a12;
+  --danger:#a33a2c; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--muted);font-size:13px}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-size:15px}
+.btn:hover{border-color:#c9c4b8}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.big{padding:14px 22px;font-size:17px;border-radius:12px}
+.btn.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.btn.dng{color:var(--danger)}
+.btn:disabled{opacity:.4;cursor:default}
+.dbar{background:var(--doc);border-bottom:1px solid var(--doc-line)}
+.dbar-in{max-width:780px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dbar-in .lbl{font-size:13px;font-weight:600;color:var(--doc-ink);margin-right:4px}
+main{max-width:780px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-bottom:16px}
+.kicker{font-size:13px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:23px;line-height:1.25;margin:0 0 8px}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin:22px 0 8px}
+p{margin:0 0 12px}
+.intro{color:var(--muted)}
+.it{display:flex;gap:12px;align-items:flex-start;padding:11px 10px;margin:0 -10px;border-radius:10px;cursor:pointer}
+.it:hover{background:#faf9f6}
+.it input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid #b9b4a8;border-radius:7px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.it input:checked{background:var(--acc);border-color:var(--acc)}
+.it input:checked::after{content:"";width:12px;height:7px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.it.chk span{color:var(--ink)}
+.itw{display:flex;align-items:flex-start;gap:6px;margin-right:-6px}
+.itw .it{flex:1;min-width:0;margin-right:0}
+.dk{flex:none;width:40px;height:40px;margin-top:4px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--muted);font-size:16px;line-height:1;padding:0}
+.itw.dkon .dk{background:var(--doc);border-color:var(--doc-ink);color:var(--doc-ink);font-weight:700}
+.itw.dkon .it span{color:var(--muted)}
+.dkbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:4px}
+.dkall{border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:8px 0}
+.why{background:var(--acc-soft);border-radius:12px;padding:14px 14px 8px;margin-top:20px}
+.why[hidden]{display:none}
+.gen{display:flex;flex-wrap:wrap;gap:8px}
+.why .q{font-weight:600}
+.why .it:hover{background:rgba(255,255,255,.5)}
+.why .it{padding:8px 6px;margin:0 -6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:20px;background:var(--doc);color:var(--doc-ink);border:1px solid var(--doc-line);margin-left:6px;white-space:nowrap}
+.erow.tg{flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px}
+.erow.tg textarea{flex:1 1 100%}
+.erow select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;height:36px;background:#fff;font-size:13px}
+.rate{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
+.rate .q{font-weight:600;margin-bottom:4px}
+.legend{font-size:13px;color:var(--muted);margin-bottom:10px}
+.rrow{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.rrow .rl{width:110px;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;width:46px;height:40px;font-size:16px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--acc);color:#fff}
+.fld{margin:14px 0}
+.fld label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.inp,textarea.ta,select.inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+textarea.ta{min-height:76px;resize:vertical}
+.inp:focus,textarea:focus,select:focus{outline:2px solid var(--acc-soft);border-color:var(--acc)}
+.imp{width:100%;border-collapse:collapse;margin-top:6px}
+.imp td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.imp .seg button{width:38px;height:36px;font-size:15px}
+.imp th{font-size:13px;color:var(--muted);font-weight:500;text-align:left;padding:4px}
+.doc{background:var(--doc);border:1px solid var(--doc-line);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:15px}
+.doc .dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--doc-ink);margin-bottom:6px}
+.doc ul{margin:6px 0 10px;padding-left:20px}
+.doc textarea{background:#fffdf7}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.nav .pg{color:var(--muted);font-size:14px}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .sh{position:absolute;inset:0;background:rgba(20,20,20,.35)}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(380px,92vw);background:var(--card);overflow:auto;padding:16px 14px;box-shadow:-8px 0 30px rgba(0,0,0,.12)}
+.toc-p{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 6px 4px}
+.toc a{display:flex;gap:10px;align-items:center;padding:9px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{background:var(--bg)}
+.toc a.cur{background:var(--acc-soft)}
+.toc .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid #c9c4b8}
+.toc .dot.ok{background:var(--acc);border-color:var(--acc)}
+.toc .cd{color:var(--muted);font-size:13px;min-width:34px}
+.menu{display:flex;flex-direction:column;gap:8px}
+.menu .btn{text-align:left}
+.menu small{display:block;color:var(--muted);font-size:13px}
+/* editing */
+textarea.ed{width:100%;border:1px dashed #c9c4b8;border-radius:8px;padding:6px 8px;background:#fffef9;resize:none;overflow:hidden;min-height:36px}
+textarea.ed.h2{font-size:22px;font-weight:700}
+textarea.ed.k{font-size:13px}
+.erow{display:flex;gap:6px;align-items:flex-start;margin:6px 0}
+.erow textarea{flex:1}
+.ib{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;font-size:15px;line-height:1;padding:0}
+.ib.x{color:var(--danger)}
+.add{border:1px dashed var(--acc);color:var(--acc);background:transparent;border-radius:8px;padding:6px 12px;font-size:14px;margin-top:4px}
+.secbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.secbar .sp{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{font-size:13px;color:var(--muted)}
+.hint{font-size:13px;background:var(--acc-soft);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.sum td,.sum th{padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px;text-align:left;vertical-align:top}
+.sum{width:100%;border-collapse:collapse}
+.sum.diff td:first-child{width:110px}
+.sum select{border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff;font-size:13px;width:100%;max-width:120px;margin-bottom:4px}
+@media (max-width:560px){.sum td,.sum th{font-size:13px;padding:6px 3px}}
+.pill{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--bg);margin:2px 2px 0 0}
+.pill.ok{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:560px){
+  body{font-size:16px}
+  .card{padding:18px 15px;border-radius:12px}
+  main{padding:12px 10px 40px}
+  h1{font-size:24px} h2{font-size:21px}
+  .rrow .rl{width:100%}
+  .grid2{grid-template-columns:1fr}
+  .imp tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .imp td{border:0;padding:2px 0}
+  .imp td:first-child{grid-column:1/-1;font-weight:600}
+  .imp tr:first-child{padding:0 0 4px}
+  .imp th:first-child{display:none}
+  .imp th{padding:0}
+  .imp .seg{display:flex}
+  .imp .seg button{flex:1;width:auto;height:40px}
+  .sum.crit tr{display:grid;grid-template-columns:1.5fr 1.1fr .7fr;border-bottom:1px solid var(--line)}
+  .sum.crit td,.sum.crit th{border:0}
+  .sum.crit th:last-child{display:none}
+  .sum.crit td:last-child{grid-column:1/-1;display:flex;gap:8px;padding-top:0}
+  .sum.crit select{max-width:none;font-size:15px;padding:7px 6px}
+}
+@media print{
+  .top,.dbar,.nav,.drawer,.noprint{display:none!important}
+  body{background:#fff}
+  .card{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script type="application/json" id="qdata">{"title":"Опросник РАС","author":"Толкачев Павел · @psymozg","version":4,"updated":1797940920000,"sections":[{"id":"s_info","part":"","code":"INFO","crit":"","title":"О вас","intro":"Несколько вопросов, чтобы врачу было проще разобраться в ваших ответах.","note":"","src":"","type":"fields","rate":false,"adult":[],"child":[],"whyq":"","why":[],"qs":[],"iq":[],"fields":[{"id":"fed3026","label":"Как к вам обращаться","kind":"text"},{"id":"f06cc97","label":"Возраст","kind":"text"},{"id":"f7224c8","label":"Дата заполнения","kind":"date"},{"id":"f4c4061","label":"Чем вы занимаетесь (работа, учёба)","kind":"text"},{"id":"fd28601","label":"Почему вы решили пройти этот опросник","kind":"textarea"},{"id":"fb1b6ca","label":"Ставились ли вам раньше диагнозы психиатром, неврологом или психологом? Какие и когда","kind":"textarea"},{"id":"fv2fam","label":"Есть ли у кровных родственников аутизм, СДВГ, задержка речи, биполярное расстройство, шизофрения? Был ли в семье кто-то, кого считали очень замкнутым или странным","kind":"textarea"},{"id":"f440e56","label":"Кто помогал вспоминать детство","kind":"select","opts":["Никто, вспоминаю сам(а)","Родители","Другие родственники","Детские фото, видео, характеристики"]}],"spheres":[]},{"id":"s_a1","part":"Часть A. Общение и отношения","code":"A1.1","crit":"A1","title":"Разговор","intro":"Вы можете общаться много и охотно. Здесь о том, даётся ли это само или через усилие.","note":"","src":"","type":"items","rate":true,"adult":[{"id":"i25cb06","t":"Со стороны я выгляжу общительным человеком, но перед разговором мне каждый раз приходится себя «включать»."},{"id":"ice1b84","t":"Мне легко говорить, когда есть роль или задача, и трудно, когда нужно «просто пообщаться»."},{"id":"i6e3a5c","t":"Я откладываю сообщения и звонки даже близким людям, хотя хочу с ними общаться: на это нужны силы."},{"id":"ia63d94","t":"Мне трудно вступить в разговор, который уже идёт: я жду подходящий момент и часто так и не вступаю."},{"id":"i22e9a9","t":"В разговоре я одновременно думаю, что спросить дальше, не слишком ли долго говорю и куда смотреть."},{"id":"i630a0e","t":"Мне сложно понять, когда моя очередь говорить: я то перебиваю, то молчу слишком долго."},{"id":"i6f2bfc","t":"Я замечаю, что слишком долго говорю о своём, только по реакции собеседника или уже после разговора."},{"id":"i779580","t":"Я отвечаю с задержкой: мне нужно время, чтобы обработать услышанное и собрать ответ."}],"child":[{"id":"ic04f74","t":"Друзья появлялись, когда кто-то сам меня «выбирал»."},{"id":"i8068e3","t":"Я долго [смотрел|смотрела] со стороны, как играют дети, прежде чем подойти."},{"id":"i59d5d4","t":"Мне было проще со взрослыми или с детьми другого возраста, чем с ровесниками."},{"id":"iedb63c","t":"В компании ровесников я чаще [молчал|молчала] и [слушал|слушала]."}],"whyq":"Что чаще всего мешает вам в общении?","why":[{"id":"wv2001","t":"Боюсь, что меня осудят или я опозорюсь"},{"id":"wv2002","t":"Не понимаю, когда вступить, что сказать, чего от меня ждут"},{"id":"wv2003","t":"Отвлекаюсь, теряю нить, говорю раньше, чем подумаю"},{"id":"wv2004","t":"Всё время слежу за собой и быстро устаю"},{"id":"wv2005","t":"Жду от людей подвоха или опасности"},{"id":"wv2006","t":"Мне это неинтересно, [одному|одной] спокойнее"},{"id":"wv2007","t":"Сейчас нет сил и желания, раньше было иначе"}],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_a13","part":"Часть A. Общение и отношения","code":"A1.2","crit":"A1","title":"Чувства и отклик","intro":"Как вы делитесь переживаниями и откликаетесь на чужие.","note":"","src":"","type":"items","rate":true,"adult":[{"id":"ia57585","t":"Мне не приходит в голову поделиться радостью или новостью, пока я не вспомню, что так принято."},{"id":"i425aed","t":"О том, что мне было плохо, близкие часто узнают, когда всё уже позади."},{"id":"ie175ca","t":"Я сильно сопереживаю, но не знаю, что сказать или сделать, и поэтому кажусь [холодным|холодной]."},{"id":"if68d85","t":"Чужие сильные эмоции рядом ощущаются как перегрузка, и мне хочется уйти."},{"id":"i854c5d","t":"Слова поддержки («мне жаль», «как ты?») я говорю по выученному правилу."}],"child":[{"id":"if3afb8","t":"Я [рассказывал|рассказывала] о фактах и своих интересах, но не о том, что чувствую."},{"id":"i2620ce","t":"Когда кто-то плакал, я [терялся|терялась] или [делал|делала] что-то неожиданное, хотя мне было не всё равно."},{"id":"ic509a9","t":"Взрослые иногда считали меня [бесчувственным|бесчувственной] или [эгоистичным|эгоистичной], и я не [понимал|понимала] почему."}],"whyq":"","why":[],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_a2","part":"Часть A. Общение и отношения","code":"A2","crit":"A2","title":"Взгляд, лицо, голос, жесты","intro":"Насколько они работают сами, а насколько вы ими управляете.","note":"","src":"","type":"items","rate":true,"adult":[{"id":"ie9175f","t":"Я слежу за взглядом сознательно: у меня есть правило, куда и сколько смотреть (например, на переносицу или на рот)."},{"id":"i7a07b3","t":"Когда я смотрю в глаза, мне труднее понимать речь и думать над ответом."},{"id":"ia779e4","t":"Взгляд в глаза ощущается слишком сильно или неприятно, даже с близкими."},{"id":"ibafed6","t":"Я специально добавляю кивки, улыбку и жесты, чтобы выглядеть заинтересованно."},{"id":"ia683eb","t":"Моё лицо часто не совпадает с тем, что я чувствую: люди думают, что я злюсь или скучаю, а это не так."},{"id":"i8d5ece","t":"Мне говорили, что мой голос звучит резко, холодно или монотонно, хотя я этого не [имел|имела] в виду."},{"id":"i9dd6cf","t":"Следить сразу за словами, лицом, голосом и жестами тяжело, и что-то обязательно «отваливается»."},{"id":"i0e822f","t":"Я плохо понимаю по лицу и тону, что человек чувствует, и опираюсь на слова."}],"child":[{"id":"i0f9f8c","t":"Меня просили смотреть в глаза («посмотри на меня, когда с тобой говорят»)."},{"id":"i341388","t":"Меня ругали за «не то» лицо или тон, и я не [понимал|понимала], что не так."},{"id":"ie58427","t":"Я [пользовался|пользовалась] жестами реже других детей: редко [показывал|показывала] пальцем, [кивал|кивала], [махал|махала] рукой."},{"id":"i328e3f","t":"Я [тренировался|тренировалась] улыбаться или делать выражения лица перед зеркалом."}],"whyq":"Если смотреть в глаза трудно, то почему?","why":[{"id":"wv2008","t":"Кажется, что меня оценивают, становится стыдно"},{"id":"wv2009","t":"Само ощущение слишком сильное"},{"id":"wv2010","t":"Мешает слушать и думать"},{"id":"wv2011","t":"Кажется опасным"},{"id":"wv2012","t":"Отвлекаюсь на то, что вокруг"}],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_a31","part":"Часть A. Общение и отношения","code":"A3.1","crit":"A3","title":"Правила и понимание людей","intro":"","note":"","src":"","type":"items","rate":true,"adult":[{"id":"ie50b62","t":"Я понимаю людей и ситуации через анализ, как головоломку, а интуитивно не получается."},{"id":"icec892","t":"У меня есть свой свод правил общения, собранный из наблюдений, книг и фильмов."},{"id":"ib05fdc","t":"В новой компании или на новой работе я сначала долго наблюдаю, чтобы понять правила."},{"id":"ic70af9","t":"О том, что был[|а] [неуместен|неуместна], я узнаю спустя время или от других."},{"id":"i792b24","t":"Намёки и иронию я понимаю не сразу: нужно «вычислить» их или посмотреть на реакцию других."},{"id":"ia892ca","t":"Я говорю прямо, и это часто принимают за грубость."},{"id":"i04c58c","t":"Меня легко обмануть или использовать: я поздно это замечаю."}],"child":[{"id":"id4ea4a","t":"Я [понимал|понимала] правила игр лучше, чем отношения между детьми."},{"id":"i2e9873","t":"Я не [понимал|понимала], почему меня не берут в компанию или почему со мной перестали дружить."},{"id":"i645591","t":"Я [понимал|понимала] выражения буквально («ноги в руки», «повесить нос»)."},{"id":"i584c49","t":"Надо мной подшучивали, а я не сразу [понимал|понимала], что это насмешка."}],"whyq":"","why":[],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_a32","part":"Часть A. Общение и отношения","code":"A3.2","crit":"A3","title":"Дружба и отношения","intro":"","note":"","src":"","type":"items","rate":true,"adult":[{"id":"ia74d37","t":"Мне хочется близости, но поддерживать отношения для меня отдельная работа."},{"id":"i6b222f","t":"Я планирую или ставлю напоминания, кому написать, иначе контакты сами собой исчезают."},{"id":"i512755","t":"Мои дружбы держатся на общем деле или интересе, без него они затихают."},{"id":"i4a2976","t":"Мне трудно понять, кто мне друг, а кто просто вежлив."},{"id":"i30e4d6","t":"Отношения обрывались, и я не [понимал|понимала] почему."},{"id":"i59a420","t":"Я [подстраивался|подстраивалась] под партнёра или друзей так, что терял[|а] себя."}],"child":[{"id":"i45e5e6","t":"У меня был один близкий друг, и без него я [оставался|оставалась] [один|одна]."},{"id":"i447574","t":"Я [играл|играла] рядом с детьми, но не вместе с ними."},{"id":"ifcdc4d","t":"В играх с ролями я [командовал|командовала] по своему сценарию или [соглашался|соглашалась] на любую роль, лишь бы взяли."},{"id":"i24b3ac","t":"Меня дразнили или держали в стороне."}],"whyq":"Если отношения рвутся или затихают, то чаще почему?","why":[{"id":"wv2013","t":"Забываю ответить, теряю переписки"},{"id":"wv2014","t":"Не замечаю вовремя, что человек обижен или чего-то ждёт"},{"id":"wv2015","t":"Боюсь, что меня бросят, и ссорюсь или обрываю всё [первым|первой]"},{"id":"wv2016","t":"Устаю от людей и надолго пропадаю"},{"id":"wv2017","t":"Не доверяю людям после того, что со мной было"},{"id":"wv2018","t":"Стесняюсь написать, боюсь быть [навязчивым|навязчивой]"}],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_b1","part":"Часть B. Повторение, интересы, ощущения","code":"B1","crit":"B1","title":"Повторяющиеся движения, действия и речь","intro":"Многие с детства научились это сдерживать или заменять незаметным. Отмечайте и скрытые варианты.","note":"","src":"","type":"items","rate":true,"adult":[{"id":"id92ac6","t":"У меня есть незаметные движения, которые успокаивают: кручу кольцо, перебираю пальцы, качаю ногой, тереблю волосы или кожу у ногтей."},{"id":"i073918","t":"При людях я сдерживаю такие движения, а дома или наедине их намного больше."},{"id":"iaee6a6","t":"В радости или волнении мне хочется подпрыгнуть, помахать руками, и я себя останавливаю."},{"id":"i686c37","t":"Я повторяю вслух или шёпотом слова, фразы, звуки, потому что это приятно или успокаивает."},{"id":"i119acf","t":"Я часто говорю цитатами и готовыми фразами из фильмов, книг, мемов."},{"id":"ic2384a","t":"Мне приятно раскладывать, сортировать, выравнивать предметы, и я делаю это чаще, чем нужно."}],"child":[{"id":"i8fa418","t":"Я [раскачивался|раскачивалась], [кружился|кружилась], [махал|махала] руками или [ходил|ходила] на носочках."},{"id":"i8ea181","t":"Я [сортировал|сортировала] и [выстраивал|выстраивала] игрушки, и это было интереснее самой игры."},{"id":"i711c56","t":"Я [повторял|повторяла] фразы из мультфильмов, рекламы или за взрослыми, иногда без связи с разговором."},{"id":"if20200","t":"Я [говорил|говорила] необычно правильно, «как по книге», или [придумывал|придумывала] свои слова."},{"id":"i881958","t":"Мне делали замечания за «странные» движения или звуки, и я [учился|училась] их прятать."}],"whyq":"Для чего вам эти движения и порядок?","why":[{"id":"wv2019","t":"Успокаивают, это просто приятно"},{"id":"wv2020","t":"Не могу сидеть спокойно, так легче сосредоточиться"},{"id":"wv2021","t":"Если не сделать, станет тревожно или случится плохое"},{"id":"wv2022","t":"Сначала появляется позыв, как перед чиханием, потом облегчение"},{"id":"wv2023","t":"Так бывает только когда я нервничаю"}],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_b2","part":"Часть B. Повторение, интересы, ощущения","code":"B2","crit":"B2","title":"Распорядок и предсказуемость","intro":"Со стороны это часто выглядит как организованность или «такой характер».","note":"","src":"","type":"items","rate":true,"adult":[{"id":"i085caa","t":"Внешне я спокойно принимаю перемены, но внутри сбитый план выбивает меня надолго."},{"id":"idc2250","t":"Перед поездкой или встречей я заранее изучаю маршрут, место, меню, кто там будет. Без этого мне тяжело."},{"id":"i6b9288","t":"Я ем одно и то же, хожу одними маршрутами, пересматриваю одно и то же, и мне от этого спокойно."},{"id":"i7385d6","t":"Мне тяжело переключиться с одного дела на другое, особенно если меня прервали на середине."},{"id":"i2efb03","t":"У меня есть свой порядок действий (утро, сборы, уборка), и если его нарушить, день идёт наперекосяк."},{"id":"i292b1b","t":"Меня сильно задевает, когда нарушают правила и договорённости, даже мелкие."}],"child":[{"id":"i0c9c5a","t":"Перед новым (поездкой, школой, праздником) я сильно [волновался|волновалась] и [расспрашивал|расспрашивала] о деталях."},{"id":"i44bb6c","t":"У меня были свои ритуалы перед сном, за едой или по дороге, и я [расстраивался|расстраивалась], если их нарушали."},{"id":"i74aaa5","t":"Я [пересматривал|пересматривала] одни мультфильмы и [перечитывал|перечитывала] одни книги очень много раз."},{"id":"ib16aba","t":"Замена учителя, отмена планов или каникулы выбивали меня из колеи."}],"whyq":"Зачем вам порядок и предсказуемость?","why":[{"id":"wv2024","t":"Чтобы чувствовать себя в безопасности"},{"id":"wv2025","t":"Мне нравится, когда всё одинаково, так спокойно"},{"id":"wv2026","t":"Иначе забуду, и всё развалится"},{"id":"wv2027","t":"В новом слишком много деталей сразу, это перегружает"},{"id":"wv2028","t":"Иначе случится что-то плохое"},{"id":"wv2029","t":"Я всё время думаю, что может пойти не так"}],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_b3","part":"Часть B. Повторение, интересы, ощущения","code":"B3","crit":"B3","title":"Интересы","intro":"Тема может быть самой обычной. Важно, насколько глубоко вы в неё уходите.","note":"","src":"","type":"items","rate":true,"adult":[{"id":"id90500","t":"У меня есть темы, в которые я ухожу намного глубже, чем большинство людей, даже если тема обычная."},{"id":"ifba3c0","t":"Об интересе я собираю информацию системно: списки, таблицы, классификации, коллекции."},{"id":"i5afb16","t":"Погрузившись в интерес, я забываю поесть и поспать."},{"id":"i792e1b","t":"Интерес помогает мне успокоиться и восстановиться после людей."},{"id":"iaa0f5d","t":"Я сдерживаюсь, чтобы не говорить о своём интересе слишком много."},{"id":"id772fd","t":"Я сильно [привязан|привязана] к определённым вещам, и их потерю или замену переживаю очень тяжело."}],"child":[{"id":"i636b8b","t":"У меня было увлечение, о котором я [знал|знала] гораздо больше сверстников, даже если тема была обычная."},{"id":"i10bfa5","t":"Я [собирал|собирала] коллекции, составлял[|а] списки, [рисовал|рисовала] схемы и карты."},{"id":"i8db8df","t":"Я [придумывал|придумывала] свои миры, языки, истории и [жил|жила] в них больше, чем в реальности."},{"id":"ie8ceab","t":"Если меня отрывали от любимого занятия, я сильно [расстраивался|расстраивалась]."}],"whyq":"Как живут ваши увлечения?","why":[{"id":"wv2030","t":"Загораюсь, через несколько недель остываю и нахожу новое"},{"id":"wv2031","t":"Держатся годами или возвращаются снова и снова"},{"id":"wv2032","t":"Появляются в периоды, когда мало сплю и много сил"},{"id":"wv2033","t":"Ухожу в них, чтобы не думать о плохом"}],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_b4","part":"Часть B. Повторение, интересы, ощущения","code":"B4","crit":"B4","title":"Ощущения","intro":"Отмечайте и то, к чему вы привыкли, что терпите или под что подстроили жизнь.","note":"","src":"","type":"items","rate":true,"adult":[{"id":"i363b2d","t":"Я подстраиваю жизнь под ощущения: наушники, беруши, тёмные очки, места без толпы."},{"id":"ia9fb0d","t":"Фоновые звуки (чужие разговоры, гул техники, жевание) мешают мне думать или злят сильнее, чем других."},{"id":"iaa6a80","t":"Когда вокруг говорят несколько человек, я плохо разбираю речь."},{"id":"i01ae89","t":"Яркий свет, мерцающие лампы или визуальный беспорядок утомляют меня."},{"id":"i8a211d","t":"Я ношу только определённую одежду (ткань, крой, без бирок), остальное терплю с трудом."},{"id":"i1fe658","t":"Лёгкие или неожиданные прикосновения мне неприятны, даже от близких, и я это скрываю."},{"id":"i3bc6ac","t":"У меня мало «безопасной» еды: многое не могу есть из-за запаха, вкуса или консистенции."},{"id":"iee2c3c","t":"Магазины, вокзалы, праздники, шумный офис выматывают меня быстрее, чем других."},{"id":"i44887e","t":"Я поздно замечаю боль, холод, жару, нахожу синяки, о которых не помню."},{"id":"iae2316","t":"Чтобы успокоиться, мне нужны сильные ощущения: тяжёлое одеяло, крепкие объятия, громкая музыка в наушниках."},{"id":"i2cd96b","t":"Меня завораживают отдельные ощущения, и я могу подолгу разглядывать, трогать или нюхать вещи."}],"child":[{"id":"ieae434","t":"Я [плакал|плакала] или [злился|злилась] при стрижке, мытье головы, чистке зубов."},{"id":"i7a49ec","t":"Меня считали [капризным|капризной] из-за одежды, еды или шума."},{"id":"ic59625","t":"Я [прятался|пряталась] от громких звуков или людных мест."},{"id":"ie33893","t":"Я мало [реагировал|реагировала] на боль и ушибы."},{"id":"ic3820b","t":"Я подолгу [кружился|кружилась], [качался|качалась] или [разглядывал|разглядывала] свет и узоры."}],"whyq":"Когда ощущения мешают сильнее всего?","why":[{"id":"wv2034","t":"Почти всегда, в любом настроении, с детства"},{"id":"wv2035","t":"Когда что-то напоминает о плохом событии"},{"id":"wv2036","t":"Только когда тревожно или я не [выспался|выспалась]"},{"id":"wv3sen","t":"Когда нужно сосредоточиться на скучном деле"},{"id":"wv2038","t":"Вместе с головной болью"}],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_m","part":"Маскировка и состояния","code":"M","crit":"M","title":"Подстройка под других","intro":"О том, приходится ли вам подстраиваться, чтобы выглядеть как все, и сколько сил на это уходит.","note":"","src":"","type":"items","rate":true,"adult":[{"id":"i8082ea","t":"Я наблюдаю за людьми и копирую их манеру, жесты, фразы, иногда целиком «беру» чей-то образ."},{"id":"i1736c3","t":"У меня есть заготовленные фразы, вопросы и шутки для разных ситуаций."},{"id":"ib50888","t":"Перед важным разговором или звонком я репетирую, а после разбираю, что сказал[|а] не так."},{"id":"i6315d1","t":"В разных компаниях я разный человек, и [настоящего|настоящую] меня почти никто не знает."},{"id":"i79d0f6","t":"Я столько лет [подстраивался|подстраивалась], что не [уверен|уверена], какие у меня настоящие вкусы и желания."},{"id":"if89ddf","t":"После общения, даже приятного, мне нужно отлежаться или побыть [одному|одной]."},{"id":"i3fb83a","t":"Люди удивляются, когда я говорю, что общаться мне трудно."}],"child":[{"id":"ic09472","t":"Я [подражал|подражала] популярным детям, героям книг и фильмов, чтобы вписаться."},{"id":"ia4d416","t":"Я [заучивал|заучивала] фразы из книг, фильмов или за другими детьми, чтобы было что сказать."},{"id":"i147f11","t":"В школе я [держался|держалась], и учителя считали, что всё в порядке, а дома были срывы или не было сил."},{"id":"i33dfce","t":"Я [старался|старалась] быть [правильным|правильной], чтобы ко мне не было вопросов."}],"whyq":"Зачем вы подстраиваетесь?","why":[{"id":"wv2039","t":"Чтобы не осудили: ошибиться стыдно"},{"id":"wv2040","t":"Без этого меня считают странным человеком"},{"id":"wv2041","t":"Чтобы от меня не ушли"},{"id":"wv2042","t":"Иначе я не понимаю, как себя вести"},{"id":"wv2043","t":"Чтобы никого не злить: раньше это было опасно"},{"id":"wv2044","t":"Чтобы скрыть рассеянность, опоздания, суетливость"}],"qs":[{"id":"qv2045","t":"С какого возраста вы так делаете? С кем можно этого не делать?"}],"iq":[],"fields":[],"spheres":[]},{"id":"s_s1","part":"Маскировка и состояния","code":"S1","crit":"S","title":"Перегрузка и выгорание","intro":"","note":"","src":"","type":"items","rate":true,"adult":[{"id":"i9da343","t":"При перегрузке у меня бывают срывы (плач, крик, злость), которые я не могу остановить. Обычно это случается дома."},{"id":"ic94274","t":"При перегрузке я «выключаюсь»: не могу думать и решать, хочется лечь и спрятаться."},{"id":"i885f63","t":"Иногда я на время теряю способность говорить, хотя всё понимаю."},{"id":"i7b6859","t":"После долгого напряжения или перемен бывали месяцы, когда навыки как будто пропадали: трудно общаться, готовить, мыться, сильнее мешают звуки и свет."}],"child":[{"id":"i114e8b","t":"После школы или праздников у меня были сильные срывы."},{"id":"i013ccd","t":"В перегрузке я [замирал|замирала], [прятался|пряталась], не [отвечал|отвечала] на вопросы."}],"whyq":"","why":[],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_s2","part":"Маскировка и состояния","code":"S2","crit":"S","title":"Тело, эмоции, восприятие","intro":"","note":"","src":"","type":"items","rate":true,"adult":[{"id":"i3bf9b0","t":"Мне трудно понять и назвать, что я чувствую: тревогу, злость, грусть или усталость."},{"id":"ibb1d6c","t":"Что я чувствовал[|а], я понимаю спустя часы или дни."},{"id":"i8b9ded","t":"Я поздно замечаю голод, жажду, усталость или желание сходить в туалет."},{"id":"iv2face","t":"Я плохо запоминаю лица: могу не узнать знакомого в другом месте или с новой причёской."},{"id":"iv2moto","t":"Я [неловкий|неловкая]: задеваю мебель, роняю вещи, мне трудно даются спорт или танцы."},{"id":"iv2glob","t":"Я вижу много деталей, но общую картину или главную мысль собираю дольше других."}],"child":[{"id":"i2cc72c","t":"Мне было трудно объяснить взрослым, что со мной не так или что болит."},{"id":"ie3c3c9","t":"Я [узнавал|узнавала] людей по голосу, одежде, походке, а не по лицу."},{"id":"ib611dc","t":"Мне трудно давались почерк, шнурки, велосипед, игры с мячом."}],"whyq":"","why":[],"qs":[],"iq":[],"fields":[],"spheres":[]},{"id":"s_c","part":"Начало, влияние на жизнь, другие причины","code":"C","crit":"C","title":"Раннее развитие","intro":"Если чего-то не знаете, нажмите «?» или спросите родителей.","note":"","src":"","type":"items","rate":false,"adult":[],"child":[{"id":"i4f0125","t":"Я начал[|а] говорить фразами заметно позже сверстников или, наоборот, очень рано и «по-взрослому»."},{"id":"i3594d2","t":"Я очень рано начал[|а] читать или считать."},{"id":"i091ebd","t":"Родители, воспитатели или учителя замечали, что я [не такой|не такая], как все."},{"id":"iv4spe","t":"Меня водили к врачу или психологу, потому что я поздно заговорил[|а], мало [общался|общалась] или странно себя [вёл|вела]. Если логопед только ставил звуки, не отмечайте."},{"id":"i3cef22","t":"Детский сад давался мне тяжело: шум, режим, много детей."},{"id":"i7f000a","t":"Трудности стали заметны позже, когда от меня стали больше ждать: средняя школа, работа, отношения."}],"whyq":"","why":[],"qs":[{"id":"q473e88","t":"С какого возраста вы помните у себя эти особенности? Когда стало заметно труднее?"}],"iq":[],"fields":[],"spheres":[]},{"id":"s_d","part":"Начало, влияние на жизнь, другие причины","code":"D","crit":"D","title":"Влияние на жизнь","intro":"Оцените, насколько особенности из этого опросника мешают в каждой сфере. 0 не мешают. 1 бывает неудобно. 2 трачу много сил или подстраиваю жизнь. 3 приходится от чего-то отказываться.","note":"","src":"","type":"impact","rate":false,"adult":[],"child":[],"whyq":"","why":[],"qs":[{"id":"qv3top","t":"Какие 2–3 пункта из всего опросника больше всего про вас? Опишите к каждому один случай из жизни"},{"id":"qea7fc2","t":"Что из этого больше всего мешает жить? Чего вам стоит справляться?"},{"id":"q923964","t":"Есть ли сферы, где ваши особенности помогают?"}],"iq":[],"fields":[],"spheres":[{"id":"d934877","t":"Учёба"},{"id":"d112a8d","t":"Работа"},{"id":"d9d2651","t":"Дружба и общение"},{"id":"dfa5b4a","t":"Семья и близкие отношения"},{"id":"dfe315a","t":"Быт и самообслуживание"},{"id":"d905471","t":"Здоровье и сон"},{"id":"d7c7849","t":"Отдых и досуг"},{"id":"d86d217","t":"Настроение и самооценка"},{"id":"d158194","t":"Документы, деньги, бюрократия"}]},{"id":"s_e","part":"Начало, влияние на жизнь, другие причины","code":"E","crit":"E","title":"Другие возможные причины","intro":"Похожие трудности бывают при других состояниях. Отметьте, что про вас.","note":"","src":"","type":"items","rate":false,"adult":[{"id":"iee1b39","t":"До определённого возраста или события трудностей в общении не было."},{"id":"iv3fam","t":"С близкими мне не нужно следить, как я говорю и выгляжу: всё получается само."},{"id":"iacb96d","t":"Трудности бывают в основном в периоды плохого настроения."},{"id":"i8138e2","t":"С детства я отвлекаюсь, теряю вещи, опаздываю, бросаю дела на середине."},{"id":"i5f6275","t":"Меня преследуют воспоминания или кошмары о тяжёлых событиях, или я резко пугаюсь, когда что-то о них напоминает."},{"id":"iv2bpd","t":"Моё отношение к людям резко меняется: от восхищения до злости, особенно если кажется, что меня бросят."},{"id":"iv2bar","t":"Бывало несколько дней подряд, когда я почти не [спал|спала], сил было очень много, и окружающие это замечали."},{"id":"iv2psy","t":"Бывало, что я [слышал|слышала] голоса, которых не слышали другие, или [был|была] [уверен|уверена], что за мной следят."}],"child":[],"whyq":"","why":[],"qs":[{"id":"q00355f","t":"Какое лечение вы получали раньше и помогало ли оно?"}],"iq":[],"fields":[],"spheres":[]},{"id":"s_p","part":"Для родителя или близкого","code":"P","crit":"P","title":"Анкета для родителя","intro":"Этот раздел заполняет мама, папа или другой человек, который хорошо знал вас в детстве. Сами за него не отвечайте. Если заполнить некому, так и отметьте. Вопросы про ребёнка до 12 лет, особенно до 5 лет.","note":"","src":"","type":"items","rate":false,"adult":[],"child":[{"id":"i29f761","t":"Ребёнок редко показывал пальцем на интересное, чтобы взрослый тоже посмотрел, или редко приносил вещи, чтобы просто показать."},{"id":"i27edeb","t":"Ребёнок не всегда откликался на имя, хотя слух был в порядке."},{"id":"id7975d","t":"Речь была необычной: повторял фразы, говорил о себе «ты» или «он», говорил «как взрослый» или «как по книге»."},{"id":"ia82157","t":"Был период, когда ребёнок терял освоенные слова или навыки."},{"id":"ib7f047","t":"Ребёнок был «удобным», тихим, мог долго занимать себя сам."},{"id":"iv3int","t":"Ребёнок мало интересовался другими детьми."},{"id":"iv3par","t":"Ребёнок играл рядом с детьми, но не вместе с ними."},{"id":"iv3mon","t":"Ребёнок играл однообразно: выстраивал, сортировал, повторял один и тот же сюжет."},{"id":"i980350","t":"Ребёнок размахивал руками, ходил на носочках, раскачивался или кружился."},{"id":"i90acc2","t":"Ребёнок сильно расстраивался от мелких изменений и требовал, чтобы всё было одинаково."},{"id":"i7d0948","t":"У ребёнка были очень сильные увлечения, даже на обычные темы."},{"id":"i692f53","t":"Ребёнок остро реагировал на звуки, одежду, стрижку, мытьё, еду."},{"id":"i59fbef","t":"Ребёнок мало реагировал на боль, холод или жару."},{"id":"i2cd3e8","t":"Ребёнок держался в садике или школе, а дома были срывы и истерики."},{"id":"id15bd7","t":"Ребёнок понимал всё буквально и не понимал шуток."}],"whyq":"","why":[],"qs":[{"id":"q0b1436","t":"Каким был ребёнок до 3 лет? Что вас тогда беспокоило или удивляло?"},{"id":"q3998b6","t":"Что говорили о ребёнке воспитатели и учителя?"}],"iq":[],"fields":[{"id":"fv3who","label":"Кто заполняет эту анкету","kind":"select","opts":["Мама","Папа","Другой родственник","Заполнить некому"]}],"spheres":[]}]}</script>
+<script type="application/json" id="qcfg">{"mode":"client","fileId":"cokohypn"}</script>
+<script>
+(function(){
+'use strict';
+var TEMPLATE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+function readJSON(id){ try { return JSON.parse(document.getElementById(id).textContent || '{}'); } catch(e){ return {}; } }
+var DATA = readJSON('qdata'), CFG = readJSON('qcfg');
+if (!CFG.mode) CFG.mode = 'client';
+if (!CFG.fileId) CFG.fileId = 'default';
+function blankAns(){ return {gender:'n', items:{}, why:{}, rate:{}, text:{}, fields:{}, impact:{}, doc:{notes:{}, verdict:{}}, updated:0}; }
+function normAns(a){ var b = blankAns(); a = a || {}; for (var k in b){ if (a[k] !== undefined) b[k] = a[k]; } if (!b.doc.notes) b.doc.notes = {}; if (!b.doc.verdict) b.doc.verdict = {}; return b; }
+var ANS = normAns(readJSON('qans'));
+var LS = {
+  get: function(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
+  set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+var KEY = 'rasq:' + CFG.fileId + ':' + CFG.mode;
+var EMBEDDED_DATA = JSON.stringify(DATA);
+var lsData = LS.get(KEY + ':data');
+if (lsData && lsData.sections && (lsData.updated || 0) > (DATA.updated || 0)) DATA = lsData;
+var lsAns = LS.get(KEY + ':ans');
+if (lsAns && (lsAns.updated || 0) > (ANS.updated || 0)) ANS = normAns(lsAns);
+
+var doctor = CFG.mode === 'doctor' || /doctor|vrach/i.test(location.hash);
+var editing = false, preview = false, menuOpen = false, tocOpen = false;
+var page = LS.get(KEY + ':page') || 0;
+var undo = [];
+var app = document.getElementById('app');
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function g(t){
+  var gd = ANS.gender;
+  return String(t || '').replace(/\[([^\[\]|]*)\|([^\[\]]*)\]/g, function(m, a, b, off, str){
+    if (gd === 'm') return a;
+    if (gd === 'f') return b;
+    if (a === '') return '(' + b + ')';
+    var prev = str.charAt(off - 1);
+    return /[а-яёa-z]/i.test(prev) ? a + '(' + b + ')' : a + '/' + b;
+  });
+}
+function G(t){ return esc(g(t)); }
+function nl(t){ return esc(t).replace(/\n/g, '<br>'); }
+function newId(p){ return (p || 'x') + Math.random().toString(36).slice(2, 9); }
+function toast(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2200); }
+
+var saveT1, saveT2;
+function saveAns(){ ANS.updated = Date.now(); clearTimeout(saveT1); saveT1 = setTimeout(function(){ LS.set(KEY + ':ans', ANS); }, 250); }
+function flush(){ if (saveT1){ clearTimeout(saveT1); saveT1 = 0; LS.set(KEY + ':ans', ANS); } if (saveT2){ clearTimeout(saveT2); saveT2 = 0; LS.set(KEY + ':data', DATA); } }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.hidden) flush(); });
+function saveData(){ DATA.updated = Date.now(); clearTimeout(saveT2); saveT2 = setTimeout(function(){ LS.set(KEY + ':data', DATA); }, 250); }
+function snapshot(){ undo.push(JSON.stringify(DATA)); if (undo.length > 40) undo.shift(); }
+
+var CRITS = [['A1','A1. Социально-эмоциональная взаимность'],['A2','A2. Невербальная коммуникация'],['A3','A3. Отношения'],['B1','B1. Стереотипии'],['B2','B2. Одинаковость и ритуалы'],['B3','B3. Интересы'],['B4','B4. Сенсорика'],['M','Маскинг'],['S','Состояния'],['C','C. Раннее начало'],['D','D. Влияние на жизнь'],['E','E. Другие причины'],['P','Анкета родителя']];
+function critName(c){ for (var i = 0; i < CRITS.length; i++) if (CRITS[i][0] === c) return CRITS[i][1]; return c || ''; }
+
+function pages(){
+  var p = [{kind:'intro'}];
+  DATA.sections.forEach(function(s, i){ p.push({kind:'sec', s:s, i:i}); });
+  p.push({kind:'end'});
+  return p;
+}
+var DIFF = ['РАС','Соцтревога','СДВГ','КПТСР','ПРЛ','ОКР','Тревога','Депрессия','БАР','Психоз','РАС или шизоидное','Тики','Мигрень','Позднее начало'];
+function touched(s){
+  var a = ANS, k;
+  var lists = (s.adult || []).concat(s.child || []);
+  for (k = 0; k < lists.length; k++) if (a.items[lists[k].id]) return true;
+  if (a.rate[s.id] && (a.rate[s.id].a != null || a.rate[s.id].c != null)) return true;
+  if (a.text[s.id + '_ex']) return true;
+  var qs = s.qs || []; for (k = 0; k < qs.length; k++) if (a.text[qs[k].id]) return true;
+  var fs = s.fields || []; for (k = 0; k < fs.length; k++) if (a.fields[fs[k].id]) return true;
+  var ds = s.spheres || []; for (k = 0; k < ds.length; k++) if (a.impact[ds[k].id]) return true;
+  return false;
+}
+function progress(){ var n = 0; DATA.sections.forEach(function(s){ if (touched(s)) n++; }); return DATA.sections.length ? n / DATA.sections.length : 0; }
+function countChecked(list){ var n = 0; (list || []).forEach(function(it){ if (ANS.items[it.id] === true) n++; }); return n; }
+function countDk(list){ var n = 0; (list || []).forEach(function(it){ if (ANS.items[it.id] === 'dk') n++; }); return n; }
+function whyOpen(s){ return countChecked(s.adult) > 0 || (s.why || []).some(function(w){ return ANS.why[w.id]; }); }
+
+/* ---------- rendering ---------- */
+function render(keepScroll){
+  var y = window.scrollY;
+  var P = pages();
+  if (page < 0) page = 0; if (page > P.length - 1) page = P.length - 1;
+  var p = P[page];
+  var showDoc = doctor && !preview;
+  var edit = doctor && editing && !preview;
+  var h = '';
+  h += '<div class="top"><div class="top-in"><div class="brand"><b>' + esc(DATA.title) + '</b><small>' + esc(DATA.author) + '</small></div>';
+  h += '<button class="btn" data-act="toc">Разделы</button></div><div class="bar"><i style="width:' + Math.round(progress() * 100) + '%"></i></div></div>';
+  if (doctor){
+    h += '<div class="dbar noprint"><div class="dbar-in"><span class="lbl">Режим врача</span>';
+    h += '<button class="btn' + (editing && !preview ? ' on' : '') + '" data-act="edit">Редактировать</button>';
+    h += '<button class="btn' + (preview ? ' on' : '') + '" data-act="preview">Как видит клиент</button>';
+    h += '<button class="btn" data-act="undo"' + (undo.length ? '' : ' disabled') + '>Отменить</button>';
+    h += '<button class="btn pri" data-act="menu">Файл</button></div></div>';
+  }
+  h += '<main>';
+  if (p.kind === 'intro') h += renderIntro(showDoc, edit);
+  else if (p.kind === 'end') h += showDoc ? renderSummary() : renderEnd();
+  else h += edit ? renderEdit(p.s, p.i) : renderSec(p.s, showDoc);
+  h += '<div class="nav noprint"><button class="btn" data-act="prev"' + (page === 0 ? ' disabled' : '') + '>Назад</button>';
+  h += '<span class="pg">' + (page + 1) + ' из ' + P.length + '</span>';
+  h += page < P.length - 1 ? '<button class="btn pri" data-act="next">Далее</button>' : '<span></span>';
+  h += '</div></main>';
+  h += renderToc(P);
+  h += renderMenu();
+  app.innerHTML = h;
+  autosize();
+  if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  LS.set(KEY + ':page', page);
+}
+
+function renderIntro(showDoc, edit){
+  var h = '<section class="card">';
+  if (edit){
+    h += '<div class="kicker">Название и автор</div>' + ed('T|title', DATA.title, 'h2') + ed('T|author', DATA.author, 'k');
+  } else {
+    h += '<h1>' + esc(DATA.title) + '</h1><p class="intro">' + esc(DATA.author) + '</p>';
+  }
+  h += '<p>Опросник помогает собрать сведения об аутистических чертах сейчас и в детстве. Это не тест и не диагноз. Ответы мы разберём вместе на приёме.</p>';
+  h += '<h3>Как заполнять</h3>';
+  h += '<p>Отмечайте пункт, если так бывает часто и заметнее, чем у других людей вашего возраста. Если так было пару раз, оставьте пустым. Пустой пункт значит «это не про меня».</p>';
+  h += '<p>Отдельно отвечайте про сейчас и про детство до 12 лет. Рядом с пунктами про детство есть кнопка «?». Нажмите её, если не помните.</p>';
+  h += '<p>Отмечайте и то, что не видно со стороны: если вы научились это скрывать, если это даётся усилием или вы потом долго восстанавливаетесь.</p>';
+  h += '<p>В некоторых разделах появится вопрос «почему». Выберите одну или две главные причины. Правильных среди них нет.</p>';
+  h += '<p>В конце раздела оцените, насколько это мешает в жизни, от 0 до 3. Если есть силы, напишите пример.</p>';
+  h += '<p>Займёт примерно 40 минут. Можно делать перерывы: ответы сохраняются в этом браузере на этом устройстве.</p>';
+  h += '<p>В конце нажмите «Скачать файл с ответами» и отправьте файл врачу. Если файл не скачивается, там же есть кнопка «Скопировать ответы».</p>';
+  h += '<div class="fld"><label>Как о вас писать в вопросах?</label><div class="gen">';
+  [['m','Я ждал'],['f','Я ждала'],['n','Оба варианта']].forEach(function(o){ h += '<button type="button" class="btn' + (ANS.gender === o[0] && (o[0] !== 'n' || ANS.updated) ? ' on' : '') + '" data-gen="' + o[0] + '">' + o[1] + '</button>'; });
+  h += '</div></div>';
+  h += '<p class="mini">Лучше открывать файл в браузере (Chrome, Safari, Яндекс), а не во встроенном просмотре мессенджера, иначе ответы могут не сохраниться и файл не скачается.</p>';
+  h += '<button class="btn pri big noprint" data-act="next">Начать</button>';
+  if (showDoc){
+    h += '<div class="doc"><div class="dt">Только для врача · как пользоваться</div><ul>';
+    h += '<li><b>Редактировать</b>: меняйте тексты, добавляйте и удаляйте пункты, вопросы и разделы. Правки сохраняются в этом браузере.</li>';
+    h += '<li><b>Файл → Сохранить мастер-файл</b>: скачать обновлённый шаблон со всеми заметками. Его держите у себя.</li>';
+    h += '<li><b>Файл → Бланк для клиента</b>: чистый файл без заметок для врача и вопросов интервью. Его отправляете клиенту.</li>';
+    h += '<li><b>Файл → Загрузить ответы клиента</b>: открыть присланный файл. Ответы появятся здесь рядом с вашими заметками, в конце будет сводка по критериям.</li>';
+    h += '<li><b>Жёлтые метки</b> у ответов «почему» и в разделе E показывают, на какое состояние намекает ответ. Клиент их не видит. В сводке они собраны в таблицу.</li>';
+    h += '<li>Окончания по роду: <code>ждал[|а]</code> даст «ждал / ждала», <code>[один|одна]</code> выбирает слово целиком, <code>делил[ся|ась]</code> заменяет окончание.</li>';
+    h += '<li>Открыть режим врача в любом файле опросника: добавьте <code>#doctor</code> в конец адреса.</li>';
+    h += '</ul></div>';
+  }
+  return h + '</section>';
+}
+
+function tag(d){ return d ? '<span class="tag">' + esc(d) + '</span>' : ''; }
+function itemsBlock(title, list, dk, showDoc){
+  if (!list || !list.length) return '';
+  var h = '<h3>' + title + '</h3>';
+  if (dk) h += '<div class="dkbar"><span>«?» значит «не помню»</span><button type="button" class="dkall" data-dkall>Не помню ничего</button></div>';
+  list.forEach(function(it){
+    var v = ANS.items[it.id], c = v === true;
+    var row = '<label class="it' + (c ? ' chk' : '') + '"><input type="checkbox" data-item="' + it.id + '"' + (c ? ' checked' : '') + '><span>' + G(it.t) + (showDoc ? tag(it.d) : '') + '</span></label>';
+    h += dk ? '<div class="itw' + (v === 'dk' ? ' dkon' : '') + '">' + row + '<button type="button" class="dk" data-dk="' + it.id + '" aria-label="Не помню" title="Не помню" aria-pressed="' + (v === 'dk') + '">?</button></div>' : row;
+  });
+  return h;
+}
+function whyBlock(s, showDoc){
+  if (!s.why || !s.why.length) return '';
+  var h = '<div class="why"' + (showDoc || whyOpen(s) ? '' : ' hidden') + '><div class="q">' + G(s.whyq || 'Почему так?') + '</div><div class="legend">Выберите одну или две главные причины</div>';
+  s.why.forEach(function(w){
+    var c = !!ANS.why[w.id];
+    h += '<label class="it' + (c ? ' chk' : '') + '"><input type="checkbox" data-why="' + w.id + '"' + (c ? ' checked' : '') + '><span>' + G(w.t) + (showDoc ? tag(w.d) : '') + '</span></label>';
+  });
+  return h + '</div>';
+}
+function seg(attr, cur){
+  var h = '<span class="seg">';
+  for (var v = 0; v <= 3; v++) h += '<button type="button" ' + attr + ' data-v="' + v + '" class="' + (cur === v ? 'on' : '') + '">' + v + '</button>';
+  return h + '</span>';
+}
+function parentLocked(s){ if (s.crit !== 'P') return false; var f = (s.fields || []).filter(function(x){ return x.kind === 'select'; })[0]; if (!f) return false; var v = ANS.fields[f.id]; return !v || /некому/i.test(v); }
+function fieldHtml(f){
+  var v = ANS.fields[f.id] || '';
+  var h = '<div class="fld"><label>' + G(f.label) + '</label>';
+  if (f.kind === 'textarea') h += '<textarea class="ta auto" data-field="' + f.id + '">' + esc(v) + '</textarea>';
+  else if (f.kind === 'select'){
+    h += '<select class="inp" data-field="' + f.id + '"><option value="">Выберите</option>';
+    (f.opts || []).forEach(function(o){ h += '<option' + (v === o ? ' selected' : '') + '>' + esc(o) + '</option>'; });
+    h += '</select>';
+  } else h += '<input class="inp" type="' + (f.kind === 'date' ? 'date' : 'text') + '" data-field="' + f.id + '" value="' + esc(v) + '">';
+  return h + '</div>';
+}
+function renderSec(s, showDoc){
+  var h = '<section class="card">';
+  h += '<div class="kicker">' + esc(s.part ? s.part : '') + (s.code && s.code !== 'INFO' ? (s.part ? ' · ' : '') + esc(s.code) : '') + '</div>';
+  h += '<h2>' + G(s.title) + '</h2>';
+  if (s.intro) h += '<p class="intro">' + nl(g(s.intro)) + '</p>';
+  (s.fields || []).forEach(function(f){ h += fieldHtml(f); });
+  if (parentLocked(s) && !showDoc) return h + '</section>';
+  h += itemsBlock(s.code === 'E' ? 'Что из этого про вас' : 'Сейчас, во взрослом возрасте', s.adult, false, showDoc);
+  h += whyBlock(s, showDoc);
+  h += itemsBlock(s.code === 'P' ? 'Ребёнок до 12 лет' : 'В детстве, до 12 лет', s.child, true, showDoc);
+  if (s.type === 'impact' && s.spheres && s.spheres.length){
+    h += '<table class="imp"><tr><th></th><th>Сейчас</th><th>В детстве и школе</th></tr>';
+    s.spheres.forEach(function(d){
+      var v = ANS.impact[d.id] || {};
+      h += '<tr><td>' + G(d.t) + '</td><td>' + seg('data-imp="' + d.id + '" data-ac="a"', v.a) + '</td><td>' + seg('data-imp="' + d.id + '" data-ac="c"', v.c) + '</td></tr>';
+    });
+    h += '</table>';
+  }
+  if (s.rate){
+    var r = ANS.rate[s.id] || {};
+    h += '<div class="rate"><div class="q">Насколько это мешает в жизни</div><div class="legend">0 не мешает · 1 бывает неудобно · 2 трачу много сил или подстраиваю жизнь · 3 приходится от чего-то отказываться</div>';
+    if ((s.adult || []).length) h += '<div class="rrow"><span class="rl">Сейчас</span>' + seg('data-rate="' + s.id + '" data-ac="a"', r.a) + '</div>';
+    if ((s.child || []).length) h += '<div class="rrow"><span class="rl">В детстве</span>' + seg('data-rate="' + s.id + '" data-ac="c"', r.c) + '</div>';
+    h += '</div>';
+  }
+  (s.qs || []).forEach(function(q){ h += '<div class="fld"><label>' + G(q.t) + '</label><textarea class="ta auto" data-text="' + q.id + '">' + esc(ANS.text[q.id] || '') + '</textarea></div>'; });
+  if (s.rate) h += '<div class="fld"><label>Что из этого не видно со стороны? Примеры из жизни (по желанию)</label><textarea class="ta auto" data-text="' + s.id + '_ex" placeholder="Как вы с этим справляетесь, чего это стоит, что говорили о вас другие">' + esc(ANS.text[s.id + '_ex'] || '') + '</textarea></div>';
+  if (showDoc){
+    h += '<div class="doc">';
+    if (s.crit) h += '<div class="dt">Критерий: ' + esc(critName(s.crit)) + '</div>';
+    if (s.note) h += '<div class="dt">Заметка для врача</div><p>' + nl(s.note) + '</p>';
+    if (s.src) h += '<div class="dt">На чём основано</div><p>' + nl(s.src) + '</p>';
+    if (s.iq && s.iq.length){ h += '<div class="dt">Вопросы для интервью</div><ul>'; s.iq.forEach(function(q){ h += '<li>' + G(q) + '</li>'; }); h += '</ul>'; }
+    h += '<div class="dt">Ваши заметки по клиенту</div><textarea class="ta auto" data-note="' + s.id + '">' + esc(ANS.doc.notes[s.id] || '') + '</textarea></div>';
+  }
+  return h + '</section>';
+}
+
+function ed(path, val, cls){ return '<textarea class="ed auto ' + (cls || '') + '" rows="1" data-path="' + path + '">' + esc(val) + '</textarea>'; }
+function tagSel(i, key, j, d){
+  var h = '<select data-tag="' + i + '|' + key + '|' + j + '" title="На что намекает ответ"><option value="">Без метки</option>';
+  (d && DIFF.indexOf(d) < 0 ? DIFF.concat([d]) : DIFF).forEach(function(x){ h += '<option' + (x === d ? ' selected' : '') + '>' + esc(x) + '</option>'; });
+  return h + '</select>';
+}
+function editList(i, key, list, label, addLabel, prop, tags){
+  var h = '<h3>' + label + '</h3>';
+  (list || []).forEach(function(it, j){
+    var val = prop ? it[prop] : it;
+    h += '<div class="erow' + (tags ? ' tg' : '') + '">' + ed(i + '|' + key + '|' + j + (prop ? '|' + prop : ''), val) + (tags ? tagSel(i, key, j, it.d) : '') +
+      '<button class="ib" title="Выше" data-act="iup" data-s="' + i + '" data-l="' + key + '" data-j="' + j + '">↑</button>' +
+      '<button class="ib" title="Ниже" data-act="idn" data-s="' + i + '" data-l="' + key + '" data-j="' + j + '">↓</button>' +
+      '<button class="ib x" title="Удалить" data-act="idel" data-s="' + i + '" data-l="' + key + '" data-j="' + j + '">✕</button></div>';
+  });
+  return h + '<button class="add" data-act="iadd" data-s="' + i + '" data-l="' + key + '">+ ' + addLabel + '</button>';
+}
+function renderEdit(s, i){
+  var h = '<section class="card">';
+  h += '<div class="secbar"><span class="mini">Раздел ' + (i + 1) + ' из ' + DATA.sections.length + '</span><span class="sp"></span>';
+  h += '<button class="btn" data-act="sup" data-s="' + i + '">↑ Раньше</button><button class="btn" data-act="sdn" data-s="' + i + '">↓ Позже</button>';
+  h += '<button class="btn" data-act="sadd" data-s="' + i + '">+ Раздел после</button><button class="btn dng" data-act="sdel" data-s="' + i + '">Удалить раздел</button></div>';
+  h += '<div class="hint">Окончания: <code>ждал[|а]</code>, <code>делил[ся|ась]</code>, <code>[один|одна]</code>. Пустой пункт при выходе из поля удаляется.</div>';
+  h += '<div class="grid2"><div><div class="mini">Часть (заголовок над разделом)</div>' + ed(i + '|part', s.part, 'k') + '</div>';
+  h += '<div><div class="mini">Код раздела</div>' + ed(i + '|code', s.code, 'k') + '</div></div>';
+  h += '<div class="mini" style="margin-top:8px">Название</div>' + ed(i + '|title', s.title, 'h2');
+  h += '<div class="mini">Пояснение для клиента</div>' + ed(i + '|intro', s.intro);
+  h += '<div class="grid2" style="margin-top:8px"><div><div class="mini">Критерий для сводки</div><select class="inp" data-crit="' + i + '"><option value="">Без критерия</option>';
+  CRITS.forEach(function(c){ h += '<option value="' + c[0] + '"' + (s.crit === c[0] ? ' selected' : '') + '>' + esc(c[1]) + '</option>'; });
+  h += '</select></div><div><label class="it" style="margin:0"><input type="checkbox" data-srate="' + i + '"' + (s.rate ? ' checked' : '') + '><span>Оценка «насколько мешает» и поле для примеров</span></label></div></div>';
+  if (s.type === 'fields' || (s.fields && s.fields.length)) h += editList(i, 'fields', s.fields, 'Поля анкеты', 'поле', 'label');
+  h += editList(i, 'adult', s.adult, s.code === 'E' ? 'Пункты' : 'Сейчас, во взрослом возрасте', 'пункт', 't', s.crit === 'E');
+  h += '<h3>Вопрос «почему»</h3><div class="mini">Появляется, если клиент отметил хоть один пункт. Метки видит только врач.</div>' + ed(i + '|whyq', s.whyq || '');
+  h += editList(i, 'why', s.why, 'Ответы на «почему»', 'ответ', 't', true);
+  h += editList(i, 'child', s.child, 'В детстве, до 12 лет', 'пункт', 't');
+  if (s.type === 'impact') h += editList(i, 'spheres', s.spheres, 'Сферы жизни', 'сферу', 't');
+  h += editList(i, 'qs', s.qs, 'Открытые вопросы для клиента', 'вопрос', 't');
+  h += '<div class="doc"><div class="dt">Только для врача, в бланк клиента не попадает</div>';
+  h += '<div class="mini">Заметка для врача</div>' + ed(i + '|note', s.note);
+  h += '<div class="mini">На чём основано</div>' + ed(i + '|src', s.src || '');
+  h += editList(i, 'iq', s.iq, 'Вопросы для интервью', 'вопрос', null);
+  h += '</div>';
+  return h + '</section>';
+}
+
+function renderEnd(){
+  var miss = [];
+  DATA.sections.forEach(function(s, i){ if (!touched(s) && s.code !== 'P') miss.push('<a href="#" data-go="' + (i + 1) + '">' + G(s.title) + '</a>'); });
+  var h = '<section class="card"><h2>Готово</h2>';
+  h += '<p>Спасибо! Заполнено разделов: ' + Math.round(progress() * DATA.sections.length) + ' из ' + DATA.sections.length + '.</p>';
+  if (miss.length) h += '<p class="intro">Пока без ответов: ' + miss.join(', ') + '. Если там ничего не про вас, всё в порядке, можно не возвращаться.</p>';
+  h += '<p>Нажмите кнопку ниже. Скачается файл с вашими ответами, отправьте его врачу в мессенджер.</p>';
+  h += '<button class="btn pri big" data-act="dl-client">Скачать файл с ответами</button>';
+  h += '<p style="margin:20px 0 8px">Если файл не скачивается, скопируйте ответы текстом и вставьте их в сообщение врачу. Это набор букв и цифр, так и должно быть.</p>';
+  h += '<button class="btn big" data-act="copy">Скопировать ответы</button><textarea class="ta" id="code" readonly hidden style="margin-top:12px;font-size:13px"></textarea>';
+  return h + '</section>';
+}
+
+function renderSummary(){
+  var h = '<section class="card"><h2>Сводка по критериям</h2>';
+  var name = '', age = '';
+  DATA.sections.forEach(function(s){ (s.fields || []).forEach(function(f){ if (/обращаться/i.test(f.label)) name = ANS.fields[f.id] || ''; if (/^Возраст/i.test(f.label)) age = ANS.fields[f.id] || ''; }); });
+  h += '<p class="intro">' + (name ? esc(name) : 'Клиент') + (age ? ', ' + esc(age) : '') + '</p>';
+  h += '<div class="hint">DSM-5: для A нужны все три (A1, A2, A3), сейчас или в анамнезе. Для B нужны минимум 2 из 4. Плюс C (раннее начало), D (влияние на жизнь), E (не объясняется лучше другим). Отметьте свой вывод по каждому критерию.</div>';
+  h += '<table class="sum crit"><tr><th>Критерий</th><th>Отмечено сейчас / в детстве</th><th>Мешает</th><th>Вывод</th></tr>';
+  var met = {A:0, B:0}, dkAll = 0, chAll = 0;
+  CRITS.forEach(function(c){
+    var secs = DATA.sections.filter(function(s){ return s.crit === c[0]; });
+    if (!secs.length) return;
+    var aT = 0, aN = 0, cT = 0, cN = 0, cD = 0, rA = null, rC = null, links = [];
+    secs.forEach(function(s){
+      aT += (s.adult || []).length; aN += countChecked(s.adult);
+      cT += (s.child || []).length; cN += countChecked(s.child); cD += countDk(s.child);
+      if (s.crit !== 'P'){ chAll += (s.child || []).length; dkAll += countDk(s.child); }
+      var r = ANS.rate[s.id] || {};
+      if (r.a != null) rA = Math.max(rA == null ? 0 : rA, r.a);
+      if (r.c != null) rC = Math.max(rC == null ? 0 : rC, r.c);
+      links.push('<a href="#" data-go="' + (DATA.sections.indexOf(s) + 1) + '">' + esc(s.code) + '</a>');
+    });
+    var v = ANS.doc.verdict[c[0]] || {};
+    if (/^[AB]\d/.test(c[0]) && (v.a === '+' || v.c === '+')) met[c[0][0]]++;
+    h += '<tr><td><b>' + esc(c[1]) + '</b><br><span class="mini">' + links.join(' · ') + '</span></td>';
+    h += '<td>' + (aT ? aN + '/' + aT : '—') + ' · ' + (c[0] === 'P' && secs.every(parentLocked) ? 'не заполняли' : cT ? cN + '/' + cT : '—') + (cD ? '<br><span class="mini">не помнит ' + cD + '</span>' : '') + '</td>';
+    h += '<td>' + (rA == null ? '—' : rA) + ' · ' + (rC == null ? '—' : rC) + '</td>';
+    h += '<td>' + vsel(c[0], 'a', 'сейчас') + ' ' + vsel(c[0], 'c', 'детство') + '</td></tr>';
+  });
+  h += '</table>';
+  h += '<p style="margin-top:14px"><span class="pill' + (met.A >= 3 ? ' ok' : '') + '">A: ' + met.A + ' из 3</span> <span class="pill' + (met.B >= 2 ? ' ok' : '') + '">B: ' + met.B + ' из 4, нужно 2</span></p>';
+  if (chAll && dkAll / chAll >= 0.4) h += '<div class="hint">Не помнит ' + dkAll + ' из ' + chAll + ' пунктов о детстве. Для критерия C нужны родители, школьные характеристики или детские видео.</div>';
+  h += diffTable();
+  var dsec = DATA.sections.filter(function(s){ return s.type === 'impact'; })[0];
+  if (dsec){
+    h += '<h3>Влияние на жизнь</h3><table class="sum"><tr><th>Сфера</th><th>Сейчас</th><th>В детстве</th></tr>';
+    dsec.spheres.forEach(function(d){ var v = ANS.impact[d.id] || {}; h += '<tr><td>' + G(d.t) + '</td><td>' + (v.a == null ? '—' : v.a) + '</td><td>' + (v.c == null ? '—' : v.c) + '</td></tr>'; });
+    h += '</table>';
+  }
+  h += '<h3>Заключение</h3><textarea class="ta auto" data-note="_summary" placeholder="Ваш вывод, план, что уточнить">' + esc(ANS.doc.notes._summary || '') + '</textarea>';
+  h += '<p style="margin-top:14px" class="noprint"><button class="btn" data-act="print">Печать сводки</button> <button class="btn" data-act="dl-doc">Скачать ответы с заметками</button></p>';
+  return h + '</section>';
+}
+function diffTable(){
+  var by = {}, order = DIFF.slice();
+  DATA.sections.forEach(function(s, n){
+    var hits = (s.why || []).filter(function(w){ return ANS.why[w.id]; }).concat((s.adult || []).filter(function(a){ return a.d && ANS.items[a.id] === true; }));
+    hits.forEach(function(x){
+      if (!x.d) return;
+      if (!by[x.d]) by[x.d] = [];
+      if (order.indexOf(x.d) < 0) order.push(x.d);
+      by[x.d].push('<a href="#" data-go="' + (n + 1) + '">' + esc(s.code) + '</a> ' + G(x.t));
+    });
+  });
+  var rows = order.filter(function(d){ return by[d]; });
+  if (!rows.length) return '';
+  var h = '<h3>Чем клиент объясняет трудности</h3><p class="mini">Ответы на вопросы «почему» и пункты раздела E. Это подсказка, что уточнить на приёме. Складывать в баллы не нужно.</p><table class="sum diff">';
+  rows.forEach(function(d){ h += '<tr><td><b>' + esc(d) + '</b><br><span class="mini">' + by[d].length + '</span></td><td>' + by[d].join('<br>') + '</td></tr>'; });
+  return h + '</table>';
+}
+function vsel(c, ac, label){
+  var v = (ANS.doc.verdict[c] || {})[ac] || '';
+  var h = '<select data-verdict="' + c + '" data-ac="' + ac + '" title="' + label + '"><option value="">' + label + '</option>';
+  [['+','есть'],['−','нет'],['?','неясно']].forEach(function(o){ h += '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + label + ': ' + o[1] + '</option>'; });
+  return h + '</select>';
+}
+
+function renderToc(P){
+  var h = '<div class="drawer' + (tocOpen ? ' open' : '') + '" data-drawer="toc"><div class="sh" data-act="close"></div><div class="pn"><div class="toc">';
+  var lastPart = null;
+  P.forEach(function(p, n){
+    if (p.kind === 'intro'){ h += '<a href="#" data-go="0" class="' + (n === page ? 'cur' : '') + '"><span class="cd"></span>Начало</a>'; return; }
+    if (p.kind === 'end'){ h += '<div class="toc-p"></div><a href="#" data-go="' + n + '" class="' + (n === page ? 'cur' : '') + '"><span class="cd"></span>' + (doctor && !preview ? 'Сводка для врача' : 'Готово, скачать ответы') + '</a>'; return; }
+    var s = p.s;
+    if (s.part !== lastPart && s.part){ h += '<div class="toc-p">' + esc(s.part) + '</div>'; }
+    lastPart = s.part;
+    h += '<a href="#" data-go="' + n + '" class="' + (n === page ? 'cur' : '') + '"><span class="dot' + (touched(s) ? ' ok' : '') + '"></span><span class="cd">' + esc(s.code === 'INFO' ? '' : s.code) + '</span>' + G(s.title) + '</a>';
+  });
+  return h + '</div></div></div>';
+}
+function renderMenu(){
+  if (!doctor) return '';
+  var h = '<div class="drawer' + (menuOpen ? ' open' : '') + '"><div class="sh" data-act="close"></div><div class="pn"><h2>Файл</h2><div class="menu">';
+  h += '<button class="btn" data-act="dl-blank"><b>Бланк для клиента</b><small>Чистый файл без ответов и заметок врача</small></button>';
+  h += '<button class="btn" data-act="dl-master"><b>Сохранить мастер-файл</b><small>Шаблон со всеми правками и заметками, для вас</small></button>';
+  h += '<button class="btn" data-act="import"><b>Загрузить ответы клиента</b><small>Открыть файл, который прислал клиент</small></button>';
+  h += '<div class="fld" style="margin:4px 0"><label>Или вставить код из сообщения</label><textarea class="ta" id="pst" placeholder="Ответы на опросник РАС, код для врача: …"></textarea><button class="btn" data-act="paste" style="margin-top:6px">Загрузить из кода</button></div>';
+  h += '<button class="btn" data-act="dl-doc"><b>Скачать ответы с заметками</b><small>Ответы клиента, ваши заметки и сводка</small></button>';
+  h += '<button class="btn" data-act="clear"><b>Очистить ответы</b><small>Перед новым клиентом</small></button>';
+  h += '<button class="btn dng" data-act="reset"><b>Отменить все несохранённые правки</b><small>Вернуть шаблон к состоянию из файла</small></button>';
+  h += '<button class="btn" data-act="close">Закрыть</button>';
+  h += '</div><input type="file" id="imp" accept=".html,.txt,text/html,text/plain" style="display:none"></div></div>';
+  return h;
+}
+
+function autosize(){
+  var list = app.querySelectorAll('textarea.auto');
+  for (var i = 0; i < list.length; i++) fit(list[i]);
+}
+function fit(t){ t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+
+/* ---------- data edits ---------- */
+function setPath(path, val){
+  var p = path.split('|');
+  if (p[0] === 'T'){ DATA[p[1]] = val; return; }
+  var o = DATA.sections[+p[0]];
+  if (p.length === 2){ o[p[1]] = val; return; }
+  var arr = o[p[1]], j = +p[2];
+  if (p.length === 3) arr[j] = val; else arr[j][p[3]] = val;
+}
+function newItem(key){
+  if (key === 'adult' || key === 'child') return {id:newId('i'), t:''};
+  if (key === 'why') return {id:newId('w'), t:'', d:''};
+  if (key === 'qs') return {id:newId('q'), t:''};
+  if (key === 'fields') return {id:newId('f'), label:'', kind:'textarea'};
+  if (key === 'spheres') return {id:newId('d'), t:''};
+  return '';
+}
+
+/* ---------- export ---------- */
+function enc(o){ return JSON.stringify(o).replace(/</g, '\\u003c'); }
+function putScript(h, id, json){
+  var re = new RegExp('(<script type="application/json" id="' + id + '">)[\\s\\S]*?(<\\/script>)');
+  return h.replace(re, function(m, a, b){ return a + json + b; });
+}
+function buildHTML(data, ans, cfg){
+  var h = putScript(TEMPLATE, 'qdata', enc(data));
+  h = putScript(h, 'qans', enc(ans));
+  h = putScript(h, 'qcfg', enc(cfg));
+  return h.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(data.title) + '</title>');
+}
+function safeName(s){ return String(s || '').replace(/[^0-9A-Za-zА-Яа-яЁё _.-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); }
+function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function clientName(){ var n = ''; DATA.sections.forEach(function(s){ (s.fields || []).forEach(function(f){ if (!n && /обращаться/i.test(f.label)) n = ANS.fields[f.id] || ''; }); }); return safeName(n); }
+function download(name, html){
+  try {
+    var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000);
+    toast('Файл скачивается');
+  } catch(e){ alert('Не получилось скачать файл. Откройте опросник в браузере Chrome или Safari.'); }
+}
+function stripData(){
+  var d = JSON.parse(JSON.stringify(DATA));
+  d.sections.forEach(function(s){ s.note = ''; s.src = ''; s.iq = []; (s.why || []).concat(s.adult || []).forEach(function(x){ delete x.d; }); });
+  return d;
+}
+function base(){ return safeName(DATA.title) || 'Опросник'; }
+var MAPS = ['rate','text','fields','impact'];
+function packAns(){
+  var it = [], dk = [], k, o = {v:2, g:ANS.gender};
+  for (k in ANS.items) (ANS.items[k] === 'dk' ? dk : it).push(k);
+  o.i = it.join(' '); o.k = dk.join(' '); o.w = Object.keys(ANS.why).join(' ');
+  MAPS.forEach(function(m){ var r = {}; for (var x in ANS[m]) if (ANS[m][x]) r[x] = ANS[m][x]; o[m] = r; });
+  return 'Ответы на опросник РАС, код для врача: ' + JSON.stringify(o);
+}
+function unpackAns(txt){
+  var a = txt.indexOf('{"v":2'), z = txt.lastIndexOf('}'); if (a < 0 || z < a) return null;
+  var o; try { o = JSON.parse(txt.slice(a, z + 1).replace(/[\r\n]+/g, ' ')); } catch(e){ return null; }
+  var r = blankAns(); r.gender = o.g || 'n';
+  String(o.i || '').split(' ').forEach(function(x){ if (x) r.items[x] = true; });
+  String(o.k || '').split(' ').forEach(function(x){ if (x) r.items[x] = 'dk'; });
+  String(o.w || '').split(' ').forEach(function(x){ if (x) r.why[x] = true; });
+  MAPS.forEach(function(m){ if (o[m]) r[m] = o[m]; });
+  return r;
+}
+var actions = {
+  'copy': function(){
+    var t = document.getElementById('code'); t.value = packAns(); t.hidden = false; fit(t); t.focus(); t.setSelectionRange(0, t.value.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+    if (ok) toast('Скопировано. Вставьте в сообщение врачу');
+    else if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(function(){ toast('Скопировано. Вставьте в сообщение врачу'); }, function(){ toast('Скопируйте текст из поля вручную'); });
+    else toast('Скопируйте текст из поля вручную');
+  },
+  'paste': function(){
+    var a = unpackAns(document.getElementById('pst').value); if (!a){ alert('Не получилось прочитать код. Попросите клиента скопировать его целиком.'); return; }
+    if (touched2() && !confirm('Заменить текущие ответы?')) return;
+    ANS = a; saveAns(); menuOpen = false; page = 1; render(); toast('Ответы клиента загружены');
+  },
+  'dl-blank': function(){ download(base() + ' - бланк.html', buildHTML(stripData(), blankAns(), {mode:'client', fileId:newId('c')})); },
+  'dl-master': function(){ download(base() + ' - мастер ' + today() + '.html', buildHTML(DATA, blankAns(), {mode:'doctor', fileId:CFG.fileId})); },
+  'dl-client': function(){ var d = CFG.mode === 'doctor' ? stripData() : DATA; download(base() + ' - ' + (clientName() || 'ответы') + ' - ' + today() + '.html', buildHTML(d, ANS, {mode:'client', fileId:CFG.fileId})); },
+  'dl-doc': function(){ download(base() + ' - ' + (clientName() || 'клиент') + ' - с заметками ' + today() + '.html', buildHTML(DATA, ANS, {mode:'doctor', fileId:newId('r')})); },
+  'import': function(){ var f = document.getElementById('imp'); if (f) f.click(); },
+  'clear': function(){ if (!confirm('Очистить все ответы и заметки по клиенту?')) return; ANS = blankAns(); saveAns(); menuOpen = false; render(); toast('Ответы очищены'); },
+  'reset': function(){ if (!confirm('Вернуть шаблон к состоянию из файла? Несохранённые правки пропадут.')) return; snapshot(); DATA = JSON.parse(EMBEDDED_DATA); LS.del(KEY + ':data'); menuOpen = false; render(); }
+};
+
+function importFile(file){
+  var r = new FileReader();
+  r.onload = function(){
+    var txt = String(r.result);
+    var m = txt.match(/<script type="application\/json" id="qans">([\s\S]*?)<\/script>/);
+    if (!m){ alert('В этом файле не нашлось ответов опросника.'); return; }
+    var a; try { a = JSON.parse(m[1]); } catch(e){ alert('Не получилось прочитать ответы.'); return; }
+    var known = {}; DATA.sections.forEach(function(s){ (s.adult || []).concat(s.child || []).forEach(function(it){ known[it.id] = 1; }); });
+    var total = 0, hit = 0; for (var k in (a.items || {})){ total++; if (known[k]) hit++; }
+    if (touched2() && !confirm('Заменить текущие ответы ответами из файла?')) return;
+    ANS = normAns(a); saveAns(); menuOpen = false; page = 1; render();
+    toast(total && hit < total ? 'Загружено. ' + (total - hit) + ' отмеченных пунктов нет в текущем шаблоне' : 'Ответы клиента загружены');
+  };
+  r.readAsText(file);
+}
+function touched2(){ for (var i = 0; i < DATA.sections.length; i++) if (touched(DATA.sections[i])) return true; return false; }
+
+/* ---------- events ---------- */
+app.addEventListener('click', function(e){
+  var t = e.target.closest('[data-go],[data-act],[data-rate],[data-imp],[data-dk],[data-dkall],[data-gen]');
+  if (!t) return;
+  if (t.hasAttribute('data-gen')){ ANS.gender = t.getAttribute('data-gen'); saveAns(); render(true); return; }
+  if (t.hasAttribute('data-dk')){ var di = t.getAttribute('data-dk'); setDk(t.closest('.itw'), di, ANS.items[di] !== 'dk'); saveAns(); updateBar(); return; }
+  if (t.hasAttribute('data-dkall')){
+    var rows = [].slice.call(app.querySelectorAll('.itw')).filter(function(w){ return !w.querySelector('input').checked; });
+    var on = rows.some(function(w){ return !w.classList.contains('dkon'); });
+    rows.forEach(function(w){ setDk(w, w.querySelector('.dk').getAttribute('data-dk'), on); });
+    saveAns(); updateBar(); return;
+  }
+  if (t.hasAttribute('data-go')){ e.preventDefault(); page = +t.getAttribute('data-go'); tocOpen = false; render(); return; }
+  if (t.hasAttribute('data-rate') || t.hasAttribute('data-imp')){
+    var v = +t.getAttribute('data-v'), ac = t.getAttribute('data-ac');
+    var store, id;
+    if (t.hasAttribute('data-rate')){ store = ANS.rate; id = t.getAttribute('data-rate'); } else { store = ANS.impact; id = t.getAttribute('data-imp'); }
+    var o = store[id] || {}; o[ac] = o[ac] === v ? null : v; store[id] = o;
+    saveAns(); render(true); return;
+  }
+  var act = t.getAttribute('data-act');
+  var si = +t.getAttribute('data-s'), key = t.getAttribute('data-l'), j = +t.getAttribute('data-j');
+  var P = pages();
+  switch (act){
+    case 'next': page = Math.min(page + 1, P.length - 1); render(); return;
+    case 'prev': page = Math.max(page - 1, 0); render(); return;
+    case 'toc': tocOpen = true; render(true); return;
+    case 'menu': menuOpen = true; render(true); return;
+    case 'close': tocOpen = false; menuOpen = false; render(true); return;
+    case 'edit': editing = !editing || preview; preview = false; render(true); return;
+    case 'preview': preview = !preview; render(true); return;
+    case 'print': window.print(); return;
+    case 'undo': if (undo.length){ DATA = JSON.parse(undo.pop()); saveData(); render(true); } return;
+    case 'iup': case 'idn': {
+      var arr = DATA.sections[si][key], k2 = act === 'iup' ? j - 1 : j + 1;
+      if (k2 < 0 || k2 >= arr.length) return;
+      snapshot(); var tmp = arr[j]; arr[j] = arr[k2]; arr[k2] = tmp; saveData(); render(true); return;
+    }
+    case 'idel': snapshot(); DATA.sections[si][key].splice(j, 1); saveData(); render(true); return;
+    case 'iadd': {
+      snapshot(); var s0 = DATA.sections[si]; if (!s0[key]) s0[key] = []; s0[key].push(newItem(key)); saveData(); render(true);
+      var eds = app.querySelectorAll('textarea[data-path^="' + si + '|' + key + '|"]'); if (eds.length) eds[eds.length - 1].focus(); return;
+    }
+    case 'sup': case 'sdn': {
+      var k3 = act === 'sup' ? si - 1 : si + 1, S = DATA.sections;
+      if (k3 < 0 || k3 >= S.length) return;
+      snapshot(); var t3 = S[si]; S[si] = S[k3]; S[k3] = t3; page = k3 + 1; saveData(); render(); return;
+    }
+    case 'sadd': {
+      snapshot(); var cur = DATA.sections[si];
+      DATA.sections.splice(si + 1, 0, {id:newId('s'), part:cur.part, code:'Новый', crit:'', title:'Новый раздел', intro:'', note:'', type:'items', rate:true, src:'', whyq:'', why:[], adult:[], child:[], qs:[], iq:[], fields:[], spheres:[]});
+      page = si + 2; saveData(); render(); return;
+    }
+    case 'sdel': if (!confirm('Удалить раздел «' + DATA.sections[si].title + '»?')) return; snapshot(); DATA.sections.splice(si, 1); saveData(); render(); return;
+  }
+  if (actions[act]){ actions[act](); }
+});
+app.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.hasAttribute('data-item')){ var id = t.getAttribute('data-item'); if (t.checked) ANS.items[id] = true; else delete ANS.items[id]; t.closest('.it').classList.toggle('chk', t.checked);
+    var w = t.closest('.itw'); if (w){ w.classList.remove('dkon'); w.querySelector('.dk').setAttribute('aria-pressed', 'false'); }
+    saveAns(); updateBar(); updateWhy(); return; }
+  if (t.hasAttribute('data-why')){ var wi = t.getAttribute('data-why'); if (t.checked && app.querySelectorAll('[data-why]:checked').length > 2){ t.checked = false; toast('Оставьте две главные причины'); return; } if (t.checked) ANS.why[wi] = true; else delete ANS.why[wi]; t.closest('.it').classList.toggle('chk', t.checked); saveAns(); return; }
+  if (t.hasAttribute('data-tag')){ snapshot(); var tp = t.getAttribute('data-tag').split('|'); DATA.sections[+tp[0]][tp[1]][+tp[2]].d = t.value; saveData(); return; }
+  if (t.tagName === 'SELECT' && t.hasAttribute('data-field')){ ANS.fields[t.getAttribute('data-field')] = t.value; saveAns(); updateBar(); var ps = pages()[page].s; if (ps && ps.crit === 'P') render(true); return; }
+  if (t.hasAttribute('data-verdict')){ var c = t.getAttribute('data-verdict'); var o = ANS.doc.verdict[c] || {}; o[t.getAttribute('data-ac')] = t.value; ANS.doc.verdict[c] = o; saveAns(); render(true); return; }
+  if (t.hasAttribute('data-crit')){ snapshot(); DATA.sections[+t.getAttribute('data-crit')].crit = t.value; saveData(); return; }
+  if (t.hasAttribute('data-srate')){ snapshot(); DATA.sections[+t.getAttribute('data-srate')].rate = t.checked; saveData(); return; }
+  if (t.id === 'imp' && t.files && t.files[0]) importFile(t.files[0]);
+});
+var editSnap = false;
+app.addEventListener('focusin', function(e){ if (e.target.hasAttribute && e.target.hasAttribute('data-path')) editSnap = false; });
+app.addEventListener('input', function(e){
+  var t = e.target;
+  if (t.tagName === 'TEXTAREA') fit(t);
+  if (t.hasAttribute('data-path')){ if (!editSnap){ snapshot(); editSnap = true; } setPath(t.getAttribute('data-path'), t.value); saveData(); return; }
+  if (t.hasAttribute('data-text')){ ANS.text[t.getAttribute('data-text')] = t.value; saveAns(); updateBar(); return; }
+  if (t.hasAttribute('data-field')){ ANS.fields[t.getAttribute('data-field')] = t.value; saveAns(); updateBar(); return; }
+  if (t.hasAttribute('data-note')){ ANS.doc.notes[t.getAttribute('data-note')] = t.value; saveAns(); return; }
+});
+app.addEventListener('focusout', function(e){
+  var t = e.target;
+  if (!t.hasAttribute || !t.hasAttribute('data-path')) return;
+  var p = t.getAttribute('data-path').split('|');
+  if (p.length >= 3 && !t.value.trim()){
+    var arr = DATA.sections[+p[0]][p[1]];
+    setTimeout(function(){ if (document.activeElement && document.activeElement.closest && document.activeElement.closest('[data-act]')) return; var idx = +p[2]; var it = arr[idx]; var empty = typeof it === 'string' ? !it.trim() : !String(it.t != null ? it.t : it.label || '').trim(); if (empty){ arr.splice(idx, 1); saveData(); render(true); } }, 150);
+  }
+});
+function setDk(w, id, on){
+  if (on) ANS.items[id] = 'dk'; else if (ANS.items[id] === 'dk') delete ANS.items[id];
+  var c = w.querySelector('input'); c.checked = false; w.querySelector('.it').classList.remove('chk');
+  w.classList.toggle('dkon', on); w.querySelector('.dk').setAttribute('aria-pressed', String(on));
+}
+function updateWhy(){
+  var b = app.querySelector('.why'), p = pages()[page]; if (!b || !p.s) return;
+  b.hidden = !((doctor && !preview) || whyOpen(p.s));
+}
+function updateBar(){ var b = app.querySelector('.bar i'); if (b) b.style.width = Math.round(progress() * 100) + '%'; }
+window.addEventListener('hashchange', function(){ if (/doctor|vrach/i.test(location.hash) && !doctor){ doctor = true; render(true); } });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && (tocOpen || menuOpen)){ tocOpen = menuOpen = false; render(true); } });
+
+render(true);
+})();
+</script></body></html>

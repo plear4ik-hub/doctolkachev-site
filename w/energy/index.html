@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учёт энергии</title>
+<style>
+
+:root{
+  --ink:#24302e; --muted:#5f6d6a; --line:#cfd8d5; --bg:#fbfaf7; --card:#ffffff;
+  --accent:#3d7a6e; --accent-soft:#e6f0ed;
+  --green:#e3f1e6; --green-ink:#2f6b3d;
+  --yellow:#fbf3d9; --yellow-ink:#7a5c12;
+  --red:#f8e4e1; --red-ink:#8a3329;
+  --minus:#9a4a3e; --plus:#2f6b3d;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:20px}
+h1{font-size:1.9rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0}
+h2{font-size:1.35rem;margin:0 0 10px;color:var(--accent);display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem;flex:none}
+h3{font-size:1.05rem;margin:18px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 18px;margin:0 0 18px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:1.2em}
+li{margin:2px 0}
+.hint{color:var(--muted);font-size:.92rem}
+.box{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:10px 0}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+button{font:inherit;font-size:.95rem;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+button.small{font-size:.85rem;padding:4px 10px;margin-top:6px}
+input[type=text],input[type=number],textarea,select{font:inherit;font-size:.95rem;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;width:100%}
+textarea{min-height:64px;resize:vertical}
+input[type=number]{max-width:5.5em}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+th{background:#f2f5f4;font-weight:600;font-size:.9rem}
+td input,td textarea,td select{border:none;padding:4px;background:transparent}
+td textarea{min-height:40px}
+.c-sign{width:4.5em}.c-num{width:5.5em}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:4px 0;cursor:pointer}
+.checks input{margin-top:5px;flex:none;width:auto}
+.zones{display:grid;gap:12px}
+.zone{border-radius:10px;padding:12px 14px}
+.zone.g{background:var(--green)}.zone.g h3{color:var(--green-ink)}
+.zone.y{background:var(--yellow)}.zone.y h3{color:var(--yellow-ink)}
+.zone.r{background:var(--red)}.zone.r h3{color:var(--red-ink)}
+.zone h3{margin-top:0}
+.zone textarea{background:rgba(255,255,255,.75)}
+.day{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px;break-inside:avoid}
+.day-head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:6px}
+.day-head label,.field label{font-size:.85rem;color:var(--muted);display:block}
+.day h3{margin:0 0 8px}
+.cat-title{font-weight:600;margin:14px 0 2px}
+.minus{color:var(--minus);font-weight:600}.plus{color:var(--plus);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.letter{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.letter input{display:inline-block;width:auto;min-width:10em;border:none;border-bottom:1px solid var(--muted);border-radius:0;padding:2px 4px}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+.toc{columns:2;column-gap:24px;margin:0;padding-left:1.2em}
+.toc a{color:var(--accent);text-decoration:none}
+@media (max-width:620px){
+  .grid2,.day-head{grid-template-columns:1fr}
+  .toc{columns:1}
+  html{font-size:16px}
+}
+@media print{
+  html{font-size:12pt}
+  body{background:#fff}
+  .toolbar,button,.no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  section{border:none;border-radius:0;padding:0;margin:0 0 14pt;break-inside:auto}
+  section.page{break-before:page}
+  input[type=text],input[type=number],textarea,select{border:none;border-bottom:1px solid #999;border-radius:0;background:transparent}
+  td input,td textarea,td select{border:none}
+  textarea{min-height:48px;overflow:hidden;resize:none}
+  .zone,.box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+}
+body{counter-reset:sec}
+section.num{counter-increment:sec}
+section.num h2::before{content:counter(sec);display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem;flex:none}
+.toc{columns:2}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mday{border:1px solid var(--line);border-radius:8px;padding:4px;text-align:center;font-size:.85rem;background:#fff}
+.mday span{display:block;color:var(--muted)}
+.mday select{border:none;padding:0;text-align:center;background:transparent;min-height:1.8em;font-size:1rem;-webkit-appearance:none;appearance:none}
+.mday.g{background:var(--green)}.mday.y{background:var(--yellow)}.mday.r{background:var(--red)}
+@media print{section.num h2::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mday{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mday select{border:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="toolbar no-print">
+  <button class="primary" onclick="saveFilled()">Сохранить заполненный файл</button>
+  <button onclick="window.print()">Распечатать</button>
+  <span class="hint" style="align-self:center">Заполняйте прямо в браузере. Потом нажмите «Сохранить» и пришлите файл врачу.</span>
+</div>
+
+<header class="top">
+  <h1>Учёт энергии</h1>
+  <p class="sub">Рабочая тетрадь для аутичных взрослых: как замечать, на что уходят силы, и заранее их беречь</p>
+  <div class="grid2" style="margin-top:12px">
+    <div class="field"><label>Имя</label><input type="text" value=""></div>
+    <div class="field"><label>Дата начала</label><input type="text" placeholder="например, 15.12.2026" value=""></div>
+  </div>
+</header>
+
+<section class="no-num">
+  <h2>Содержание</h2>
+  <ol class="toc" id="toc"><li><a href="#s1">Что такое учёт энергии</a></li><li><a href="#s2">Это выгорание или просто усталость?</a></li><li><a href="#s3">Мой каталог: списания и пополнения</a></li><li><a href="#s4">Скрытые списания</a></li><li><a href="#s5">Мой светофор</a></li><li><a href="#s6">Набор инструментов восстановления</a></li><li><a href="#s7">Дневник на неделю</a></li><li><a href="#s8">Месяц одним взглядом</a></li><li><a href="#s9">План недели</a></li><li><a href="#s10">Подготовка к дорогому событию: помогает или мешает</a></li><li><a href="#s11">Как сократить списания</a></li><li><a href="#s12">Красная зона: план выхода из выгорания</a></li><li><a href="#s13">Готовые слова на трудные случаи</a></li><li><a href="#s14">Памятка для близких</a></li><li><a href="#s15">Если у вас ещё и СДВГ</a></li><li><a href="#s16">Разбор недели к сессии</a></li></ol>
+  <p class="hint" style="margin-top:10px">Не нужно заполнять всё сразу. Начните с разделов 1, 3 и 5. Остальное добавляйте по мере надобности.</p>
+</section>
+
+<!-- 1 -->
+<section class="num" id="s1">
+  <h2>Что такое учёт энергии</h2>
+  <p>Представьте, что у вас есть счёт в банке. Только вместо денег на нём энергия.</p>
+  <p>Одни дела <span class="minus">списывают</span> энергию: шумное место, разговор с незнакомым человеком, внезапные перемены в планах.</p>
+  <p>Другие дела <span class="plus">пополняют</span> её: любимое занятие, тишина, время в одиночестве.</p>
+  <p>Если списаний долго больше, чем пополнений, счёт уходит в минус. Тогда растёт риск перегрузок, срывов и аутичного выгорания.</p>
+  <div class="box">
+    <b>Аутичное выгорание</b> — это долгое истощение. Человек сильно устаёт, теряет навыки, которые раньше давались легко, и хуже переносит звуки, свет и людей. Аутичные черты становятся заметнее. Обычный отдых не помогает. Выгорание длится месяцами, а не часами, этим оно отличается от мелтдауна и шатдауна.
+  </div>
+  <h3>Как считать</h3>
+  <ul>
+    <li>Каждому делу ставится число от 1 до 10. Знак <span class="minus">−</span> значит списание, знак <span class="plus">+</span> значит пополнение.</li>
+    <li>Если цена меняется от дня к дню, пишите диапазон: например, <b>+3…+7</b>.</li>
+    <li>Одно и то же дело может и списывать, и пополнять. Встреча с другом может дать +5 за общение и −4 за шумное кафе. Пишите обе части.</li>
+    <li>Если вам ближе <b>«ложки»</b>, считайте ложками. Утром оцените, сколько их у вас сегодня, например 10, и вычитайте, сколько забрало каждое дело. В разные дни ложек бывает разное количество, и это нормально.</li>
+  </ul>
+  <div class="box">
+    <b>Дневник — это данные, а не оценка.</b> Тут нет хороших и плохих дней, нет «заслужил» и «не заслужил». Каждая клетка отвечает только на свой вопрос про свой день. Трудный день не перечёркивает лёгкие.
+  </div>
+  <h3>Как пользоваться тетрадью</h3>
+  <ol>
+    <li>Заполните каталог (раздел 3) и светофор (раздел 5). Можно вместе с врачом.</li>
+    <li>2–4 недели ведите дневник (раздел 7). Если сил мало, хватит короткой версии.</li>
+    <li>Раз в неделю составляйте план (раздел 9) и отвечайте на вопросы разбора (последний раздел).</li>
+  </ol>
+  <p class="hint">Это эксперимент. Если что-то не подходит, меняйте под себя.</p>
+</section>
+
+<!-- 2 -->
+<section class="num" id="s2">
+  <h2>Это выгорание или просто усталость?</h2>
+  <p>Эти вопросы помогают заметить, что происходит. Ответы не ставят диагноз, их стоит обсудить с врачом.</p>
+  <table>
+    <tbody><tr><th style="width:52%">Вопрос</th><th>Мой ответ</th></tr>
+    <tr><td>Если на две недели убрать обязательства и людей, станет легче?</td><td><textarea></textarea></td></tr>
+    <tr><td>На любимые занятия не хватает сил, или они перестали радовать?</td><td><textarea></textarea></td></tr>
+    <tr><td>Что я чувствую к себе: усталость или вину и ощущение, что я ничего не стою?</td><td><textarea></textarea></td></tr>
+    <tr><td>Бывает, что вдруг становится легче, но только до новой нагрузки?</td><td><textarea></textarea></td></tr>
+    <tr><td>Если бы силы появились, чем бы я хотел(а) заняться?</td><td><textarea></textarea></td></tr>
+    <tr><td>Как я вижу будущее: «отдохну, и станет лучше» или «ничего не изменится»?</td><td><textarea></textarea></td></tr>
+    <tr><td>Изменились ли речь, переносимость звуков и света, бытовые навыки?</td><td><textarea></textarea></td></tr>
+    <tr><td>Что происходило за последние 3–12 месяцев: переезд, новая работа, много маскировки?</td><td><textarea></textarea></td></tr>
+    <tr><td>Было ли так раньше? Что тогда помогло?</td><td><textarea></textarea></td></tr>
+  </tbody></table>
+  <div class="box" style="background:var(--red)">
+    Если бывают мысли о смерти или о том, чтобы навредить себе, обязательно скажите врачу. Это важно при любом ответе на вопросы выше.
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="num page" id="s3">
+  <h2>Мой каталог: списания и пополнения</h2>
+  <p>Пройдите по категориям. Под каждой серым написаны примеры. Впишите своё и поставьте знак и число.</p>
+  <div id="catalog"><div class="cat-title">Звуки, свет, запахи, прикосновения</div><div class="hint">гул в офисе, яркий свет, колючая одежда, толпа в метро</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="cat-title">Общение и маскировка</div><div class="hint">звонки, разговоры с незнакомыми, держать зрительный контакт, улыбаться, когда не хочется, сдерживать стимминг</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="cat-title">Перемены и неопределённость</div><div class="hint">отмена планов, новое место, ожидание ответа, непонятная задача</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="cat-title">Решения и переключения</div><div class="hint">выбрать еду, прерваться посреди дела, много мелких задач подряд</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="cat-title">Тело</div><div class="hint">голод, жажда, боль, недосып, менструальный цикл, болезнь, погода</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="cat-title">Эмоции</div><div class="hint">конфликт, критика, переживания за близких, радостное волнение</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="cat-title">Восстанавливает меня</div><div class="hint">спецынтерес, тишина, одиночество, стимминг, предсказуемый день, животные, движение, общение с теми, с кем не нужно маскироваться</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button></div>
+</section>
+
+<!-- 4 -->
+<section class="num" id="s4">
+  <h2>Скрытые списания</h2>
+  <p>Их почти никто не замечает, а энергии они забирают много. Отметьте, что есть у вас.</p>
+  <div class="checks" id="hidden-list"><label><input type="checkbox"><span>Фоновый шум: холодильник, соседи, музыка у других</span></label><label><input type="checkbox"><span>Ожидание: звонка, встречи, ответа на сообщение</span></label><label><input type="checkbox"><span>Неотвеченные сообщения, которые висят в голове</span></label><label><input type="checkbox"><span>Мелкие решения в течение дня</span></label><label><input type="checkbox"><span>Дорога и транспорт</span></label><label><input type="checkbox"><span>Неудобная одежда, бирки, швы</span></label><label><input type="checkbox"><span>Подготовка к разговору заранее</span></label><label><input type="checkbox"><span>Разбор разговора после него</span></label><label><input type="checkbox"><span>Подстраиваться под чужой распорядок</span></label><label><input type="checkbox"><span>Терпеть, когда хочется уйти</span></label><label><input type="checkbox"><span>Разговор с человеком, который говорит намёками и переносными смыслами</span></label><label><input type="checkbox"><span>Сдерживать стимминг</span></label></div>
+  <div class="field" style="margin-top:8px"><label>Ещё у меня</label><textarea></textarea></div>
+</section>
+
+<!-- 5 -->
+<section class="num page" id="s5">
+  <h2>Мой светофор</h2>
+  <p>Усталость часто трудно почувствовать до последнего момента. Поэтому опирайтесь на то, что <b>видно по поведению</b>: что вы начинаете делать или перестаёте делать. Можно попросить близких рассказать, что они замечают.</p>
+  <p>Для каждой зоны заранее решите, что вы будете делать. В трудный момент думать над этим уже некогда.</p>
+  <div class="zones">
+    <div class="zone g">
+      <h3>🟢 Зелёная зона: силы есть</h3>
+      <div class="field"><label>Как я понимаю, что я в зелёной зоне</label><textarea placeholder="Например: отвечаю на сообщения, готовлю еду, мне интересно новое, звуки не раздражают"></textarea></div>
+      <div class="field"><label>Что я делаю в этой зоне</label><textarea placeholder="Например: держу ежедневный блок восстановления, планирую дорогие дела на эти дни"></textarea></div>
+    </div>
+    <div class="zone y">
+      <h3>🟡 Жёлтая зона: силы на исходе</h3>
+      <div class="checks" id="yellow-signs"><label><input type="checkbox"><span>Перестаю отвечать на сообщения</span></label><label><input type="checkbox"><span>Ем готовую или однообразную еду, пропускаю приёмы пищи</span></label><label><input type="checkbox"><span>Звуки и свет кажутся громче и ярче</span></label><label><input type="checkbox"><span>Стимминга больше, чем обычно</span></label><label><input type="checkbox"><span>Раздражаюсь на мелочи</span></label><label><input type="checkbox"><span>Труднее начинать дела</span></label><label><input type="checkbox"><span>Хуже засыпаю</span></label><label><input type="checkbox"><span>Хочется лечь и ничего не делать</span></label></div>
+      <div class="field"><label>Мои признаки</label><textarea></textarea></div>
+      <div class="field"><label>Что я делаю в этой зоне</label><textarea placeholder="Например: отменяю одно необязательное дело, ставлю двойное восстановление, пишу вместо звонков"></textarea></div>
+    </div>
+    <div class="zone r">
+      <h3>🔴 Красная зона: перегрузка или выгорание</h3>
+      <div class="checks" id="red-signs"><label><input type="checkbox"><span>Хуже говорю или не могу говорить</span></label><label><input type="checkbox"><span>Не могу сделать простые дела: помыться, приготовить</span></label><label><input type="checkbox"><span>Мелтдауны или шатдауны чаще обычного</span></label><label><input type="checkbox"><span>Почти не выношу людей и звуки</span></label><label><input type="checkbox"><span>Забываю привычные вещи, путаюсь</span></label><label><input type="checkbox"><span>Чувствую себя «более аутичным(-ой)», чем обычно</span></label><label><input type="checkbox"><span>Такое длится уже больше двух недель</span></label></div>
+      <div class="field"><label>Мои признаки</label><textarea></textarea></div>
+      <div class="field"><label>Что я делаю в этой зоне</label><textarea placeholder="Например: беру выходной, отправляю близким памятку, перехожу на план «Красная зона»"></textarea></div>
+    </div>
+  </div>
+  <h3>Быстрая проверка 2–3 раза в день</h3>
+  <p class="hint">Поставьте напоминание на телефоне. Ответ занимает минуту.</p>
+  <table>
+    <tbody><tr><th style="width:34%">Спросите себя</th><th>Если «нет» или «плохо», можно</th></tr>
+    <tr><td>Я ел(а) и пил(а) воду?</td><td>перекусить, выпить воды</td></tr>
+    <tr><td>Сколько я ещё здесь выдержу, от 0 до 10?</td><td>если меньше 4: перерыв, наушники, уйти</td></tr>
+    <tr><td>Что с телом: напряжение, боль, холод, нужно ли в туалет?</td><td>размяться, одеться теплее, лечь</td></tr>
+    <tr><td>Могу ли я сосредоточиться?</td><td>перерыв, сменить место, фиджет</td></tr>
+    <tr><td>Звуки и свет сейчас терпимые?</td><td>приглушить свет, выключить звук, уйти в тихое место</td></tr>
+  </tbody></table>
+</section>
+
+<!-- 6 -->
+<section class="num page" id="s6">
+  <h2>Набор инструментов восстановления</h2>
+  <p>Список того, что помогает, лучше составить заранее. Когда сил мало, выбирать трудно. Удобно думать об этом как о ящике с инструментами: для разных поломок нужны разные инструменты.</p>
+  <table>
+    <tbody><tr><th style="width:36%">Вид инструмента</th><th>Мои инструменты</th></tr>
+    <tr><td><b>Сбросить напряжение через тело</b><br><span class="hint">быстрая ходьба, бег, танцы, батут, смять коробки для переработки, отбить мясо</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Успокоиться медленно</b><br><span class="hint">одиночество, тишина, одна песня по кругу, повторяющееся занятие, разложить вещи по местам</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Сенсорные</b><br><span class="hint">наушники, темнота, тяжёлое одеяло, мягкая одежда, тёплый душ, любимый запах</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Спецынтерес</b><br><span class="hint">в остром состоянии часто работает лучше всего, как «скорая помощь»</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Люди и животные</b><br><span class="hint">тот, с кем не нужно притворяться; переписка вместо разговора; питомец; помочь кому-то в том, в чём вы разбираетесь</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Мысли и слова себе</b><br><span class="hint">«это перегрузка, она пройдёт», «мне можно уйти», «я уже справлялся(-ась) с таким»</span></td><td><textarea></textarea></td></tr>
+  </tbody></table>
+  <h3>По времени</h3>
+  <table>
+    <tbody><tr><th style="width:36%">Сколько есть времени</th><th>Что я делаю</th></tr>
+    <tr><td><b>Малая подзарядка, 5–15 минут</b><br><span class="hint">душ, тёплый напиток, короткая прогулка, аудиокнига фоном</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Средняя, около часа</b><br><span class="hint">лечь с аудиокнигой при задёрнутых шторах, спецынтерес</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Большая, день и больше</b><br><span class="hint">после свадьбы, переезда, нескольких тяжёлых дней подряд</span></td><td><textarea></textarea></td></tr>
+    <tr><td><b>Что носить с собой</b><br><span class="hint">беруши, очки от солнца, фиджет, перекус, вода</span></td><td><textarea></textarea></td></tr>
+  </tbody></table>
+  <div class="box">
+    <b>Про долгие дни в одиночестве.</b> Дни полного восстановления нужны. Но если долго не выходить к людям, тревога перед ними может расти. Заранее решите, на какой день вы сделаете небольшой выход: магазин, прогулка, библиотека.
+    <div class="field" style="margin-top:8px"><label>Мой срок</label><input type="text" placeholder="например, на третий день выхожу хотя бы в магазин" value=""></div>
+    <p class="hint" style="margin:8px 0 0">Это правило для обычных перегрузок. Во время выгорания (план «Красная зона») срок обсуждается с врачом.</p>
+  </div>
+  <h3>Неподходящие инструменты</h3>
+  <p>Некоторые способы быстро снимают напряжение, но потом делают хуже: алкоголь и другие вещества, причинить себе боль, сорваться на ком-то, сломать дорогую вещь, уходить в игры или фантазии на целые дни. Если вы ими пользуетесь, это не повод себя стыдить. Это повод рассказать врачу и вместе найти замену.</p>
+  <div class="field"><label>Что из этого бывает у меня (заполнять по желанию)</label><textarea></textarea></div>
+</section>
+
+<!-- 7 -->
+<section class="num page" id="s7">
+  <h2>Дневник на неделю</h2>
+  <p>Утром отметьте заряд от 0 до 10. Днём записывайте самые заметные дела со знаком и числом. Вечером снова отметьте заряд и зону светофора.</p>
+  <div class="box"><b>Короткая версия</b>, если на дневник нет сил: только три числа — заряд утром, заряд вечером и самое дорогое дело дня. Можно надиктовать голосом.</div>
+  <div class="field" style="margin:8px 0 14px"><label>Неделя с … по …</label><input type="text" value=""></div>
+  <div id="diary"><div class="day"><h3>Понедельник</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text" value=""></div><div><label>Заряд вечером (0–10)</label><input type="text" value=""></div><div><label>Зона вечером</label><select><option selected=""></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div><div class="day"><h3>Вторник</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text" value=""></div><div><label>Заряд вечером (0–10)</label><input type="text" value=""></div><div><label>Зона вечером</label><select><option selected=""></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div><div class="day"><h3>Среда</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text" value=""></div><div><label>Заряд вечером (0–10)</label><input type="text" value=""></div><div><label>Зона вечером</label><select><option selected=""></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div><div class="day"><h3>Четверг</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text" value=""></div><div><label>Заряд вечером (0–10)</label><input type="text" value=""></div><div><label>Зона вечером</label><select><option selected=""></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div><div class="day"><h3>Пятница</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text" value=""></div><div><label>Заряд вечером (0–10)</label><input type="text" value=""></div><div><label>Зона вечером</label><select><option selected=""></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div><div class="day"><h3>Суббота</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text" value=""></div><div><label>Заряд вечером (0–10)</label><input type="text" value=""></div><div><label>Зона вечером</label><select><option selected=""></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div><div class="day"><h3>Воскресенье</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text" value=""></div><div><label>Заряд вечером (0–10)</label><input type="text" value=""></div><div><label>Зона вечером</label><select><option selected=""></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr><tr><td><input type="text" value=""></td><td class="c-sign"><select><option selected=""></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10" value=""></td></tr></tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="num" id="s8">
+  <h2>Месяц одним взглядом</h2>
+  <p>Каждый вечер отмечайте цвет дня. Через месяц будет видно, как меняется состояние и после чего краснеют дни. За неделю такое часто не разглядеть.</p>
+  <div class="field" style="max-width:20em;margin-bottom:8px"><label>Месяц</label><input type="text" value=""></div>
+  <div class="month" id="month"><div class="mday "><span>1</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>2</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>3</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>4</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>5</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>6</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>7</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>8</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>9</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>10</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>11</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>12</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>13</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>14</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>15</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>16</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>17</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>18</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>19</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>20</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>21</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>22</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>23</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>24</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>25</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>26</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>27</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>28</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>29</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>30</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div><div class="mday "><span>31</span><select onchange="tint(this)"><option selected=""></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div></div>
+  <div class="field" style="margin-top:10px"><label>Что я заметил(а) за месяц</label><textarea></textarea></div>
+</section>
+
+<!-- 9 -->
+<section class="num page" id="s9">
+  <h2>План недели</h2>
+  <ol>
+    <li>Сначала впишите <b>дорогие дела</b>: те, что списывают 6 и больше.</li>
+    <li>После каждого дорогого дела поставьте <b>буфер восстановления</b>.</li>
+    <li>В каждый день впишите <b>неприкосновенный блок</b>. Это восстановление по расписанию, а не «если останутся силы».</li>
+    <li>Если день перегружен, перенесите или отмените что-то заранее.</li>
+  </ol>
+  <h3>Правила, которые помогают</h3>
+  <ul>
+    <li><b>Одно большое событие в день.</b> В этот день больше ничего не планируйте, а в календаре прямо напишите «отдых».</li>
+    <li><b>День отката.</b> После нескольких событий подряд первый свободный день отметьте как день отката: можно делать минимум.</li>
+    <li><b>«Больше ничего на этой неделе».</b> Если неделя уже плотная, напишите это сверху, чтобы не добавлять новое.</li>
+    <li><b>Отдать часть дел.</b> Проверьте, что можно поручить другим или сделать без общения: доставка, онлайн-запись.</li>
+    <li><b>Не забывать про хорошее.</b> Совсем без общения тоже бывает плохо. Впишите в план встречу или переписку с тем, кто вам дорог.</li>
+  </ul>
+  <div class="grid2">
+    <div class="field"><label>Сколько дорогих дел в день я выдерживаю (по дневнику)</label><input type="text" placeholder="например, 1–2" value=""></div>
+    <div class="field"><label>Мой ежедневный неприкосновенный блок</label><input type="text" placeholder="например, 19:00–20:00, тишина и спецынтерес" value=""></div>
+  </div>
+  <table id="plan">
+    <tbody><tr><th style="width:14%">День</th><th>Дорогие дела</th><th>Буфер после них</th><th style="width:18%">Можно отменить, перенести или отдать</th></tr>
+  </tbody><tbody><tr><td>Понедельник</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr></tbody><tbody><tr><td>Вторник</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr></tbody><tbody><tr><td>Среда</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr></tbody><tbody><tr><td>Четверг</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr></tbody><tbody><tr><td>Пятница</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr></tbody><tbody><tr><td>Суббота</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr></tbody><tbody><tr><td>Воскресенье</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr></tbody></table>
+  <div class="field" style="margin-top:10px"><label>Если перерасход: что я сделаю на следующий день, чтобы вернуть долг</label><textarea></textarea></div>
+</section>
+
+<!-- 10 -->
+<section class="num" id="s10">
+  <h2>Подготовка к дорогому событию: помогает или мешает</h2>
+  <p>Перед встречей, поездкой, праздником или приёмом у врача разберите событие по трём вопросам. После нескольких разборов станут видны повторяющиеся помехи, и готовиться будет быстрее.</p>
+  <div class="field" style="margin-bottom:8px"><label>Событие</label><input type="text" placeholder="например, день рождения коллеги в кафе" value=""></div>
+  <div class="grid2">
+    <div class="field"><label>Что мне помогает</label><textarea placeholder="знаю план и время окончания, сижу с краю, рядом знакомый человек"></textarea></div>
+    <div class="field"><label>Что мне мешает</label><textarea placeholder="громкая музыка, голод, холод, неудобная одежда, теснота"></textarea></div>
+  </div>
+  <div class="field" style="margin-top:8px"><label>Что сделать, чтобы помогающего было больше, а мешающего меньше</label><textarea placeholder="спросить план заранее, поесть перед выходом, взять беруши, договориться о сигнале, чтобы уйти"></textarea></div>
+  <div class="field" style="margin-top:8px"><label>Нужен ли мне человек поддержки? Что ему делать и чего не делать</label><textarea placeholder="например: быть рядом, предложить перерыв, если я больше стимлю; не говорить за меня"></textarea></div>
+  <div class="field" style="margin-top:8px"><label>Восстановление после события (когда и как)</label><textarea></textarea></div>
+</section>
+
+<!-- 11 -->
+<section class="num" id="s11">
+  <h2>Как сократить списания</h2>
+  <p>Часто убрать лишнее списание полезнее, чем добавить пополнение. Отметьте, что хотите попробовать.</p>
+  <div id="reduce"><h3>Сенсорика</h3><div class="checks"><label><input type="checkbox"><span>Наушники с шумоподавлением или беруши</span></label><label><input type="checkbox"><span>Очки от солнца, приглушённый свет дома</span></label><label><input type="checkbox"><span>Удобная одежда без бирок</span></label><label><input type="checkbox"><span>Ездить в непиковое время</span></label><label><input type="checkbox"><span>Тихий уголок дома, куда можно уйти</span></label></div><h3>Общение</h3><div class="checks"><label><input type="checkbox"><span>Писать вместо звонков</span></label><label><input type="checkbox"><span>Короткие встречи с понятным временем окончания</span></label><label><input type="checkbox"><span>Встречаться в тихих местах, а не в кафе с музыкой</span></label><label><input type="checkbox"><span>Готовые фразы, чтобы уйти или отказаться</span></label><label><input type="checkbox"><span>Меньше маскироваться там, где это безопасно</span></label></div><h3>Перемены</h3><div class="checks"><label><input type="checkbox"><span>Просить предупреждать о переменах заранее</span></label><label><input type="checkbox"><span>Заранее смотреть фото нового места и маршрут</span></label><label><input type="checkbox"><span>Оставлять запас времени между делами</span></label></div><h3>Решения</h3><div class="checks"><label><input type="checkbox"><span>Одинаковый завтрак или меню на неделю</span></label><label><input type="checkbox"><span>Капсульный гардероб</span></label><label><input type="checkbox"><span>Списки и шаблоны для повторяющихся дел</span></label><label><input type="checkbox"><span>Делать похожие дела подряд, а не вперемешку</span></label></div><h3>Работа и учёба</h3><div class="checks"><label><input type="checkbox"><span>Обсудить адаптации: тихое место, письменные задания, гибкий график</span></label><label><input type="checkbox"><span>Перерывы по расписанию</span></label><label><input type="checkbox"><span>Удалёнка в тяжёлые дни</span></label></div></div>
+  <div class="field" style="margin-top:8px"><label>Своё</label><textarea></textarea></div>
+</section>
+
+<!-- 12 -->
+<section class="num page" id="s12">
+  <h2>Красная зона: план выхода из выгорания</h2>
+  <p>Включайте этот план, если вы в красной зоне <b>дольше двух недель</b> или если перестали справляться с базовыми делами.</p>
+  <div class="box">
+    <b>Главное.</b> При выгорании помогает не «взять себя в руки», а на время снизить требования. Силы возвращаются, когда нагрузка становится меньше, а не когда вы стараетесь больше. Цель не «вернуть как было», а выстроить жизнь с учётом вашего порога нагрузки.
+  </div>
+  <h3>Шаг 1. Сообщить</h3>
+  <div class="grid2">
+    <div class="field"><label>Кому я скажу (близкие, работа, врач)</label><textarea></textarea></div>
+    <div class="field"><label>Как (сообщение, памятка для близких из этой тетради)</label><textarea></textarea></div>
+  </div>
+  <h3>Шаг 2. Убрать лишнее</h3>
+  <div class="field"><label>Что отменяю или откладываю (в первую очередь то, где больше всего приходится маскироваться и подстраиваться)</label><textarea></textarea></div>
+  <div class="field"><label>Отпуск, больничный, удалёнка, снижение нагрузки — что из этого возможно</label><textarea></textarea></div>
+  <h3>Шаг 3. Оставить основу</h3>
+  <div class="field"><label>Минимум, который я сохраняю каждый день (еда, сон, лекарства, одно пополнение)</label><textarea placeholder="Можно упростить: одна и та же простая еда, доставка, одежда без выбора"></textarea></div>
+  <h3>Шаг 4. Восстанавливаться по-своему</h3>
+  <div class="field"><label>Что мне можно в этот период (одиночество, спецынтерес, стимминг, без маскировки дома)</label><textarea></textarea></div>
+  <h3>Шаг 5. Возвращаться ступенями</h3>
+  <p class="hint">Начинайте с того, что пополняет: интересы, приятные дела. Общение и обязанности добавляйте позже.</p>
+  <table>
+    <tbody><tr><th style="width:16%">Ступень</th><th>Что возвращаю</th><th style="width:32%">Признак, что можно дальше</th></tr>
+    <tr><td>1</td><td><textarea></textarea></td><td><textarea placeholder="например, неделя в жёлтой зоне без красных дней"></textarea></td></tr>
+    <tr><td>2</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>3</td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+  </tbody></table>
+  <div class="box" style="background:var(--red)">
+    <b>Сразу сообщите врачу</b>, если появились мысли о том, чтобы не жить или навредить себе, если вы почти перестали есть или спать или если состояние быстро ухудшается. Если опасность прямо сейчас, звоните 112.
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="num" id="s13">
+  <h2>Готовые слова на трудные случаи</h2>
+  <p>Когда сил мало, подбирать слова трудно. Отметьте фразы, которые вам подходят, и допишите свои.</p>
+  <h3>Взять паузу перед ответом</h3>
+  <div class="checks" id="sc-pause"><label><input type="checkbox"><span>«Я подумаю и отвечу вам завтра»</span></label><label><input type="checkbox"><span>«Мне нужно свериться с календарём, напишу позже»</span></label><label><input type="checkbox"><span>«Можно я перезвоню через пять минут?»</span></label><label><input type="checkbox"><span>«К какому сроку нужен ответ?»</span></label></div>
+  <h3>Уточнить, что будет</h3>
+  <div class="checks" id="sc-ask"><label><input type="checkbox"><span>«Расскажите, пожалуйста, как всё будет устроено и сколько продлится?»</span></label><label><input type="checkbox"><span>«Будет ли возможность выйти отдохнуть, если станет много?»</span></label><label><input type="checkbox"><span>«Пришлёте план или расписание?»</span></label><label><input type="checkbox"><span>«Правильно ли я понимаю, что от меня нужно…»</span></label></div>
+  <h3>Отказаться или перенести</h3>
+  <div class="checks" id="sc-no"><label><input type="checkbox"><span>«Спасибо, что позвали. Сейчас большие встречи мне даются тяжело. Давайте лучше увидимся вдвоём?»</span></label><label><input type="checkbox"><span>«На этой неделе не получится, а на следующей могу»</span></label><label><input type="checkbox"><span>«Мне нужен день отдыха. Перенесём?»</span></label><label><input type="checkbox"><span>«Шумные места мне тяжелы. Можем встретиться в другом месте?»</span></label><label><input type="checkbox"><span>«Сейчас не могу взять это на себя. Спросите меня позже»</span></label></div>
+  <div class="field" style="margin-top:8px"><label>Мои фразы</label><textarea></textarea></div>
+  <h3>Письмо, когда сил совсем мало</h3>
+  <div class="letter">
+    <p>Здравствуйте, <input type="text" placeholder="имя" value="">.</p>
+    <p>Сейчас у меня очень мало сил. Это связано с особенностями моей нервной системы: мне нужно больше времени на восстановление после <input type="text" placeholder="шума, общения, перемен" value="">.</p>
+    <p>В ближайшие <input type="text" placeholder="две недели" value=""> мне поможет:</p>
+    <p>• <input type="text" placeholder="писать, а не звонить" value=""></p>
+    <p>• <input type="text" placeholder="предупреждать о переменах заранее" value=""></p>
+    <p>• <input type="text" placeholder="дать мне побыть одному вечером" value=""></p>
+    <p>Это не про вас и не про моё отношение к вам. Так я быстрее вернусь в обычный режим.</p>
+    <p>Спасибо, <input type="text" placeholder="ваше имя" value="">.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="num" id="s14">
+  <h2>Памятка для близких</h2>
+  <p>Заполните, когда вы в зелёной зоне, и отдайте тем, с кем живёте или часто видитесь.</p>
+  <table>
+    <tbody><tr><th style="width:40%"></th><th>Мои ответы</th></tr>
+    <tr><td>По каким признакам видно, что я перегружен(а)</td><td><textarea></textarea></td></tr>
+    <tr><td>Что сделать, когда вы это заметили</td><td><textarea placeholder="например: предложить уйти в тихую комнату, приглушить свет, не задавать много вопросов"></textarea></td></tr>
+    <tr><td>Что не помогает и делает хуже</td><td><textarea placeholder="например: трогать без спроса, требовать объяснений, уговаривать «взять себя в руки»"></textarea></td></tr>
+    <tr><td>Как со мной лучше общаться в это время</td><td><textarea placeholder="например: короткие фразы, переписка, жесты, вопросы с ответом «да» или «нет»"></textarea></td></tr>
+    <tr><td>Что нужно после мелтдауна или шатдауна</td><td><textarea placeholder="например: тишина, вода, время одному, не обсуждать сразу"></textarea></td></tr>
+  </tbody></table>
+</section>
+
+<!-- 15 -->
+<section class="num" id="s15">
+  <h2>Если у вас ещё и СДВГ</h2>
+  <p>Аутизм и СДВГ часто встречаются вместе. Тогда учёт энергии устроен немного иначе.</p>
+  <ul>
+    <li><b>Качели.</b> Новое и интересное сначала заряжает, потом резко истощает. Хочется и того и другого: впечатлений и тишины. Отмечайте в каталоге обе стороны одного дела.</li>
+    <li><b>Скука тоже списывает.</b> Однообразная задача без интереса может стоить больше, чем шумное место.</li>
+    <li><b>Гиперфокус берёт энергию в долг.</b> Во время увлечения кажется, что сил много, а потом бывает резкий откат. Ставьте таймер и делайте перерыв на еду и воду.</li>
+    <li><b>Лишние «да».</b> Легко согласиться на больше, чем выдержите. Правило: не отвечать на приглашение сразу, а взять паузу (готовые фразы есть выше).</li>
+    <li><b>Двойная маскировка.</b> Приходится скрывать и аутичные черты, и рассеянность, опоздания, забывчивость. Это тоже списание, впишите его в каталог.</li>
+    <li><b>Дневник забывается.</b> Привяжите запись к тому, что вы и так делаете каждый день: чистка зубов, вечерний чай. Поставьте напоминание.</li>
+  </ul>
+  <h3>«Хочу, но не могу начать»</h3>
+  <p>Трудно начать дело или, наоборот, остановиться. Это называется инерцией, и это не лень. Желание при этом есть, а запуск не даётся. Инерция усиливается при стрессе и истощении.</p>
+  <p>Помогают внешние подсказки (напоминание, будильник, записка на видном месте), человек рядом, который просто занят своим делом, и первый шаг на 2 минуты.</p>
+  <div class="field"><label>Что из этого про меня и что я попробую</label><textarea></textarea></div>
+</section>
+
+<!-- 16 -->
+<section class="num" id="s16">
+  <h2>Разбор недели к сессии</h2>
+  <table>
+    <tbody><tr><th style="width:45%">Вопрос</th><th>Ответ</th></tr>
+    <tr><td>Какой день был самым трудным? Что в нём было?</td><td><textarea></textarea></td></tr>
+    <tr><td>Какой день был самым лёгким? Что в нём было?</td><td><textarea></textarea></td></tr>
+    <tr><td>Какое списание оказалось дороже, чем я думал(а)?</td><td><textarea></textarea></td></tr>
+    <tr><td>Какое пополнение сработало лучше всего?</td><td><textarea></textarea></td></tr>
+    <tr><td>Сколько дней я был(а) в каждой зоне? 🟢 / 🟡 / 🔴</td><td><textarea></textarea></td></tr>
+    <tr><td>Что я заметил(а) раньше, чем на прошлой неделе?</td><td><textarea></textarea></td></tr>
+    <tr><td>Не стал ли дневник наказанием? Если да, что упростить</td><td><textarea></textarea></td></tr>
+    <tr><td>Одно изменение, которое я попробую на следующей неделе</td><td><textarea></textarea></td></tr>
+  </tbody></table>
+</section>
+
+<footer>
+  <p>Учёт энергии. Толкачев Павел @psymozg</p>
+  <p>При составлении использованы: Toudal M., Attwood T. Energy Accounting (2024); Эттвуд Т. Полное руководство по синдрому Аспергера, набор эмоциональных инструментов (2022); Garvey N. The Autistic Guide to Communicating and Connecting (2025); Wise S. J. Рабочая тетрадь по навыкам ДПТ для нейроотличных людей (пер. Е. Кружилиной, 2022); Gaus V. CBT for Adults with Autism Spectrum Disorder (2019); Price D. Unmasking Autism (2022); Sadiq K. Explaining AuDHD (2025); Raymaker D. et al., Autism in Adulthood (2020); Higgins J. et al., Autism (2021); Buckle K. et al., Frontiers in Psychology (2021); Демина Л. А. «Аутистическое выгорание или депрессия» (конференция «Жизнь в спектре», 2026).</p>
+</footer>
+</div>
+
+<script>
+const catalog=[
+ ["Звуки, свет, запахи, прикосновения","гул в офисе, яркий свет, колючая одежда, толпа в метро"],
+ ["Общение и маскировка","звонки, разговоры с незнакомыми, держать зрительный контакт, улыбаться, когда не хочется, сдерживать стимминг"],
+ ["Перемены и неопределённость","отмена планов, новое место, ожидание ответа, непонятная задача"],
+ ["Решения и переключения","выбрать еду, прерваться посреди дела, много мелких задач подряд"],
+ ["Тело","голод, жажда, боль, недосып, менструальный цикл, болезнь, погода"],
+ ["Эмоции","конфликт, критика, переживания за близких, радостное волнение"],
+ ["Восстанавливает меня","спецынтерес, тишина, одиночество, стимминг, предсказуемый день, животные, движение, общение с теми, с кем не нужно маскироваться"]
+];
+const hidden=["Фоновый шум: холодильник, соседи, музыка у других","Ожидание: звонка, встречи, ответа на сообщение","Неотвеченные сообщения, которые висят в голове","Мелкие решения в течение дня","Дорога и транспорт","Неудобная одежда, бирки, швы","Подготовка к разговору заранее","Разбор разговора после него","Подстраиваться под чужой распорядок","Терпеть, когда хочется уйти","Разговор с человеком, который говорит намёками и переносными смыслами","Сдерживать стимминг"];
+const yellow=["Перестаю отвечать на сообщения","Ем готовую или однообразную еду, пропускаю приёмы пищи","Звуки и свет кажутся громче и ярче","Стимминга больше, чем обычно","Раздражаюсь на мелочи","Труднее начинать дела","Хуже засыпаю","Хочется лечь и ничего не делать"];
+const red=["Хуже говорю или не могу говорить","Не могу сделать простые дела: помыться, приготовить","Мелтдауны или шатдауны чаще обычного","Почти не выношу людей и звуки","Забываю привычные вещи, путаюсь","Чувствую себя «более аутичным(-ой)», чем обычно","Такое длится уже больше двух недель"];
+const reduce=[
+ ["Сенсорика",["Наушники с шумоподавлением или беруши","Очки от солнца, приглушённый свет дома","Удобная одежда без бирок","Ездить в непиковое время","Тихий уголок дома, куда можно уйти"]],
+ ["Общение",["Писать вместо звонков","Короткие встречи с понятным временем окончания","Встречаться в тихих местах, а не в кафе с музыкой","Готовые фразы, чтобы уйти или отказаться","Меньше маскироваться там, где это безопасно"]],
+ ["Перемены",["Просить предупреждать о переменах заранее","Заранее смотреть фото нового места и маршрут","Оставлять запас времени между делами"]],
+ ["Решения",["Одинаковый завтрак или меню на неделю","Капсульный гардероб","Списки и шаблоны для повторяющихся дел","Делать похожие дела подряд, а не вперемешку"]],
+ ["Работа и учёба",["Обсудить адаптации: тихое место, письменные задания, гибкий график","Перерывы по расписанию","Удалёнка в тяжёлые дни"]]
+];
+const scPause=["«Я подумаю и отвечу вам завтра»","«Мне нужно свериться с календарём, напишу позже»","«Можно я перезвоню через пять минут?»","«К какому сроку нужен ответ?»"];
+const scAsk=["«Расскажите, пожалуйста, как всё будет устроено и сколько продлится?»","«Будет ли возможность выйти отдохнуть, если станет много?»","«Пришлёте план или расписание?»","«Правильно ли я понимаю, что от меня нужно…»"];
+const scNo=["«Спасибо, что позвали. Сейчас большие встречи мне даются тяжело. Давайте лучше увидимся вдвоём?»","«На этой неделе не получится, а на следующей могу»","«Мне нужен день отдыха. Перенесём?»","«Шумные места мне тяжелы. Можем встретиться в другом месте?»","«Сейчас не могу взять это на себя. Спросите меня позже»"];
+const days=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function row(){return '<tr><td><input type="text"></td><td class="c-sign"><select><option></option><option>−</option><option>+</option></select></td><td class="c-num"><input type="text" placeholder="1–10"></td></tr>';}
+function addRow(btn){btn.previousElementSibling.querySelector('tbody').insertAdjacentHTML('beforeend',row());}
+function checks(id,list){const el=document.getElementById(id);if(!el||el.children.length)return;el.innerHTML=list.map(t=>'<label><input type="checkbox"><span>'+esc(t)+'</span></label>').join('');}
+function build(){
+ const toc=document.getElementById('toc');
+ if(toc&&!toc.children.length){
+  document.querySelectorAll('section.num').forEach((s,i)=>{s.id='s'+(i+1);toc.insertAdjacentHTML('beforeend','<li><a href="#s'+(i+1)+'">'+esc(s.querySelector('h2').textContent.trim())+'</a></li>');});
+ }
+ const c=document.getElementById('catalog');
+ if(!c.children.length){
+  c.innerHTML=catalog.map(([t,h])=>'<div class="cat-title">'+esc(t)+'</div><div class="hint">'+esc(h)+'</div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody>'+row()+row()+row()+'</tbody></table><button class="small" onclick="addRow(this)">+ строка</button>').join('');
+ }
+ checks('hidden-list',hidden);checks('yellow-signs',yellow);checks('red-signs',red);
+ checks('sc-pause',scPause);checks('sc-ask',scAsk);checks('sc-no',scNo);
+ const r=document.getElementById('reduce');
+ if(!r.children.length){r.innerHTML=reduce.map(([t,l])=>'<h3>'+esc(t)+'</h3><div class="checks">'+l.map(x=>'<label><input type="checkbox"><span>'+esc(x)+'</span></label>').join('')+'</div>').join('');}
+ const d=document.getElementById('diary');
+ if(!d.children.length){
+  d.innerHTML=days.map(n=>'<div class="day"><h3>'+n+'</h3><div class="day-head"><div><label>Заряд утром (0–10)</label><input type="text"></div><div><label>Заряд вечером (0–10)</label><input type="text"></div><div><label>Зона вечером</label><select><option></option><option>🟢 зелёная</option><option>🟡 жёлтая</option><option>🔴 красная</option></select></div></div><table><thead><tr><th>Дело</th><th class="c-sign">±</th><th class="c-num">Сколько</th></tr></thead><tbody>'+row()+row()+row()+row()+'</tbody></table><button class="small" onclick="addRow(this)">+ строка</button><div class="field" style="margin-top:6px"><label>Сигналы и заметки</label><textarea></textarea></div></div>').join('');
+ }
+ const m=document.getElementById('month');
+ if(!m.children.length){
+  let h='';for(let i=1;i<=31;i++){h+='<div class="mday"><span>'+i+'</span><select onchange="tint(this)"><option></option><option value="g">🟢</option><option value="y">🟡</option><option value="r">🔴</option></select></div>';}
+  m.innerHTML=h;
+ }
+ const p=document.getElementById('plan');
+ if(p.rows.length<2){days.forEach(n=>{p.insertAdjacentHTML('beforeend','<tr><td>'+n+'</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>');});}
+ document.querySelectorAll('.mday select').forEach(tint);
+}
+function tint(s){s.parentElement.className='mday '+(s.value||'');}
+build();
+function freeze(){
+ document.querySelectorAll('input').forEach(i=>{
+  if(i.type==='checkbox'){i.checked?i.setAttribute('checked',''):i.removeAttribute('checked');}
+  else i.setAttribute('value',i.value);
+ });
+ document.querySelectorAll('textarea').forEach(t=>{t.textContent=t.value;});
+ document.querySelectorAll('select').forEach(s=>{[...s.options].forEach((o,k)=>{k===s.selectedIndex?o.setAttribute('selected',''):o.removeAttribute('selected');});});
+}
+function saveFilled(){
+ freeze();
+ const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+ const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+ const a=document.createElement('a');
+ const nameInput=document.querySelector('header input');
+ const nm=(nameInput&&nameInput.value.trim())?' - '+nameInput.value.trim().replace(/[^\p{L}\p{N} _-]/gu,''):'';
+ a.href=URL.createObjectURL(blob);a.download='Учёт энергии'+nm+'.html';
+ document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+window.addEventListener('beforeprint',freeze);
+
+</script>
+
+
+</body></html>

@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выйти из игры: рабочая тетрадь</title>
+<meta name="claude:search" content="Рабочая тетрадь для курса терапии игровой зависимости: план на тягу, замки на деньги и вход, лист долгов с подсчётом, дневник тяги, десять встреч, план на срыв и на год, страница для близкого. Клиент заполняет её вместе с терапевтом и дома, в режиме врача меняются тексты, списки и таблицы. Светлая страница с полями, таблицами, графиком и калькулятором ставок. Лудомания, КПТ, gambling workbook.">
+<style data-own>:root{color-scheme:light;--ink:#22313a;--muted:#5b6a72;--line:#cfd8dc;--bg:#faf9f6;--accent:#23695a;--soft:#e3f0ec;--yellow:#fbf3d9;--red:#fbe8e5;--alarm:#b3382c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:10px 14px 60px}
+.shell{position:sticky;top:0;z-index:7;background:rgba(251,250,247,.97);border-bottom:1px solid var(--line)}
+.shell .in{max-width:880px;margin:0 auto;padding:0 14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 0}
+.docbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 9px;padding:6px 10px;background:#fbf3e2;border:1px solid #ecd9ad;border-radius:12px}
+.docbar .lbl{font-size:.85rem;font-weight:600;color:#7a5a12;margin-right:2px}
+.docbar button{padding:6px 12px}
+.docbar button:disabled{opacity:.45;cursor:default}
+body[data-mode=doctor] .docbar{display:flex}
+body[data-mode=doctor] .only-client{display:none}
+.only-doc{display:none}
+body[data-mode=doctor] .only-doc{display:inline}
+body.editing #b-edit{background:var(--accent);border-color:var(--accent);color:#fff}
+button,select{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+select{max-width:220px;padding:8px 10px}
+button:hover{background:#f1f5f7}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#1a5346}
+button.small{font-size:.85rem;padding:6px 11px;margin-top:6px}
+.hint{color:var(--muted);font-size:.9rem}
+header.top{margin:8px 0 10px}
+h1{font-size:1.9rem;margin:6px 0 4px;line-height:1.2}
+.sub{color:var(--muted);margin:0 0 14px}
+h2{font-size:1.35rem;margin:0 0 8px;line-height:1.3}
+h3{font-size:1.08rem;margin:22px 0 8px}
+h4{font-size:.98rem;margin:14px 0 4px}
+section{scroll-margin-top:70px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:16px 0}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:2px 10px;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.badge.t{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.smeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 10px;font-size:.92rem;color:var(--muted)}
+.smeta input[type=text]{width:130px}
+.smeta label{display:flex;gap:6px;align-items:center}
+.smeta button{margin-top:0}
+.lead{font-size:1.06rem;margin:0 0 10px}
+a{color:var(--accent)}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 16px}
+.field{margin:10px 0}
+.field label,.step label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.grid2 .field,.grid3 .field{margin:4px 0}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:.97rem;background:#fcfdfd;color:var(--ink)}
+textarea{min-height:2.7em;resize:vertical;overflow:hidden;display:block}
+textarea:focus,input:focus,select:focus{outline:2px solid #9fcdbf;border-color:var(--accent)}
+input.tiny{text-align:center;padding:7px 4px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:none;margin:2px 0 0}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+th{background:#f0f4f6;font-size:.86rem;font-weight:600;line-height:1.3}
+td{font-size:.95rem}
+.nb{white-space:nowrap}
+td.n{text-align:center;color:var(--muted)}
+td.c{text-align:center}
+table.week td,table.week th{text-align:center;padding:5px 2px}
+.scroll{overflow-x:auto}
+table.example td{color:var(--muted);font-size:.92rem;background:#fafbfa}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.checks.one{grid-template-columns:1fr}
+.checks label{display:flex;gap:9px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.box.warn{background:var(--yellow)}
+.box.red{background:var(--red)}
+.box ul,.box ol{margin:6px 0}
+.box>p{margin:6px 0}
+.box>p:first-child{margin-top:0}
+.box>p:last-child,.thint>p{margin:0}
+.thint>textarea{margin-top:6px}
+.flow{margin:10px 0}
+.flow .step{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 12px;background:#fcfdfd;margin:6px 0}
+.flow .arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1.2}
+.card{border:1px dashed #b9c5cb;border-radius:12px;padding:10px 12px;margin:12px 0}
+.card h3{margin:2px 0 8px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ba>div{border-radius:10px;padding:8px 12px 10px;background:#f6f8f9}
+.ba>div+div{background:var(--soft)}
+.ba h4{margin:0 0 4px;color:var(--accent)}
+.ba .field{margin:8px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.home{border-top:2px solid var(--accent);margin-top:22px;padding-top:4px}
+.home h3{margin-top:12px;color:var(--accent)}
+.thint{border-left:4px solid var(--accent);background:#f6f8f9;border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;font-size:.97rem}
+.map{display:grid;gap:14px;margin:10px 0}
+.map h4{margin:0 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}
+.tile{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);text-decoration:none;font-size:.93rem;line-height:1.25;background:#fff}
+.tile b{flex:none;min-width:28px;height:28px;padding:0 5px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:.86rem}
+.tile.ok{border-color:var(--accent);background:var(--soft)}
+.tile.ok b{background:var(--accent);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem}
+.links a{color:var(--accent)}
+.circle svg{width:100%;max-width:420px;display:block;margin:8px auto}
+.circle text{font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;color:var(--muted);margin:6px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.summary table td{vertical-align:middle}
+.summary .big{font-size:1.06rem;margin:6px 0}
+.summary svg{display:block;width:100%;min-width:140px;max-width:240px;height:22px}
+.summary .nums{font-size:.84rem;color:var(--muted);white-space:nowrap}
+.summary .low{font-weight:600}
+.flag{display:inline-block;background:var(--yellow);border-radius:6px;padding:1px 7px;font-size:.84rem;margin-top:2px}
+.chart svg{width:100%;max-width:640px;display:block;margin:6px auto}
+.chart text{font-family:inherit;font-size:14px;fill:var(--muted)}
+.memo{border:2px solid var(--accent);border-radius:14px;padding:12px 16px;margin:10px 0}
+.memo ol{margin:6px 0;font-size:1.05rem}
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+[hidden]{display:none!important}
+body[data-mode=doctor] section{scroll-margin-top:122px}
+/* свои варианты */
+.add{border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:9px;font-size:.88rem;padding:6px 12px;margin:6px 0 4px}
+.add:hover{background:var(--soft)}
+.checks label.own{align-items:center}
+.checks .own input[type=text]{flex:1;min-width:0;width:auto;margin:0}
+td.head .ot{width:calc(100% - 40px)}
+.x{border:0;background:none;color:#a33a2c;padding:6px 8px;font-size:.95rem;line-height:1;margin:0}
+.blank{display:none!important}
+.only-web{display:none}
+html.web .only-web{display:revert}
+html.web .no-web,html.web:not(.dl) .need-dl{display:none!important}
+#restore{margin:10px 0 4px}
+#restore p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media screen{[inert]{opacity:.35}}
+#note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 28px);background:#22313a;color:#fff;border-radius:10px;padding:10px 16px;font-size:.95rem;text-align:center}
+.pv,.print-only,.po,.po-i{display:none}
+@media screen and (max-width:640px){
+  .grid2,.grid3,.checks,.ba{grid-template-columns:1fr}
+  .toolbar .hint{display:none}
+  .toolbar button,.toolbar select{padding:8px 10px;font-size:.88rem}
+  .toolbar select{max-width:150px}
+  section{padding:16px 14px 12px}
+  .tiles{grid-template-columns:1fr 1fr}
+  textarea,input[type=text]{font-size:16px}
+  table.stack,table.stack tbody{display:block}
+  table.stack thead{display:none}
+  table.stack tr{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0;background:#fcfdfd}
+  table.stack td{display:block;border:0;padding:4px 0;text-align:left}
+  table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+  table.stack td.c{display:flex;gap:10px;align-items:center}
+  table.stack td.c::before{margin:0}
+  table.stack td.head{font-weight:600}
+  table.stack td.head::before{display:none}
+  table.stack td.q{display:inline-block;width:32%;margin-right:1%;vertical-align:bottom}
+  table.stack td.q3{display:inline-block;width:48%;margin-right:1%;vertical-align:bottom}
+  table.stack td.q2 input,table.stack td.q3 input{max-width:150px}
+  table.stack tr.extra{display:none}
+  .summary .wide{display:none}
+  .summary svg{max-width:none}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.4}
+  .no-print,.toolbar{display:none!important}
+  .wrap{max-width:none;padding:0}
+  section{border:none;padding:0;margin:0 0 12px;border-radius:0}
+  section.page{break-before:page}
+  h2,h3,h4{break-after:avoid}
+  h3{margin:14px 0 6px}
+  .card,tr,.step,.box,.thint,.memo,.circle{break-inside:avoid}
+  .card{margin:8px 0;padding:8px 12px}
+  .field{margin:7px 0}
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:7px;counter-reset:st}
+  .flow .arrow{display:none}
+  .flow .step{margin:0;padding:6px 10px;counter-increment:st}
+  .flow .step label::before{content:counter(st) ". "}
+  .circle svg{max-width:330px;margin:0 auto}
+  .tiles{grid-template-columns:repeat(6,1fr);gap:6px}
+  .tile{padding:5px 6px;font-size:8.6pt;gap:5px}
+  .tile b{min-width:22px;height:22px;font-size:8.5pt}
+  .memo{margin:6px 0;padding:6px 14px}
+  .memo ol{font-size:10.5pt}
+  .memo li{margin:3px 0}
+  textarea,input[type=text]{border:none;border-bottom:1px solid #87949b;border-radius:0;background:transparent;resize:none;font-size:10pt;padding:3px 2px}
+  textarea{min-height:3em;height:auto}
+  td textarea,td input[type=text]{border-bottom:none}
+  table{width:calc(100% - 1px)}
+  .sheet textarea{min-height:2.7em}
+  .home{break-inside:avoid}
+  .print-only{display:block;color:var(--muted);font-size:8.6pt;border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+  footer{display:none}
+  .po{display:list-item}
+  .po-i{display:inline}
+  #spare h2{font-size:12pt;margin:0}
+  .pvh{display:none!important}
+  .pv{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt;padding:3px 2px;border-bottom:1px solid #87949b}
+  td .pv{border-bottom:none}
+  .smeta input[type=text]{width:90px}
+  .scroll{overflow:visible}
+  .badge,.box,.thint,.ba>div,.ba>div+div,th,.tile b,.tile.ok,.flag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  ::placeholder{color:transparent}
+  body.one .wrap>*:not(.only){display:none!important}
+  body.one section.page{break-before:auto}
+}
+
+@media screen{[data-mirror]:empty::before{content:attr(data-e);color:#6f7f88;font-weight:400;font-style:italic}}
+
+/* ---------- режим врача ---------- */
+#menu{position:fixed;inset:0;z-index:20;background:rgba(36,48,46,.4);display:flex;align-items:center;justify-content:center;padding:14px}
+#menu .pn{background:#fff;border-radius:16px;width:min(480px,100%);max-height:88vh;overflow:auto;padding:18px;display:grid;gap:8px}
+#menu .pn>button{text-align:left;padding:11px 14px}
+#menu input{width:100%}
+#menu small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35;margin-top:2px}
+.dng,#menu .dng b{color:#a33a2c}
+#ubar{position:absolute;z-index:6;display:flex;align-items:center;gap:2px;background:#22313a;color:#fff;border-radius:11px;padding:3px 5px;box-shadow:0 6px 20px rgba(36,48,46,.28);font-size:.86rem;white-space:nowrap}
+#ubar span{padding:0 6px;opacity:.75}
+#ubar button{border:0;background:transparent;color:#fff;min-width:36px;height:36px;padding:0 8px;font-size:.9rem;border-radius:8px}
+#ubar button:hover{background:rgba(255,255,255,.14)}
+@media screen{
+  body.editing .wrap input,body.editing .wrap textarea{pointer-events:none;opacity:.5}
+  body.editing [contenteditable]{background:#fffaf0;box-shadow:0 0 0 1px #eadfc2;border-radius:4px;cursor:text;min-width:2em;min-height:1.3em}
+  body.editing [contenteditable]:hover{box-shadow:0 0 0 1px #c9a74a}
+  body.editing [contenteditable]:focus{outline:none;background:#fff;box-shadow:0 0 0 2px var(--accent)}
+  body.editing .badge[contenteditable]{color:var(--ink)}
+  body.editing .wrap button.no-print:not(.ui):not(.add):not(.x):not([onclick^=addRow]):not([onclick^=addCard]){display:none}
+  body.editing .circle text{cursor:pointer}
+  .sel{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+  .secbar{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .secbar button{padding:6px 10px;font-size:.86rem}
+}
+@media screen and (max-width:640px){
+  .docbar{padding:6px 8px;gap:6px}
+  .docbar .lbl{display:none}
+  .docbar button{flex:1;padding:7px 8px;font-size:.88rem}
+  #menu{align-items:flex-end;padding:0}
+  #menu .pn{border-radius:16px 16px 0 0;width:100%}
+  body.editing table.stack thead{display:block}
+  body.editing table.stack thead tr{display:flex;flex-wrap:wrap;gap:8px;border-style:dashed}
+  body.editing table.stack th{display:block;width:auto!important;border:0}
+}
+@media print{
+  .checks .blank{display:flex!important}
+  tbody.blank{display:table-row-group!important}
+  tbody.blank td{height:26px}
+  .summary .hint,.chart .hint{display:none}
+  .blank span{flex:1;border-bottom:1px solid #87949b;min-height:1.5em}
+  .checks:has(.own) .blank{display:none!important}
+}
+
+/* ---------- эта тетрадь: план, карточка, волны ---------- */
+button.plan{background:var(--alarm);border-color:var(--alarm);color:#fff;font-weight:600}
+button.plan:hover{background:#97301f}
+#mine{max-width:880px;margin:0 auto;padding:8px 14px 0;font-size:.9rem;color:var(--muted)}
+#mine p{margin:0}
+.lnk{border:0;background:none;color:var(--accent);text-decoration:underline;padding:6px 2px;font-size:inherit}
+.lnk:hover{background:none}
+#now{margin:0 0 14px;border:1px solid #efc3bc}
+#now h3{margin:0 0 6px;color:var(--alarm);font-size:1.18rem}
+#now ol{margin:4px 0}
+#now a{color:var(--alarm);font-weight:600;white-space:nowrap}
+.sos{margin:0 0 12px;font-size:.92rem;color:var(--muted)}
+.sos a{color:var(--alarm);font-weight:600}
+.pstep{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:14px 0 10px}
+.pstep:first-of-type{border-top:0}
+.pstep .no{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.05rem}
+.pstep h3{margin:4px 0 2px}
+.pstep .hint{margin:0 0 6px}
+.pstep .field{margin:6px 0}
+.half{max-width:190px}
+.pcard{border:2px solid var(--alarm);border-radius:18px;padding:16px 18px;max-width:420px;margin:12px auto;background:#fff}
+.pcard h4{margin:0 0 6px;font-size:1.15rem}
+.pcard ol{margin:0;padding-left:24px;font-size:1.06rem}
+.pcard li{margin:7px 0;overflow-wrap:anywhere}
+.pcard [data-mirror]{font-weight:600}
+.pcard .hold{margin:10px 0 0}
+.pcard .alarm{margin:0 0 12px;background:var(--alarm);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700;font-size:1.12rem;text-align:center}
+.pcard a{color:inherit;white-space:nowrap}
+.pcard .alarm a{color:#fff}
+.pcard .hold:has([data-mirror]:empty){display:none}
+.stop a{color:var(--alarm)}
+.memo.out{border-color:var(--accent);background:var(--soft)}
+.po-b{display:none}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+a[href^='tel:']{white-space:nowrap}
+@media screen and (max-width:640px){.wide-only{display:none}.tiles{grid-template-columns:1fr}#scales table.stack td.q{width:23.5%}#scales table.stack tr{padding:6px 10px;margin:7px 0}}
+@media print{
+  .po-b{display:block}
+  .sos{display:none}
+  .field,.grid2,.grid3{break-inside:avoid}
+  .long textarea{min-height:14em}
+  .sw:has(.summary>.hint:only-child){display:none}
+  #plan>.intro{display:none}
+  .stop{padding:6px 10px;margin:4px 0 6px}
+  .pstep{break-inside:avoid;padding:5px 0 3px;grid-template-columns:24px minmax(0,1fr);gap:8px}
+  .pstep .no{width:22px;height:22px;font-size:9.5pt}
+  .pstep h3{display:inline;margin:0 8px 0 0}
+  .pstep .hint{display:inline;margin:0;font-size:9pt}
+  .pstep .field{margin:2px 0}
+  .pstep input[type=text],.pstep .pv{padding:2px 2px 1px}
+  .pstep table{margin:4px 0 2px}
+  .pstep th{padding:2px 6px;font-size:8.5pt}
+  .pstep td{padding:3px 6px}
+  .pcard{break-inside:avoid;max-width:320px;padding:10px 14px;margin:8px 0}
+  .pcard ol{font-size:10pt}
+  .pcard li{margin:3px 0}
+  .pcard .alarm,.pstep .no,#now{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pcard [data-mirror]:empty{display:inline-block;min-width:110px;border-bottom:1px solid #87949b}
+  .tiles{grid-template-columns:repeat(5,1fr)}
+}
+
+/* ---------- дополнения ---------- */
+.only-docb{display:none}
+body[data-mode=doctor] .only-docb{display:block}
+.only-docb{border:1px dashed #d8bd7c;background:#fffaf0;border-radius:10px;padding:8px 12px;font-size:.92rem;color:#6f5413;margin:10px 0}
+.summary .pair2{display:flex;flex-wrap:wrap;gap:4px 18px}
+.calc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:#fcfdfd}
+.calc .summary .big{margin:8px 0 2px}
+.tblock+.checks,.tblock+.cblock{margin-top:12px}
+.tile b{white-space:nowrap}
+.pstep .mini{font-size:.92rem}
+.pcard.quiet{border-color:var(--accent)}
+.week7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+.week7 label{display:block;text-align:center;font-size:.84rem;color:var(--muted)}
+.week7 input{margin-top:3px}
+@media screen and (max-width:640px){table.stack td.q5{display:inline-block;width:48%;margin-right:1%;vertical-align:bottom}table.stack td.q5 input{max-width:150px}#scales table.stack td.q{width:31.5%}.week7{grid-template-columns:repeat(4,1fr)}}
+@media print{
+  .only-docb{display:none!important}
+  .week7,.checks label,.calc,.tblock:not(:has(tr:nth-child(6))){break-inside:avoid}
+  p:has(+.tblock),p:has(+.checks),p:has(+.cblock),p:has(+.flow),p:has(+.grid2),p:has(+.week7){break-after:avoid}
+}
+
+.calc .field{margin:4px 0}
+#s6 .field>p{margin:6px 0;font-size:1.05rem;font-weight:600}
+@media print{.tiles{grid-template-columns:repeat(6,1fr)}#intro .hint{display:none}}
+@media screen and (max-width:640px){#debts table.stack td.q3 input,#log table.stack td.q input{max-width:none}}
+</style>
+</head>
+<body data-mode="doctor" data-docid="g1a">
+<div class="shell no-print" data-own><div class="in">
+<div id="restore" class="box warn" hidden>
+  <p><b>В этом браузере остались записи.</b> Последние: <span id="restore-time"></span>. Вернуть их сюда или стереть и начать чистую тетрадь?</p>
+  <div class="btns"><button class="primary" onclick="restoreDraft()">Вернуть</button> <button onclick="dropDraft(this)">Стереть</button></div>
+</div>
+<div class="toolbar">
+  <button class="plan" onclick="goPlan()">План</button>
+  <button class="primary need-dl" onclick="saveFilled()">Сохранить</button>
+  <button class="no-web wide-only" onclick="window.print()">Печать</button>
+  <select id="jump" class="no-print" onchange="jump(this)" aria-label="Перейти к разделу"><option value="">Перейти к…</option></select>
+</div>
+<div class="docbar" id="docbar">
+  <span class="lbl">Режим врача</span>
+  <button id="b-edit" onclick="toggleEdit()">Редактировать</button>
+  <button id="b-undo" onclick="undoLast()" disabled>Отменить</button>
+  <button onclick="openFile()">Файл</button>
+</div>
+</div></div>
+<div id="mine" class="no-print" data-own hidden><p>Здесь ваши записи, последние: <span id="mine-time"></span>. <button class="lnk" onclick="eraseAll(this)">Стереть с этого устройства</button></p></div>
+<div class="wrap" data-own>
+<header class="top">
+  <h1>Выйти из игры: рабочая тетрадь</h1>
+  <p class="sub">Десять встреч с терапевтом и год после. Самое нужное стоит первым: план на тягу</p>
+  <div class="box red" id="now">
+    <h3>Если опасно прямо сейчас</h3>
+    <ol>
+      <li><b>Позвоните <a href="tel:112">112</a> или <a href="tel:103">103</a>.</b> Скажите: «У меня мысли убить себя, боюсь не удержаться», и назовите адрес. Уже что-то сделали или приняли? Звоните, даже если чувствуете себя нормально.</li>
+      <li><b>Отойдите от опасного.</b> Можете выйти: идите туда, где есть люди. Не можете: отоприте входную дверь.</li>
+      <li><b>Трудно говорить?</b> Напишите близкому: «Вызови 112», и свой адрес.</li>
+    </ol>
+    <p>Поговорить можно круглосуточно: линия МЧС <a href="tel:+74959895050">+7&nbsp;495&nbsp;989-50-50</a>, из других регионов звонок может быть платным. Бесплатно по России <a href="tel:88003334434">8&nbsp;800&nbsp;333-44-34</a>, дозваниваются не всегда с первого раза.</p>
+  </div>
+  <div class="box warn"><p><b>Тянет поставить?</b> Сначала деньги: переведите их близкому или на счёт без карты. Потом телефон в другую комнату и двадцать минут по <a href="#plan">плану</a>.</p></div>
+  <div class="grid2"><div class="field"><label>Имя или инициалы</label><input id="pname" type="text"></div><div class="field"><label>Дата начала</label><input type="text"></div><div class="field"><label>Мой терапевт и как с ним связаться</label><input type="text" data-src="th" data-keep></div><div class="field"><label>Дни и время встреч</label><input type="text"></div></div>
+</header>
+
+<section class="page" id="plan" data-short="план"><h2>Мой план на тягу</h2>
+<div class="smeta"><button class="small no-print no-web" onclick="printOne(this)">Распечатать план</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+<p class="intro">Первые строки заполняем уже на первой встрече, остальное добавляем на пятой. Правим после каждого срыва.</p>
+<div class="only-docb no-print">Врачу: линия «Путь помощи», 8-800-505-83-57, работает с октября 2026 года. Прозвоните её сами и впишите в шаг 5, тогда номер останется в бланке.</div>
+<div class="pstep"><b class="no">1</b><div><h3>Деньги отдаю сразу</h3><p class="hint">Пока голова ещё моя. Перевожу, отдаю карту, ни у кого не занимаю.</p><div class="grid2"><div class="field"><label>Кому или куда</label><input type="text" data-src="mn1"></div><div class="field"><label>Сколько оставляю себе</label><input type="text"></div></div></div></div>
+<div class="pstep"><b class="no">2</b><div><h3>Убираю телефон</h3><p class="hint">Через него в игру быстрее всего.</p><div class="field"><label>Куда кладу или кому отдаю</label><input type="text" data-src="tel1"></div></div></div>
+<div class="pstep"><b class="no">3</b><div><h3>Жду двадцать минут</h3><p class="hint">Каждые две минуты ставлю тяге цифру от 0 до 10 и чем-то занимаю руки. Не отпустило: меняю место и жду ещё двадцать.</p><div class="field"><input type="text" data-src="do1"></div><div class="field"><input type="text"></div><div class="field"><input type="text"></div></div></div>
+<div class="pstep"><b class="no">4</b><div><h3>Звоню человеку</h3><p class="hint">Объяснять ничего не нужно, хватит одного слова.</p><table class="stack"><thead><tr><th style="width:30%">Кто</th><th style="width:30%">Телефон или чат</th><th>Что напишу</th></tr></thead><tbody><tr><td data-l="Кто"><input type="text" data-src="p1"></td><td data-l="Телефон или чат"><input type="text" data-src="t1"></td><td data-l="Что напишу"><input type="text" placeholder="тянет"></td></tr><tr><td data-l="Кто"><input type="text"></td><td data-l="Телефон или чат"><input type="text"></td><td data-l="Что напишу"><input type="text"></td></tr><tr><td data-l="Кто"><input type="text"></td><td data-l="Телефон или чат"><input type="text"></td><td data-l="Что напишу"><input type="text"></td></tr></tbody></table></div></div>
+<div class="pstep"><b class="no">5</b><div><h3>Зову специалиста</h3><p class="hint">Мысли убить себя: сразу <a href="tel:112">112</a>, терапевта не ждём.</p><table class="stack"><thead><tr><th style="width:34%">Кто</th><th style="width:36%">Телефон, адрес</th><th>Когда отвечает</th></tr></thead><tbody><tr><td class="head">Экстренная помощь</td><td data-l="Телефон, адрес"><a href="tel:112">112</a> или <a href="tel:103">103</a></td><td data-l="Когда отвечает">всегда</td></tr><tr><td class="head">Мой терапевт</td><td data-l="Телефон, адрес"><span data-mirror="th" data-e="впишите вверху тетради" data-tel></span></td><td data-l="Когда отвечает"><input type="text" data-keep></td></tr><tr><td class="head">Линия об игровой зависимости</td><td data-l="Телефон, адрес"><input type="text" placeholder="впишет терапевт" data-keep></td><td data-l="Когда отвечает"><input type="text" data-keep></td></tr><tr><td class="head">Линия моего региона</td><td data-l="Телефон, адрес"><input type="text" placeholder="в Рязани +7 4912 24-45-24" data-keep></td><td data-l="Когда отвечает"><input type="text" data-keep></td></tr><tr><td class="head">Ближайшее приёмное отделение</td><td data-l="Телефон, адрес"><input type="text" data-keep></td><td data-l="Когда отвечает"><input type="text" placeholder="часы" data-keep></td></tr><tr><td class="head">Линия МЧС</td><td data-l="Телефон, адрес"><a href="tel:+74959895050">+7 495 989-50-50</a></td><td data-l="Когда отвечает">круглосуточно</td></tr></tbody></table><div class="field"><label>Мой адрес, чтобы продиктовать скорой</label><input type="text"></div></div></div>
+<div class="pstep"><b class="no">!</b><div><h3>Если уже поставил(а)</h3><p class="hint">Останавливаюсь на этой ставке. Отыграться не пробую и больше не занимаю. Звоню сегодня же, отдаю телефон и карту, ложусь спать.</p><div class="grid2"><div class="field"><label>Кому звоню первым</label><input type="text"></div><div class="field"><label>Встреча с терапевтом в ближайшие три дня: как записываюсь</label><input type="text"></div></div></div></div>
+<div class="pstep"><b class="no">♥</b><div><h3>Ради чего я это делаю</h3><p class="hint">Люди, дела, покой по утрам. Маленькое считается.</p><div class="field"><input type="text" data-src="r1"></div><div class="field"><input type="text"></div><div class="field"><input type="text"></div></div></div>
+<h3>План готов, если</h3>
+<div class="checks"><label><input type="checkbox"><span>Я прошёл(шла) его вслух на встрече</span></label><label><input type="checkbox"><span>Он есть в телефоне</span></label><label><input type="checkbox"><span>Он есть на бумаге</span></label><label><input type="checkbox"><span>О нём знает ещё один человек</span></label></div>
+<h3>Карточка на телефон</h3>
+<p class="no-print">Заполняется сама. Сделайте снимок экрана и поставьте на экран блокировки или в избранное.</p>
+<p class="po-b">Вырежьте и положите туда, где раньше лежала банковская карта.</p>
+<div class="pcard" id="card"><p class="alarm">Мысли убить себя: <a href="tel:112">112</a> или <a href="tel:103">103</a></p><h4>Тянет поставить</h4><ol>
+<li>Деньги отдаю: <span data-mirror="mn1" data-e="кому или куда"></span></li>
+<li>Телефон кладу: <span data-mirror="tel1" data-e="куда"></span></li>
+<li>Двадцать минут: <span data-mirror="do1" data-e="что делаю"></span></li>
+<li>Звоню: <span data-mirror="p1" data-e="человек"></span>, <span data-mirror="t1" data-e="телефон или чат" data-tel></span></li>
+<li>Уже поставил(а): останавливаюсь, не отыгрываюсь, звоню сегодня же</li>
+</ol><p class="hold">Ради чего: <span data-mirror="r1" data-e="ради чего"></span></p></div>
+</section>
+<section class="" id="intro"><h2>Карта курса</h2><p>Дальше идём, когда получилось то, что было до этого. Если одной теме нужно больше встреч, добавляем их. Срыв на начало не отбрасывает: чиним замок, который не сработал, и продолжаем с той же встречи.</p><div class="map"><div><h4>Перекрыть доступ</h4><div class="tiles" data-stage="1"><a class="tile" data-tile="1" href="#s1"><b>1</b><span>Вся картина</span></a><a class="tile" data-tile="2" href="#s2"><b>2</b><span>Замки</span></a><a class="tile" data-tile="3" href="#s3"><b>3</b><span>Долги и близкий</span></a></div></div><div><h4>Тяга и погоня</h4><div class="tiles" data-stage="2"><a class="tile" data-tile="4" href="#s4"><b>4</b><span>Карта тяги</span></a><a class="tile" data-tile="5" href="#s5"><b>5</b><span>Переждать тягу</span></a><a class="tile" data-tile="6" href="#s6"><b>6</b><span>Обман игры</span></a><a class="tile" data-tile="7" href="#s7"><b>7</b><span>Опасный день в воображении</span></a></div></div><div><h4>Жизнь вместо игры</h4><div class="tiles" data-stage="3"><a class="tile" data-tile="8" href="#s8"><b>8</b><span>Что давала игра</span></a><a class="tile" data-tile="9" href="#s9"><b>9</b><span>Стыд и доверие</span></a><a class="tile" data-tile="10" href="#s10"><b>10</b><span>План на срыв и на год</span></a></div></div><div><h4>Год после</h4><div class="tiles"><a class="tile" data-fix data-tile="b1" href="#boost"><b>2 н</b><span>Через 2 недели</span></a><a class="tile" data-fix data-tile="b2" href="#boost"><b>+1</b><span>Через месяц</span></a><a class="tile" data-fix data-tile="b3" href="#boost"><b>+3</b><span>Через 3 месяца</span></a><a class="tile" data-fix data-tile="b4" href="#boost"><b>+6</b><span>Через полгода</span></a><a class="tile" data-fix data-tile="b5" href="#boost"><b>+9</b><span>Через 9–11 месяцев</span></a><a class="tile" data-fix data-tile="b6" href="#boost"><b>+12</b><span>Через год</span></a></div></div></div><div class="links no-print"><a href="#plan">Мой план</a><a href="#locks">Мои замки</a><a href="#debts">Мои долги</a><a href="#log">Дневник тяги</a><a href="#scales">Каждую неделю</a><a href="#family">Страница для близкого</a><a href="#nd">Если у вас СДВГ или вы аутичны</a><a href="#spare">Чистые листы</a></div><div class="print-only"></div></section>
+<section class="page" id="how"><h2>Как пользоваться тетрадью</h2>
+<p>Ставка за минуту даёт то, за чем в обычной жизни идти долго: азарт, передышку, тишину в голове. Цена приходит потом, а проигрыш ещё и зовёт отыграться.</p>
+<p>Сначала ставим между тягой и ставкой замки. Потом учимся тягу пережидать и сверяем обещания игры с выпиской. Потом возвращаем в жизнь то, за чем вы ходили в игру.</p><div class="circle"><svg viewBox="0 0 360 118" role="img" aria-label="Между тягой и ставкой стоят три преграды: вход, деньги и время">
+<path d="M52 48H308" stroke="#cfd8dc" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<circle cx="32" cy="48" r="20" fill="#fbf3d9" stroke="#c2801c" stroke-width="2.5"/><path d="M22 54C26 40 30 40 32 48S38 56 42 42" fill="none" stroke="#c2801c" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="328" cy="48" r="20" fill="#fbe8e5" stroke="#b3382c" stroke-width="2.5"/><path d="M321 41L335 55M335 41L321 55" stroke="#b3382c" stroke-width="3" stroke-linecap="round"/>
+<g fill="#fff" stroke="#23695a" stroke-width="3"><path d="M99 44V34a13 13 0 0 1 26 0V44M167 44V34a13 13 0 0 1 26 0V44M235 44V34a13 13 0 0 1 26 0V44" fill="none"/><rect x="92" y="42" width="40" height="32" rx="7"/><rect x="160" y="42" width="40" height="32" rx="7"/><rect x="228" y="42" width="40" height="32" rx="7"/></g>
+<g fill="#23695a"><circle cx="112" cy="58" r="4"/><circle cx="180" cy="58" r="4"/><circle cx="248" cy="58" r="4"/></g>
+<g fill="#22313a" font-size="14.5" font-weight="600" text-anchor="middle"><text x="32" y="98">тянет</text><text x="112" y="98">вход</text><text x="180" y="98">деньги</text><text x="248" y="98">время</text><text x="326" y="98">ставка</text></g>
+</svg></div><ul><li><b>План заполняем раньше остального.</b><span class="no-print"> К нему ведёт красная кнопка вверху.</span></li><li><b>На каждую встречу своя страница.</b> В ней то, что делаем вместе, и то, что остаётся на дом.</li><li><b>Дневник тяги каждый день.</b> Одной строки хватит, даже если не тянуло.</li><li><b>Ставку записывайте вместе с суммой.</b> По ней найдём замок, который не сработал.</li><li><b>Номеров карт, паролей и кодов здесь быть не должно.</b></li>
+  <li><b>Пишите коротко и своими словами.</b> Пустые поля остаются пустыми, это нормально.</li>
+  <li><b>Как именно вы думали навредить себе, сюда не записывайте.</b> Скажите это терапевту вслух: так вы вместе сделаете дом безопаснее.</li>
+  <li><b>Не нашли в списке своё?</b> <span class="no-print">Нажмите под ним «+ свой вариант» и впишите.</span><span class="po-i">Впишите в пустую строку.</span></li>
+  <li class="po"><b>Тетрадь берите на каждую встречу.</b></li>
+  <li class="no-print"><b>Чужие глаза.</b> Записи лежат в этом браузере на этом устройстве. Если им пользуется кто-то ещё, сохраните файл себе, а записи здесь сотрите. <button class="small" onclick="eraseAll(this)">Стереть мои записи с этого устройства</button></li>
+  <li class="no-print"><b>Перед встречей можно отправить ответы терапевту.</b> Кнопка «Скопировать ответы» есть на каждой странице. <span class="need-dl">Или сохраните файл кнопкой вверху и отправьте его.</span> Пока вы сами ничего не отправили, ответы никто не видит.</li>
+  <li class="no-web no-print"><b>На телефоне</b> открывайте файл в браузере, а не прямо в мессенджере. На айфоне он может открыться только для просмотра. Тогда заполняйте на компьютере или распечатайте.</li>
+  <li class="only-web"><b>Это версия по ссылке.</b> Ответы видны только на этом устройстве и в этом браузере. Распечатать можно из файла<span class="only-client">, попросите его у терапевта</span><span class="only-doc">: «Файл», «Бланк для клиента»</span>.</li>
+</ul></section>
+<section class="page" id="locks" data-short="замки"><h2>Мои замки</h2>
+<div class="smeta"><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+<p>Сила воли к ночи заканчивается, а замок и в три часа ночи замок. Между тягой и ставкой должны стоять хотя бы три.</p>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:40%">Замок</th><th style="width:9%">Стоит</th><th style="width:19%">С какого и до какого числа</th><th>Кто помогает или проверяет</th></tr></thead><tbody><tr><td class="head"><b>Самозапрет на азартные игры.</b> Госуслуги или МФЦ, срок сразу на несколько лет</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr><tr><td class="head"><b>Аккаунты.</b> Вышел(ла), закрыл(а), приложения удалены</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr><tr><td class="head"><b>Блокировщик</b> на всех устройствах: Gamban или BetBlocker</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr><tr><td class="head"><b>Рассылки и каналы</b> с прогнозами: отписка</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr><tr><td class="head"><b>Банк.</b> Закрыть операции с азартными играми, поставить лимит на день</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr><tr><td class="head"><b>Зарплата</b> уходит близкому или на счёт без карты</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr><tr><td class="head"><b>Самозапрет на кредиты.</b> Госуслуги</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr><tr><td class="head"><b>Наличные.</b> На руках только на неделю</td><td class="c" data-l="Стоит"><input type="checkbox"></td><td data-l="С какого и до какого числа"><input type="text"></td><td data-l="Кто помогает или проверяет"><input type="text"></td></tr></tbody><tbody class="blank"><tr><td></td><td></td><td></td><td></td></tr></tbody></table><button class="add no-print" onclick="addOwnRow(this)">+ свой замок</button></div>
+<div class="box"><p>Срок самозапрета вы пишете в заявлении сами, не меньше года. Когда он выйдет, запрет снимется сам, поэтому сразу ставьте больше. Лотереи и нелегальные сайты самозапрет не закрывает, так что главный замок на деньгах.</p></div>
+<h3>Деньги на неделю</h3>
+<p>Договариваемся на три месяца, потом решаем вместе, что можно снять.</p>
+<div class="grid3"><div class="field"><label>Сколько у меня на руках</label><input type="text"></div><div class="field"><label>У кого остальное</label><input type="text"></div><div class="field"><label>До какого числа</label><input type="text"></div></div>
+<h3>Какая дыра осталась</h3>
+<p>Нелегальные сайты, перевод знакомому, крипта, вторая карта, наличные.</p>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:44%">Дыра</th><th>Чем закрою</th><th style="width:24%">Кто за ней смотрит</th></tr></thead><tbody data-grow="1"><tr><td data-l="Дыра"><textarea></textarea></td><td data-l="Чем закрою"><textarea></textarea></td><td data-l="Кто за ней смотрит"><input type="text"></td></tr><tr><td data-l="Дыра"><textarea></textarea></td><td data-l="Чем закрою"><textarea></textarea></td><td data-l="Кто за ней смотрит"><input type="text"></td></tr><tr><td data-l="Дыра"><textarea></textarea></td><td data-l="Чем закрою"><textarea></textarea></td><td data-l="Кто за ней смотрит"><input type="text"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+</section>
+<section class="page" id="debts" data-short="долги"><h2>Мои долги</h2>
+<div class="smeta"><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+<p>Весь долг на одном листе, вместе с тем, о чём стыдно. По половине правды план не составить. Суммы пишите цифрами.</p>
+<div class="tblock" data-live><table class="stack"><thead><tr><th style="width:22%">Кому</th><th style="width:15%">Сколько, ₽</th><th style="width:14%">Срок</th><th>Чем грозит просрочка</th><th style="width:15%">Платёж в месяц, ₽</th></tr></thead><tbody data-grow="1" id="debts-body"><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr><tr><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="sum"></td><td data-l="Срок"><input type="text"></td><td data-l="Чем грозит просрочка"><textarea></textarea></td><td class="q3" data-l="Платёж в месяц, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="pay"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<div class="summary" data-sum="debts"></div>
+<h3>В каком порядке платим</h3>
+<ol><li>Жильё, еда, алименты.</li><li>То, что просрочено.</li><li>Остальное: по каждому долгу столько, сколько потяну каждый месяц.</li></ol>
+<div class="field"><label>Сколько могу платить в месяц и с какого числа</label><input type="text"></div>
+<div class="box"><p>Новых займов не беру, даже чтобы закрыть старый. Если кто-то готов закрыть всё разом, отказываюсь: чистый счёт освобождает место для новых ставок. Помогать можно частями и прямо в банк.</p></div>
+<p>Долг неподъёмный? Это вопрос к юристу: бывает банкротство через МФЦ или суд.</p>
+<h3>Что уже заплатил(а)</h3>
+<div class="tblock" data-live><table class="stack"><thead><tr><th style="width:22%">Когда</th><th>Кому</th><th style="width:20%">Сколько, ₽</th></tr></thead><tbody data-grow="1" id="pays-body"><tr><td data-l="Когда"><input type="text"></td><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="paid"></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="paid"></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="paid"></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="paid"></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Кому"><input type="text"></td><td class="q3" data-l="Сколько, ₽"><input type="text" class="tiny" inputmode="numeric" data-f="paid"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<div class="summary" data-sum="paid"></div>
+</section>
+<section class="page" id="log" data-short="тяга"><h2>Дневник тяги</h2>
+<p><b>Тянет прямо сейчас?</b> Сначала <a href="#plan">план</a>, дневник потом.</p>
+<p>Одна строка в день. Не тянуло: поставьте ноль. Если играли, впишите сумму как есть, никто за неё ругать не будет.</p>
+<div class="tblock" data-kind="log"><table class="stack"><thead><tr><th style="width:13%">Когда</th><th style="width:25%">Где был(а) и что было перед этим</th><th style="width:9%">Тяга, <span class="nb">0–10</span></th><th style="width:11%">Через 20 минут, <span class="nb">0–10</span></th><th>Что я сделал(а)</th><th style="width:13%">Поставил(а), ₽</th></tr></thead><tbody data-grow="1"><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr><tr class="exp"><td data-l="Когда"><input type="text" data-f="when"></td><td data-l="Где был(а) и что было перед этим"><textarea data-f="what"></textarea></td><td class="q" data-l="Тяга, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="b"></td><td class="q" data-l="Через 20 минут, 0–⁠10"><input type="text" class="tiny" inputmode="numeric" data-f="a"></td><td data-l="Что я сделал(а)"><textarea></textarea></td><td class="q" data-l="Поставил(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="m"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<div class="sw"><h3>Моя тяга</h3><div class="summary" data-sum="waves"></div></div>
+<p class="no-print"><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p></section>
+<section class="page" id="scales" data-short="неделя"><h2>Каждую неделю</h2>
+<p>Две минуты перед встречей. Оцените прошедшую неделю: 0 нет совсем, 10 сильнее не бывает. Мысли убить себя ставьте по самому тяжёлому дню. Дни и деньги сверяйте с выпиской.</p>
+<div class="tblock" data-live><table class="stack"><thead><tr><th style="width:19%">Когда</th><th style="width:14%">Самая сильная тяга, <span class="nb">0–10</span></th><th style="width:14%">Мысли убить себя, <span class="nb">0–10</span></th><th style="width:14%">Верю, что справлюсь, <span class="nb">0–10</span></th><th style="width:14%">Дней без ставок, из 7</th><th>Проиграл(а) за неделю, ₽</th></tr></thead><tbody id="scales-body"><tr><td class="head">Встреча 1</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 2</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 3</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 4</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 5</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 6</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 7</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 8</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 9</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Встреча 10</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Через 2 недели</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Через месяц</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Через 3 месяца</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Через полгода</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Через 9 месяцев</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr><tr><td class="head">Через год</td><td class="q" data-l="Тяга"><input type="text" class="tiny" inputmode="numeric" data-s="0"></td><td class="q" data-l="Мысли"><input type="text" class="tiny" inputmode="numeric" data-s="1"></td><td class="q" data-l="Справлюсь"><input type="text" class="tiny" inputmode="numeric" data-s="2"></td><td class="q5" data-l="Дней без ставок"><input type="text" class="tiny" inputmode="numeric" data-f="days"></td><td class="q5" data-l="Проиграл(а), ₽"><input type="text" class="tiny" inputmode="numeric" data-f="lost"></td></tr></tbody></table><button class="add no-print" onclick="addOwnRow(this)">+ своя дата</button></div>
+<div class="summary" data-sum="days"></div>
+<div class="chart" id="scale-chart"></div>
+<p class="no-print"><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p></section>
+<section class="page" id="s1" data-short="1" data-stage="1">
+  <span class="badge">Встреча 1</span>
+  <h2>Вся картина</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="1"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Складываем всю историю и всю сумму. Оценивать её никто не будет.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<h3>Сначала главное</h3>
+<p>После больших проигрышей люди нередко думают о том, чтобы убить себя. Скажите терапевту вслух, было ли так у вас и как сейчас.</p>
+<div class="checks"><label><input type="checkbox"><span>Рассказал(а) про такие мысли</span></label><label><input type="checkbox"><span>Рассказал(а) про алкоголь и вещества</span></label><label><input type="checkbox"><span>Назвал(а) все лекарства, которые принимаю</span></label></div>
+<h3>История игры</h3>
+<div class="flow"><div class="step"><label>Первая ставка: когда и во что</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Первый крупный выигрыш</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Худшая неделя</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Самый долгий перерыв и что тогда помогало</label><textarea></textarea></div></div>
+<h3>Во что я играю</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Онлайн-казино и слоты</span></label><label><input type="checkbox"><span>Ставки на спорт</span></label><label><input type="checkbox"><span>Покер и карты</span></label><label><input type="checkbox"><span>Лотереи</span></label><label><input type="checkbox"><span>Игровой клуб</span></label><label><input type="checkbox"><span>Трейдинг и крипта с плечом</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div>
+<h3>Деньги сейчас</h3>
+<div class="grid2"><div class="field"><label>Сколько проиграл(а) за год, по ощущению, ₽</label><input type="text" data-src="guess" inputmode="numeric"></div><div class="field"><label>Сколько должен(должна) всего, ₽</label><input type="text" inputmode="numeric"></div></div>
+<div class="grid2"><div class="field"><label>Что просрочено</label><input type="text"></div><div class="field"><label>Кто об этом знает</label><input type="text"></div></div>
+<div class="field half"><label>Баллы опросника PGSI, его даст терапевт</label><input type="text" class="tiny" inputmode="numeric"></div>
+<h3>Первый замок, прямо сейчас</h3>
+<div class="checks"><label><input type="checkbox"><span>Подал(а) самозапрет на Госуслугах, срок больше года</span></label><label><input type="checkbox"><span>Вышел(ла) из аккаунтов</span></label><label><input type="checkbox"><span>Удалил(а) приложения</span></label></div>
+<h3>Сегодняшний вечер</h3>
+<div class="grid3"><div class="field"><label>Кто рядом</label><input type="text"></div><div class="field"><label>Что делаю</label><input type="text"></div><div class="field"><label>Когда созвон</label><input type="text"></div></div>
+<div class="field"><label>Кому терапевт может позвонить, если я пропал(а) или мне опасно</label><input type="text"></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w1"></textarea></div></div>
+<div class="home"><h3>Домой: записать и принести</h3><div class="checks one"><label><input type="checkbox"><span>Записываю каждую тягу и каждую ставку в <a href="#log">дневник</a></span></label><label><input type="checkbox"><span>Принесу выписку по всем картам за три месяца</span></label></div></div>
+
+</section>
+<section class="page" id="s2" data-short="2" data-stage="1">
+  <span class="badge">Встреча 2</span>
+  <h2>Замки</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="2"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Ставим преграды между тягой и ставкой, пока вы спокойны.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<h3>Путь моей ставки</h3>
+<div class="flow"><div class="step"><label>Откуда берутся деньги</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Через какое приложение или место</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Сколько минут от мысли до ставки</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что я в это время себе говорю</label><textarea placeholder="просто посмотрю"></textarea></div></div>
+<div class="field"><label>Где на этом пути проще всего остановиться</label><textarea></textarea></div>
+<h3>Ставим замки</h3>
+<p>Открываем <a href="#locks">«Мои замки»</a> и ставим прямо на встрече всё, что можно поставить с телефона. Номера карт и пароли терапевту не показывайте.</p>
+<div class="field"><label>Что самое неприятное в этих замках и как я это переживу</label><textarea></textarea></div>
+<div class="box"><p>Нашли обход в тот же вечер? Хорошо, дыру нашли. Закройте её завтра и расскажите терапевту.</p></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w2"></textarea></div></div>
+<div class="home"><h3>Домой: закрыть до пятницы</h3><p>Доделайте замки и напишите терапевту одно слово: «закрыто».</p><div class="checks"><label><input type="checkbox"><span>Самозапрет на игры</span></label><label><input type="checkbox"><span>Самозапрет на кредиты</span></label><label><input type="checkbox"><span>Лимиты и запрет в банке</span></label><label><input type="checkbox"><span>Блокировщик на всех устройствах</span></label><label><input type="checkbox"><span>Зарплата идёт мимо меня</span></label><label><input type="checkbox"><span>Написал(а) «закрыто»</span></label></div></div>
+
+</section>
+<section class="page" id="s3" data-short="3" data-stage="1">
+  <span class="badge">Встреча 3</span>
+  <h2>Долги и близкий</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="3"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Весь долг на одном листе, и один человек знает сумму.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<p>Открываем <a href="#debts">«Мои долги»</a>, дописываем то, чего там пока нет, и выбираем порядок.</p>
+<h3>Разговор с близким</h3>
+<p>Цифру скажите в первой фразе. Длинное вступление пугает сильнее.</p>
+<div class="field"><label>Моя первая фраза</label><textarea placeholder="Мой долг триста тысяч. Это вся сумма, вот лист"></textarea></div>
+<div class="field"><label>Чего боюсь услышать и что тогда отвечу</label><textarea></textarea></div>
+<h3>Договор на месяц</h3>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:40%">О чём</th><th>Как договорились</th></tr></thead><tbody><tr><td class="head">У кого карты и зарплата</td><td data-l="Как договорились"><textarea></textarea></td></tr><tr><td class="head">Сколько у меня на неделю</td><td data-l="Как договорились"><textarea></textarea></td></tr><tr><td class="head">Когда вместе смотрим выписку</td><td data-l="Как договорились"><textarea></textarea></td></tr><tr><td class="head">Чего близкий не делает</td><td data-l="Как договорились"><textarea></textarea></td></tr><tr><td class="head">Что делаем, если я сыграл(а)</td><td data-l="Как договорились"><textarea></textarea></td></tr></tbody></table><button class="add no-print" onclick="addOwnRow(this)">+ своё правило</button></div>
+<div class="box red"><p>Если дома бьют, близкого на встречу не зовём. Скажите об этом терапевту.</p></div>
+<h3>Проверка перед следующей частью</h3>
+<div class="checks one"><label><input type="checkbox"><span>Самозапрет подан, блокировщики стоят</span></label><label><input type="checkbox"><span>Под рукой деньги только на неделю</span></label><label><input type="checkbox"><span>Хотя бы один человек знает всю сумму</span></label><label><input type="checkbox"><span>Намерения убить себя нет, а если появится, скажу сразу</span></label></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w3"></textarea></div></div>
+<div class="home"><h3>Домой: первый платёж</h3><div class="grid2"><div class="field"><label>Кому и сколько</label><input type="text"></div><div class="field"><label>Когда вместе смотрели выписку</label><input type="text"></div></div></div>
+
+</section>
+<section class="page" id="s4" data-short="4" data-stage="2">
+  <span class="badge">Встреча 4</span>
+  <h2>Карта тяги</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="4"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Срыв начинается за несколько часов до ставки. Ищем, где он начался в прошлый раз.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<h3>Последняя игра по шагам</h3>
+<div class="flow"><div class="step"><label>Каким был день</label><textarea placeholder="сон, работа, ссора, алкоголь"></textarea></div><div class="arrow">↓</div><div class="step"><label>Что стало поводом</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>«Просто посмотрю»: где я был(а) и что подумал(а)</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Откуда взялись деньги</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Первая ставка</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Когда и как остановился(лась)</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что было потом</label><textarea></textarea></div></div>
+<h3>Что меня запускает</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>День зарплаты</span></label><label><input type="checkbox"><span>Матч или турнир</span></label><label><input type="checkbox"><span>Реклама и рассылки</span></label><label><input type="checkbox"><span>Ссора</span></label><label><input type="checkbox"><span>Ночь в одиночку</span></label><label><input type="checkbox"><span>Алкоголь</span></label><label><input type="checkbox"><span>Скука</span></label><label><input type="checkbox"><span>Мысли о долге</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div>
+<h3>Три самых опасных часа недели</h3>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:24%">Когда</th><th>Почему опасно</th><th>Чем займу</th></tr></thead><tbody data-grow="1"><tr><td data-l="Когда"><input type="text" placeholder="пятница, 22:00"></td><td data-l="Почему опасно"><textarea></textarea></td><td data-l="Чем займу"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Почему опасно"><textarea></textarea></td><td data-l="Чем займу"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td data-l="Почему опасно"><textarea></textarea></td><td data-l="Чем займу"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<div class="box"><p>Кажется, что тяги не было и рука нажала сама? Идите от ставки назад: что было за минуту, за час, утром.</p></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w4"></textarea></div></div>
+<div class="home"><h3>Домой: строка в день</h3><p>Дневник тяги каждый день, даже если не тянуло. Тянет всё время? Один день ставьте цифру каждые два часа, проступят пики.</p><div class="checks"><label><input type="checkbox"><span>Опасные часы на этой неделе заняты</span></label></div></div>
+
+</section>
+<section class="page" id="s5" data-short="5" data-stage="2">
+  <span class="badge">Встреча 5</span>
+  <h2>Переждать тягу</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="5"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Делать с тягой ничего не нужно. Ставьте цифру и ждите.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<div class="circle"><svg viewBox="0 0 360 184" role="img" aria-label="Тяга поднимается, держится и спадает, если не ставить">
+<path d="M10 142C56 140 84 128 112 98S160 40 188 40S238 78 266 112S318 140 350 142" fill="none" stroke="#23695a" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="10" x2="350" y1="150" y2="150" stroke="#cfd8dc" stroke-width="1.5"/>
+<g fill="#22313a" font-size="15" font-weight="600" text-anchor="middle"><text x="58" y="172">потянуло</text><text x="188" y="26">пик</text><text x="304" y="172">спадает</text></g>
+</svg></div>
+<h3>Сколько она держалась на самом деле</h3>
+<div class="summary short" data-sum="waves"></div>
+<h3>Пробуем на встрече</h3>
+<p>Телефон убран. Рассказываете терапевту про любимую игру и каждые две минуты называете цифру от 0 до 10.</p>
+<div class="week7"><div><label>0 мин</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>2</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>4</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>6</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>8</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>10</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>12</label><input type="text" class="tiny" inputmode="numeric"></div></div>
+<h3>Что помогает ждать</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Назвать её вслух: «сейчас тянет»</span></label><label><input type="checkbox"><span>Встать и уйти в другое место</span></label><label><input type="checkbox"><span>Занять руки</span></label><label><input type="checkbox"><span>Позвонить</span></label><label><input type="checkbox"><span>Выйти на улицу</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ свой способ</button></div>
+<p>То, что подошло, впишите в <a href="#plan">план</a>, шаг 3.</p>
+<div class="field"><label>Как я пойму, что пора открыть план</label><textarea></textarea></div>
+<div class="box"><p>За двадцать минут не отпустило? Смените место, позвоните и подождите ещё двадцать. Деньги всё это время не у вас.</p></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w5"></textarea></div></div>
+<div class="home"><h3>Домой: переждать три раза</h3><p>Запишите, сколько минут она держалась.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:22%">Когда</th><th style="width:16%">Тяга в начале, <span class="nb">0–10</span></th><th style="width:16%">Сколько минут</th><th>Что я делал(а)</th></tr></thead><tbody data-grow="1"><tr><td data-l="Когда"><input type="text"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="Сколько минут"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что я делал(а)"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="Сколько минут"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что я делал(а)"><textarea></textarea></td></tr><tr><td data-l="Когда"><input type="text"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="Сколько минут"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Что я делал(а)"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div></div>
+
+</section>
+<section class="page" id="s6" data-short="6" data-stage="2">
+  <span class="badge">Встреча 6</span>
+  <h2>Обман игры</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="6"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Сверяем память с выпиской.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<h3>Ощущение и выписка</h3>
+<div data-live><div class="grid2"><div class="field"><label>По ощущению проиграл(а) за год</label><p><span data-mirror="guess" data-e="впишите на первой встрече"></span></p></div><div class="field"><label>По выписке за год, ₽</label><input type="text" data-src="real" inputmode="numeric"></div></div></div>
+<div class="summary" data-sum="diff"></div>
+<h3>Простой счёт</h3>
+<p>Отдача 95% значит, что с каждых 100 рублей ставок игра в среднем оставляет себе 5. Поменяйте цифры на свои.</p>
+<div class="calc" data-live>
+<div class="grid3"><div class="field"><label>Ставлю за раз, ₽</label><input type="text" placeholder="100" data-src="bet" inputmode="numeric"></div><div class="field"><label>Сколько ставок</label><input type="text" placeholder="200" data-src="spins" inputmode="numeric"></div><div class="field"><label>Отдача, %</label><input type="text" placeholder="95" data-src="rtp" inputmode="numeric"></div></div>
+<div class="summary" data-sum="calc"></div></div>
+<div class="no-print"><h3>Монета</h3>
+<p>Пять раз подряд выпал орёл. Кажется, что теперь точно решка, а монета про прошлые броски не знает.</p>
+<div class="calc"><button class="small" onclick="coin()">Бросить и проверить</button><div class="summary" data-sum="coin"></div></div></div>
+<h3>Мои ловушки</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>«Сейчас должно пойти»</span></label><label><input type="checkbox"><span>«Отыграюсь и закрою долг»</span></label><label><input type="checkbox"><span>«Почти выиграл(а)»</span></label><label><input type="checkbox"><span>«У меня система»</span></label><label><input type="checkbox"><span>«Выигрывал(а) же»</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своя фраза</button></div>
+<div class="sblock"><div class="cards"><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сейчас</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Фраза-ловушка дословно</label><textarea data-k="k2" data-f="what"></textarea></div><div class="field half"><label>Верю ей, %</label><input data-k="k3" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>После разбора</h4><div class="field"><label>Что говорит выписка или счёт</label><textarea data-k="k4"></textarea></div><div class="field"><label>Мой ответ</label><textarea data-k="k5"></textarea></div><div class="field half"><label>Верю ей теперь, %</label><input data-k="k6" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сейчас</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Фраза-ловушка дословно</label><textarea data-k="k2" data-f="what"></textarea></div><div class="field half"><label>Верю ей, %</label><input data-k="k3" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>После разбора</h4><div class="field"><label>Что говорит выписка или счёт</label><textarea data-k="k4"></textarea></div><div class="field"><label>Мой ответ</label><textarea data-k="k5"></textarea></div><div class="field half"><label>Верю ей теперь, %</label><input data-k="k6" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div></div><button class="no-print" onclick="addCard(this)">+ ещё лист</button></div>
+<div class="sw"><h3>Сводка</h3><div class="summary" data-sum="verdicts"></div></div>
+<h3>Карточка</h3>
+<div class="grid2"><div class="field"><label>Игра говорит</label><input type="text" data-src="c1"></div><div class="field"><label>Я отвечаю</label><input type="text" placeholder="Ставка о прошлых не знает" data-src="a1"></div></div>
+<div class="pcard quiet"><h4>Прежде чем поставить</h4><p>Игра: «<span data-mirror="c1" data-e="её фраза"></span>»</p><p>Я: «<span data-mirror="a1" data-e="мой ответ"></span>»</p></div>
+<div class="box red"><p>Стало плохо от итоговой цифры? Остановитесь и скажите об этом терапевту. Мысли убить себя: <a href="tel:112">112</a> или <a href="tel:103">103</a>.</p></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w6"></textarea></div></div>
+<div class="home"><h3>Домой: карточка на месте</h3><p>Карточка лежит там, где раньше лежала банковская карта.</p><div class="checks"><label><input type="checkbox"><span>Положил(а)</span></label><label><input type="checkbox"><span>Прочитал(а), когда тянуло</span></label></div></div>
+
+</section>
+<section class="page" id="s7" data-short="7" data-stage="2">
+  <span class="badge">Встреча 7</span>
+  <h2>Опасный день в воображении</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="7"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Проходим самый опасный день до конца и не ставим.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<div class="box warn"><p><b>Первый раз только вместе с терапевтом.</b> Деньги и телефон на это время убраны.</p></div>
+<div class="field"><label>Какой день берём: дата, место, время</label><textarea></textarea></div>
+<div class="field"><label>Что вижу и слышу</label><textarea></textarea></div>
+<h3>Тяга по ходу рассказа, 0–10</h3>
+<div class="week7"><div><label>0 мин</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>2</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>4</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>6</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>8</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>10</label><input type="text" class="tiny" inputmode="numeric"></div><div><label>12</label><input type="text" class="tiny" inputmode="numeric"></div></div>
+<h3>Дальше я не ставлю</h3>
+<div class="flow"><div class="step"><label>Что делают руки</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Что говорю себе</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Кому пишу или звоню</label><textarea></textarea></div><div class="arrow">↓</div><div class="step"><label>Чем закончился этот вечер</label><textarea></textarea></div></div>
+<div class="long"><div class="field"><label>Мой сценарий целиком</label><textarea placeholder="Деньги пришли, дома никого, телефон в руке…"></textarea></div></div>
+<h3>Проверка перед следующей частью</h3>
+<div class="checks one"><label><input type="checkbox"><span>Переждал(а) тягу хотя бы три раза</span></label><label><input type="checkbox"><span>Сверил(а) свой итог с выпиской</span></label><label><input type="checkbox"><span>Опасные дни называю заранее</span></label><label><input type="checkbox"><span>Намерения убить себя нет, а если появится, скажу сразу</span></label></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w7"></textarea></div></div>
+<div class="home"><h3>Домой: слушать запись</h3><p>Раз в день, когда дома кто-то есть. Деньги в это время не у вас.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:26%">День</th><th style="width:16%">Слушал(а)</th><th>Тяга в начале, <span class="nb">0–10</span></th><th>Тяга в конце, <span class="nb">0–10</span></th></tr></thead><tbody><tr><td class="head">Понедельник</td><td class="c" data-l="Слушал(а)"><input type="checkbox"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="В конце, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Вторник</td><td class="c" data-l="Слушал(а)"><input type="checkbox"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="В конце, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Среда</td><td class="c" data-l="Слушал(а)"><input type="checkbox"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="В конце, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Четверг</td><td class="c" data-l="Слушал(а)"><input type="checkbox"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="В конце, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Пятница</td><td class="c" data-l="Слушал(а)"><input type="checkbox"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="В конце, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Суббота</td><td class="c" data-l="Слушал(а)"><input type="checkbox"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="В конце, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr><tr><td class="head">Воскресенье</td><td class="c" data-l="Слушал(а)"><input type="checkbox"></td><td class="q3" data-l="В начале, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="В конце, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td></tr></tbody></table></div></div>
+
+</section>
+<section class="page" id="s8" data-short="8" data-stage="3">
+  <span class="badge">Встреча 8</span>
+  <h2>Что давала игра</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="8"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Ищем, за чем вы ходили в игру, и находим этому место в обычной неделе.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<h3>Что давала игра</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Азарт</span></label><label><input type="checkbox"><span>Отключиться от мыслей</span></label><label><input type="checkbox"><span>Компания</span></label><label><input type="checkbox"><span>Надежда всё исправить</span></label><label><input type="checkbox"><span>Право ни о чём не думать</span></label><label><input type="checkbox"><span>Почувствовать себя везучим(ей)</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div>
+<div class="tblock"><table class="stack"><thead><tr><th>Что давала</th><th>Где это уже бывало в жизни</th><th>Где возьму теперь</th></tr></thead><tbody data-grow="1"><tr><td data-l="Что давала"><textarea></textarea></td><td data-l="Где это уже бывало в жизни"><textarea></textarea></td><td data-l="Где возьму теперь"><textarea></textarea></td></tr><tr><td data-l="Что давала"><textarea></textarea></td><td data-l="Где это уже бывало в жизни"><textarea></textarea></td><td data-l="Где возьму теперь"><textarea></textarea></td></tr><tr><td data-l="Что давала"><textarea></textarea></td><td data-l="Где это уже бывало в жизни"><textarea></textarea></td><td data-l="Где возьму теперь"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<h3>Неделя без игры</h3>
+<p>Опасные часы занимаем первыми.</p>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:20%">День</th><th style="width:18%">Опасный час</th><th>Что стоит вместо игры</th><th style="width:20%">С кем</th></tr></thead><tbody><tr><td class="head">Понедельник</td><td data-l="Опасный час"><input type="text"></td><td data-l="Что стоит вместо игры"><textarea></textarea></td><td data-l="С кем"><input type="text"></td></tr><tr><td class="head">Вторник</td><td data-l="Опасный час"><input type="text"></td><td data-l="Что стоит вместо игры"><textarea></textarea></td><td data-l="С кем"><input type="text"></td></tr><tr><td class="head">Среда</td><td data-l="Опасный час"><input type="text"></td><td data-l="Что стоит вместо игры"><textarea></textarea></td><td data-l="С кем"><input type="text"></td></tr><tr><td class="head">Четверг</td><td data-l="Опасный час"><input type="text"></td><td data-l="Что стоит вместо игры"><textarea></textarea></td><td data-l="С кем"><input type="text"></td></tr><tr><td class="head">Пятница</td><td data-l="Опасный час"><input type="text"></td><td data-l="Что стоит вместо игры"><textarea></textarea></td><td data-l="С кем"><input type="text"></td></tr><tr><td class="head">Суббота</td><td data-l="Опасный час"><input type="text"></td><td data-l="Что стоит вместо игры"><textarea></textarea></td><td data-l="С кем"><input type="text"></td></tr><tr><td class="head">Воскресенье</td><td data-l="Опасный час"><input type="text"></td><td data-l="Что стоит вместо игры"><textarea></textarea></td><td data-l="С кем"><input type="text"></td></tr></tbody></table></div>
+<div class="box"><p>Трейдинг и крипта с плечом для игрока та же игра. Впишите их в <a href="#locks">замки</a>.</p></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w8"></textarea></div></div>
+<div class="home"><h3>Домой: два дела</h3><p>Одно с людьми, другое с видимым результатом. Первое время рядом с игрой всё будет казаться пресным. Так и должно быть, делаем всё равно.</p><div class="tblock"><table class="stack"><thead><tr><th style="width:44%">Что сделал(а)</th><th style="width:16%">Удовольствие до, <span class="nb">0–10</span></th><th style="width:14%">После, <span class="nb">0–10</span></th><th>Заметка</th></tr></thead><tbody data-grow="1"><tr><td data-l="Что сделал(а)"><textarea></textarea></td><td class="q3" data-l="До, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="После, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Заметка"><textarea></textarea></td></tr><tr><td data-l="Что сделал(а)"><textarea></textarea></td><td class="q3" data-l="До, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="После, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Заметка"><textarea></textarea></td></tr><tr><td data-l="Что сделал(а)"><textarea></textarea></td><td class="q3" data-l="До, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="После, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Заметка"><textarea></textarea></td></tr><tr><td data-l="Что сделал(а)"><textarea></textarea></td><td class="q3" data-l="До, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td class="q3" data-l="После, 0–⁠10"><input type="text" class="tiny" inputmode="numeric"></td><td data-l="Заметка"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div></div>
+
+</section>
+<section class="page" id="s9" data-short="9" data-stage="3">
+  <span class="badge">Встреча 9</span>
+  <h2>Стыд и доверие</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="9"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">За деньги вы отвечаете. А слово «ничтожество» долг не уменьшит, от него обычно снова идут играть.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<div class="field"><label>Что я говорю о себе после всего этого, дословно</label><textarea></textarea></div>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:50%">Что я сделал(а) и кому</th><th>Что делаю с этим сейчас</th></tr></thead><tbody data-grow="1"><tr><td data-l="Что я сделал(а) и кому"><textarea></textarea></td><td data-l="Что делаю с этим сейчас"><textarea></textarea></td></tr><tr><td data-l="Что я сделал(а) и кому"><textarea></textarea></td><td data-l="Что делаю с этим сейчас"><textarea></textarea></td></tr><tr><td data-l="Что я сделал(а) и кому"><textarea></textarea></td><td data-l="Что делаю с этим сейчас"><textarea></textarea></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<h3>От чего я уходил(а) в игру</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Одиночество</span></label><label><input type="checkbox"><span>Ссоры</span></label><label><input type="checkbox"><span>Работа</span></label><label><input type="checkbox"><span>Потеря</span></label><label><input type="checkbox"><span>Тревога</span></label><label><input type="checkbox"><span>Пустые вечера</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ своё</button></div>
+<div class="field"><label>Куда пойду с этим теперь</label><textarea></textarea></div>
+<h3>По каким делам близкие увидят перемену</h3>
+<p>Доверие возвращается медленнее денег, и возвращают его дела.</p>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:56%">Дело</th><th>День</th><th style="width:14%">Делаю</th></tr></thead><tbody data-grow="1"><tr><td data-l="Дело"><textarea placeholder="показываю выписку раз в неделю"></textarea></td><td data-l="День"><input type="text"></td><td class="c" data-l="Делаю"><input type="checkbox"></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td data-l="День"><input type="text"></td><td class="c" data-l="Делаю"><input type="checkbox"></td></tr><tr><td data-l="Дело"><textarea></textarea></td><td data-l="День"><input type="text"></td><td class="c" data-l="Делаю"><input type="checkbox"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<div class="field"><label>Когда говорим о прошлом, чтобы не просить прощения каждый день</label><input type="text"></div>
+<div class="memo out"><div class="field"><label>Мой вывод: что беру с собой</label><textarea data-src="w9"></textarea></div></div>
+<div class="home"><h3>Домой: показать первым</h3><p>Покажите выписку раньше, чем об этом попросят.</p><div class="grid2"><div class="field"><label>Когда показал(а)</label><input type="text"></div><div class="field"><label>Что было в ответ</label><textarea></textarea></div></div></div>
+
+</section>
+<section class="page" id="s10" data-short="10" data-stage="3">
+  <span class="badge">Встреча 10</span>
+  <h2>План на срыв и на год</h2>
+  <div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="10"> <span>прошла</span></label><button class="small no-print no-web" onclick="printOne(this)">Распечатать эту страницу</button><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></div>
+  <p class="lead">Если поставите, позвоните в тот же вечер. Одна ставка обойдётся в тысячу, а молчание о ней может обойтись в зарплату.</p>
+  <p class="sos">Стало тяжело, пока пишете? Отложите это и откройте <a href="#plan">план</a>.</p>
+  
+<h3>Было и стало</h3>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:36%">О чём</th><th>На первой встрече</th><th>Сейчас</th></tr></thead><tbody><tr><td class="head">PGSI, баллы</td><td data-l="На первой встрече"><input type="text"></td><td data-l="Сейчас"><input type="text"></td></tr><tr><td class="head">Дней без ставок за последний месяц</td><td data-l="На первой встрече"><input type="text"></td><td data-l="Сейчас"><input type="text"></td></tr><tr><td class="head">Долг, ₽</td><td data-l="На первой встрече"><input type="text"></td><td data-l="Сейчас"><input type="text"></td></tr><tr><td class="head">Кто знает всю сумму</td><td data-l="На первой встрече"><input type="text"></td><td data-l="Сейчас"><input type="text"></td></tr></tbody></table><button class="add no-print" onclick="addOwnRow(this)">+ своё</button></div>
+<div class="summary" data-sum="days"></div>
+<h3>Три самых вероятных срыва года</h3>
+<div class="tblock"><table class="stack"><thead><tr><th style="width:36%">Что и когда</th><th>Какой замок выдержит</th><th style="width:26%">Кому скажу заранее</th></tr></thead><tbody data-grow="1"><tr><td data-l="Что и когда"><textarea placeholder="премия, чемпионат, отпуск в одиночку"></textarea></td><td data-l="Какой замок выдержит"><textarea></textarea></td><td data-l="Кому скажу заранее"><input type="text"></td></tr><tr><td data-l="Что и когда"><textarea></textarea></td><td data-l="Какой замок выдержит"><textarea></textarea></td><td data-l="Кому скажу заранее"><input type="text"></td></tr><tr><td data-l="Что и когда"><textarea></textarea></td><td data-l="Какой замок выдержит"><textarea></textarea></td><td data-l="Кому скажу заранее"><input type="text"></td></tr></tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>
+<h3>Первые сутки после ставки</h3>
+<div class="box"><ol><li>Останавливаюсь на этой ставке.</li><li>Звоню: <span data-mirror="p1" data-e="человек из плана"></span>, <span data-mirror="t1" data-e="телефон или чат" data-tel></span></li><li>Отдаю телефон и карту.</li><li>Ложусь спать. Больше не занимаю и не отыгрываюсь.</li><li>Встреча с терапевтом в ближайшие три дня.</li><li>Мысли убить себя: <a href="tel:112">112</a> или <a href="tel:103">103</a>.</li></ol></div>
+<div class="checks"><label><input type="checkbox"><span>Прошёл(шла) вслух по шагам</span></label></div>
+<h3>Какие замки остаются</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Самозапрет на игры</span></label><label><input type="checkbox"><span>Блокировщик</span></label><label><input type="checkbox"><span>Зарплата мимо меня</span></label><label><input type="checkbox"><span>Лимиты в банке</span></label><label><input type="checkbox"><span>Самозапрет на кредиты</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ свой замок</button></div>
+<div class="field"><label>До какого числа самозапрет и когда подаю заново</label><input type="text"></div>
+<h3>Письмо себе на день, когда придут деньги</h3>
+<div class="long"><div class="field"><label>Письмо</label><textarea placeholder="Ты сейчас думаешь, что в этот раз повезёт. В прошлый раз было так…"></textarea></div></div>
+<h3>Мои выводы</h3>
+<table class="stack"><thead><tr><th style="width:40%">Встреча</th><th>Что беру с собой</th></tr></thead><tbody><tr><td class="head">1. Вся картина</td><td><span data-mirror="w1" data-e="пока пусто"></span></td></tr><tr><td class="head">2. Замки</td><td><span data-mirror="w2" data-e="пока пусто"></span></td></tr><tr><td class="head">3. Долги и близкий</td><td><span data-mirror="w3" data-e="пока пусто"></span></td></tr><tr><td class="head">4. Карта тяги</td><td><span data-mirror="w4" data-e="пока пусто"></span></td></tr><tr><td class="head">5. Переждать тягу</td><td><span data-mirror="w5" data-e="пока пусто"></span></td></tr><tr><td class="head">6. Обман игры</td><td><span data-mirror="w6" data-e="пока пусто"></span></td></tr><tr><td class="head">7. Опасный день в воображении</td><td><span data-mirror="w7" data-e="пока пусто"></span></td></tr><tr><td class="head">8. Что давала игра</td><td><span data-mirror="w8" data-e="пока пусто"></span></td></tr><tr><td class="head">9. Стыд и доверие</td><td><span data-mirror="w9" data-e="пока пусто"></span></td></tr></tbody></table>
+<h3>Заканчиваем курс, если</h3>
+<div class="checks one"><label><input type="checkbox"><span>Месяц без ставок</span></label><label><input type="checkbox"><span>План на срыв прошёл(шла) вслух</span></label><label><input type="checkbox"><span>Есть дела и люди вне игры</span></label><label><input type="checkbox"><span>Намерения убить себя нет, а если появится, скажу сразу</span></label></div>
+<h3>Даты на год</h3>
+<div class="grid3"><div class="field"><label>Через 2 недели</label><input type="text"></div><div class="field"><label>Через месяц</label><input type="text"></div><div class="field"><label>Через 3 месяца</label><input type="text"></div><div class="field"><label>Через полгода</label><input type="text"></div><div class="field"><label>Через 9–11 месяцев</label><input type="text"></div><div class="field"><label>Через год</label><input type="text"></div></div>
+
+</section>
+<section class="page" id="boost" data-short="год"><h2>Год после курса</h2><p>Короткие встречи или звонки. Карточку и замки храните весь год. Сыграли или сильно тянет: пишите терапевту раньше срока.</p><div class="card"><h3>Через 2 недели</h3><div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="b1"> <span>прошла</span></label></div><div class="grid2"><div class="field"><label>Тяга и ставки: как было, без прикрас</label><textarea></textarea></div><div class="field"><label>Замки: что стоит, что снято</label><textarea></textarea></div><div class="field"><label>Долг: сколько осталось, как платится</label><textarea></textarea></div><div class="field"><label>Что нового появилось в неделе</label><textarea></textarea></div></div><div class="field"><label>Мысли убить себя, новая помеха и что с ними делаю</label><textarea></textarea></div></div><div class="card"><h3>Через месяц</h3><div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="b2"> <span>прошла</span></label></div><div class="grid2"><div class="field"><label>Тяга и ставки: как было, без прикрас</label><textarea></textarea></div><div class="field"><label>Замки: что стоит, что снято</label><textarea></textarea></div><div class="field"><label>Долг: сколько осталось, как платится</label><textarea></textarea></div><div class="field"><label>Что нового появилось в неделе</label><textarea></textarea></div></div><div class="field"><label>Мысли убить себя, новая помеха и что с ними делаю</label><textarea></textarea></div></div><div class="card"><h3>Через 3 месяца</h3><div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="b3"> <span>прошла</span></label></div><div class="grid2"><div class="field"><label>Тяга и ставки: как было, без прикрас</label><textarea></textarea></div><div class="field"><label>Замки: что стоит, что снято</label><textarea></textarea></div><div class="field"><label>Долг: сколько осталось, как платится</label><textarea></textarea></div><div class="field"><label>Что нового появилось в неделе</label><textarea></textarea></div></div><div class="field"><label>Мысли убить себя, новая помеха и что с ними делаю</label><textarea></textarea></div></div><div class="card"><h3>Через полгода</h3><div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="b4"> <span>прошла</span></label></div><p>Проверьте, не пришла ли на место игры другая зависимость.</p><div class="grid2"><div class="field"><label>Тяга и ставки: как было, без прикрас</label><textarea></textarea></div><div class="field"><label>Замки: что стоит, что снято</label><textarea></textarea></div><div class="field"><label>Долг: сколько осталось, как платится</label><textarea></textarea></div><div class="field"><label>Что нового появилось в неделе</label><textarea></textarea></div></div><div class="field"><label>Мысли убить себя, новая помеха и что с ними делаю</label><textarea></textarea></div></div><div class="card"><h3>Через 9–11 месяцев</h3><div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="b5"> <span>прошла</span></label></div><p>Посмотрите, до какого числа самозапрет. Если он на год, скоро снимется сам: решаем, когда подать заново.</p><div class="grid2"><div class="field"><label>Тяга и ставки: как было, без прикрас</label><textarea></textarea></div><div class="field"><label>Замки: что стоит, что снято</label><textarea></textarea></div><div class="field"><label>Долг: сколько осталось, как платится</label><textarea></textarea></div><div class="field"><label>Что нового появилось в неделе</label><textarea></textarea></div></div><div class="field"><label>Мысли убить себя, новая помеха и что с ними делаю</label><textarea></textarea></div></div><div class="card"><h3>Через год</h3><div class="smeta"><label><span>Дата</span> <input type="text"></label><label><input type="checkbox" data-done="b6"> <span>прошла</span></label></div><div class="grid2"><div class="field"><label>Тяга и ставки: как было, без прикрас</label><textarea></textarea></div><div class="field"><label>Замки: что стоит, что снято</label><textarea></textarea></div><div class="field"><label>Долг: сколько осталось, как платится</label><textarea></textarea></div><div class="field"><label>Что нового появилось в неделе</label><textarea></textarea></div></div><div class="field"><label>Мысли убить себя, новая помеха и что с ними делаю</label><textarea></textarea></div></div><p class="no-print"><button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p></section>
+<section class="page" id="family" data-short="близкому"><h2>Страница для близкого</h2>
+<div class="smeta no-print"><button class="small no-web" onclick="printOne(this)">Распечатать эту страницу</button><span class="hint">Отдайте тому, кто знает сумму</span></div>
+<p>Если вы это читаете, вам доверяют. У близкого вам человека зависимость от азартных игр, он её лечит. Ваша помощь нужна в двух вещах: деньги не должны быть у него под рукой, а долг не должен быть тайной.</p>
+<h3>Что помогает</h3>
+<ul><li>Первые три месяца держать у себя его зарплату и карты, ему оставлять на неделю.</li><li>Раз в неделю вместе смотреть выписку. Десять минут, без ссоры.</li><li>О деньгах говорить в спокойный день.</li><li>Вслух замечать дни без ставок.</li></ul>
+<h3>Чего лучше не делать</h3>
+<ul><li>Закрывать весь долг разом и брать кредит на себя. Если помогаете, платите частями и прямо в банк.</li><li>Давать наличные, даже «чтобы вернуть другу».</li><li>Следить тайком и устраивать допросы.</li></ul>
+<h3>Защитите себя</h3>
+<p>Отдельный счёт, самозапрет на кредиты на ваше имя, документы и пароли убраны. Про общие долги и имущество спросите юриста.</p>
+<div class="box red"><p><b>Если страшно за него.</b> После крупного проигрыша спросите прямо: «Ты думаешь о том, чтобы убить себя?» Вопрос к этому не подталкивает. Если да или если он попрощался и пропал, звоните <a href="tel:112">112</a> или <a href="tel:103">103</a> и не оставляйте его одного.</p></div>
+<p><b>И о себе.</b> Линия психологической помощи МЧС работает и для вас, круглосуточно: <a href="tel:+74959895050">+7&nbsp;495&nbsp;989-50-50</a>.</p>
+<div class="grid3"><div class="field"><label>Терапевт и его телефон</label><input type="text" data-keep></div><div class="field"><label>Слово, которое я напишу, если тянет</label><input type="text"></div><div class="field"><label>Когда вместе смотрим выписку</label><input type="text"></div></div>
+</section>
+<section class="page" id="nd"><h2>Если у вас СДВГ или вы аутичны</h2>
+<h3>СДВГ</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Замки ставим на встрече, дома руки не дойдут</span></label><label><input type="checkbox"><span>Платежи по долгам автоматом в день зарплаты</span></label><label><input type="checkbox"><span>В дневнике одна цифра и одно слово</span></label><label><input type="checkbox"><span>Напоминание о дневнике в телефоне</span></label><label><input type="checkbox"><span>Задания на пять минут</span></label><label><input type="checkbox"><span>План из трёх слов на экране блокировки</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ свой вариант</button></div>
+<h3>Аутизм</h3>
+<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Договор о деньгах письменный, без исключений</span></label><label><input type="checkbox"><span>Прямые вопросы, отвечать можно письменно</span></label><label><input type="checkbox"><span>План встречи на листе</span></label><label><input type="checkbox"><span>О переменах предупреждать заранее</span></label><label><input type="checkbox"><span>Писать вместо звонка</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ свой вариант</button></div>
+<div class="field"><label>Меня тянет к системам и цифрам: где это можно без ставок</label><textarea></textarea></div>
+<div class="field"><label>Что ещё важно знать терапевту</label><textarea></textarea></div>
+</section>
+<section class="page" id="spare" data-short="ещё"><h2>Чистые листы</h2><p class="no-print">«Фраза-ловушка» сверх плана. <button class="small no-web" onclick="printOne(this)">Распечатать только листы</button> <button class="small no-print" onclick="copyOne(this)">Скопировать ответы</button></p><div class="sblock"><div class="cards"><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сейчас</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Фраза-ловушка дословно</label><textarea data-k="k2" data-f="what"></textarea></div><div class="field half"><label>Верю ей, %</label><input data-k="k3" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>После разбора</h4><div class="field"><label>Что говорит выписка или счёт</label><textarea data-k="k4"></textarea></div><div class="field"><label>Мой ответ</label><textarea data-k="k5"></textarea></div><div class="field half"><label>Верю ей теперь, %</label><input data-k="k6" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сейчас</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Фраза-ловушка дословно</label><textarea data-k="k2" data-f="what"></textarea></div><div class="field half"><label>Верю ей, %</label><input data-k="k3" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>После разбора</h4><div class="field"><label>Что говорит выписка или счёт</label><textarea data-k="k4"></textarea></div><div class="field"><label>Мой ответ</label><textarea data-k="k5"></textarea></div><div class="field half"><label>Верю ей теперь, %</label><input data-k="k6" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div></div><button class="no-print" onclick="addCard(this)">+ ещё лист</button></div></section>
+<footer>
+  <p>Толкачев Павел @psymozg</p><p>Построена на КПТ лудомании (NICE, 2025; Mide, 2023; Nilsson, 2020) и сценарии в воображении (Grant, 2009). Тетрадь дополняет терапию и не заменяет её.</p>
+</footer></div>
+<div id="ubar" class="no-print" data-own hidden></div>
+<div id="menu" class="no-print" data-own hidden></div>
+<div id="note" class="no-print" role="status" data-own hidden></div>
+<template id="t-sheet" data-own><div class="card sheet exp"><h3 class="ctitle">Лист</h3><div class="ba"><div><h4>Сейчас</h4><div class="field"><label>Когда</label><input data-k="k1" type="text"></div><div class="field"><label>Фраза-ловушка дословно</label><textarea data-k="k2" data-f="what"></textarea></div><div class="field half"><label>Верю ей, %</label><input data-k="k3" type="text" class="tiny" inputmode="numeric" data-f="b"></div></div><div><h4>После разбора</h4><div class="field"><label>Что говорит выписка или счёт</label><textarea data-k="k4"></textarea></div><div class="field"><label>Мой ответ</label><textarea data-k="k5"></textarea></div><div class="field half"><label>Верю ей теперь, %</label><input data-k="k6" type="text" class="tiny" inputmode="numeric" data-f="a"></div></div></div></div></template><script data-own>
+const V = 1; /* версия разметки в черновиках */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const num = v => parseFloat(String(v == null ? '' : v).replace(',', '.').replace(/[^0-9.\-]/g, ''));
+const $$ = (q, r) => [...(r || document).querySelectorAll(q)];
+const one = (q, r) => (r || document).querySelector(q);
+const wrapEl = () => one('.wrap');
+const txt = x => x.textContent.replace(/\s+/g, ' ').trim();
+const rnd = () => Math.random().toString(36).slice(2, 8);
+const html = s => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstElementChild; };
+const isDoctor = () => document.body.dataset.mode === 'doctor';
+let editing = false;
+
+/* тетрадь открыта файлом или внутри другой страницы (по ссылке Claude печать и обычное скачивание закрыты) */
+const WEB = !!(window.claude && window.claude.use) || window.self !== window.top;
+let DL = null;
+if (WEB) {
+  document.documentElement.classList.add('web');
+  if (window.claude && window.claude.use) {
+    Promise.resolve(window.claude.use('downloads')).then(d => { if (d) { DL = d; document.documentElement.classList.add('dl'); } }).catch(() => {});
+  }
+}
+let noteTimer = null;
+function note(text) {
+  const n = one('#note');
+  clearTimeout(noteTimer); n.textContent = text; n.hidden = !text;
+  noteTimer = setTimeout(() => { n.hidden = true; }, 4500);
+}
+
+/* ---------- строки, листы, свои варианты ---------- */
+function clearIn(el) {
+  $$('input', el).forEach(i => {
+    if (i.type === 'checkbox') { i.checked = false; i.removeAttribute('checked'); }
+    else { i.value = ''; i.removeAttribute('value'); }
+  });
+  $$('textarea', el).forEach(t => { t.value = ''; t.textContent = ''; t.style.height = ''; });
+}
+const filled = r => $$('input,textarea', r).some(x => x.type === 'checkbox' ? x.checked : x.value.trim() !== '');
+const phone = () => window.matchMedia('(max-width:640px)').matches;
+/* на телефоне видны заполненные строки и одна пустая под ними, на компьютере и в печати все */
+function collapse() {
+  $$('tbody[data-grow]').forEach(tb => {
+    const rs = [...tb.children]; let last = -1;
+    rs.forEach((r, i) => { if (filled(r)) last = i; });
+    const show = Math.max(0, last + 1, Number(tb.dataset.show || 0));
+    rs.forEach((r, i) => r.classList.toggle('extra', i > show));
+  });
+}
+function addRow(btn) {
+  if (editing) pushUndo();
+  const tb = one('tbody', btn.closest('.tblock'));
+  if (phone() && !editing) {
+    const hid = [...tb.children].findIndex(r => r.classList.contains('extra'));
+    if (hid > 0) { tb.dataset.show = String(hid); collapse(); return; }
+    tb.dataset.show = String(tb.children.length);
+  }
+  const r = clean(tb.lastElementChild.cloneNode(true));
+  clearIn(r); tb.appendChild(r); refresh(); if (editing) redecorate(); autosave();
+}
+function addCard(btn) {
+  if (editing) pushUndo();
+  const box = btn.previousElementSibling, last = box.lastElementChild;
+  const c = last ? clean(last.cloneNode(true)) : one('#t-sheet').content.firstElementChild.cloneNode(true);
+  clearIn(c); box.appendChild(c); refresh(); if (editing) redecorate(); autosave();
+}
+const OWNX = '<button type="button" class="x no-print" onclick="dropOwn(this)" aria-label="Убрать">✕</button>';
+/* свой пункт: у клиента это его ответ, у врача часть тетради, она попадает в бланк */
+function addOwn(btn) {
+  const box = btn.previousElementSibling;
+  if (editing) { newItemIn(box); return; }
+  const l = html('<label class="own"' + (isDoctor() ? ' data-keep' : '') + '><input type="checkbox"' + (isDoctor() ? '' : ' checked') + '><input type="text" placeholder="впишите своё">' + OWNX + '</label>');
+  box.insertBefore(l, one('.blank', box)); one('input[type=text]', l).focus(); autosave();
+}
+function addOwnRow(btn) {
+  const tb = one('tbody', btn.closest('.tblock'));
+  if (editing) { newRowIn(tb); return; }
+  if (!tb.lastElementChild) return;
+  const r = tb.lastElementChild.cloneNode(true);
+  clearIn(r); r.classList.remove('own', 'extra'); r.removeAttribute('data-keep');
+  const next = nextName(r);
+  if (next) { one('td.head', r).textContent = next; tb.appendChild(r); refresh(); one('input,textarea', r).focus(); autosave(); return; }
+  r.classList.add('own'); if (isDoctor()) r.dataset.keep = '';
+  $$('td.head,td.say', r).forEach((td, i) => { td.innerHTML = '<input type="text" class="ot" placeholder="впишите своё">' + (i ? '' : OWNX); });
+  tb.appendChild(r); refresh(); one('.ot', r).focus(); autosave();
+}
+/* «Неделя 8» продолжается как «Неделя 9» */
+function nextName(r) {
+  const h = one('td.head', r); if (!h || one('input', h)) return '';
+  const m = /^(\D*?)(\d+)$/.exec(txt(h)); return m ? m[1] + (Number(m[2]) + 1) : '';
+}
+function dropOwn(btn) { btn.closest('.own').remove(); refresh(); autosave(); }
+
+/* ---------- карта, повторы ответов ---------- */
+const LET = { a: 'А', b: 'Б', c: 'В', d: 'Г', e: 'Д' };
+const picks = () => $$('[data-pick]').filter(i => i.checked).map(i => i.dataset.pick);
+function applyTracks() {
+  const on = picks(), w = wrapEl();
+  if (on.length) w.setAttribute('data-tracks', on.join(' ')); else w.removeAttribute('data-tracks');
+}
+function applyDone() {
+  $$('.tile').forEach(t => { const c = one('[data-done="' + t.dataset.tile + '"]'); t.classList.toggle('ok', !!(c && c.checked)); });
+}
+function mirror() {
+  $$('[data-mirror]').forEach(m => {
+    const src = one('[data-src="' + m.dataset.mirror + '"]');
+    const v = src ? src.value.trim() : '', p = 'tel' in m.dataset ? /\+?\d[\d\s()\-]{5,}\d/.exec(v) : null;
+    m.textContent = v;
+    if (p) { /* номер на карточке можно нажать */
+      const a = document.createElement('a'); a.href = 'tel:' + p[0].replace(/[^\d+]/g, ''); a.textContent = p[0];
+      m.textContent = ''; m.append(v.slice(0, p.index), a, v.slice(p.index + p[0].length));
+    }
+  });
+}
+const titleOf = s => { const b = one('.badge', s), h = one('h2', s); return [b, h].filter(Boolean).map(txt).filter(Boolean).join('. '); };
+/* карта, список разделов и имена дорожек собираются из самих разделов: их можно переименовать, скопировать, удалить */
+function nav() {
+  const secs = $$('.wrap > section');
+  $$('.tiles[data-stage]').forEach(box => {
+    $$('.tile:not([data-fix])', box).forEach(t => t.remove());
+    const fix = one('[data-fix]', box);
+    secs.filter(s => s.dataset.stage === box.dataset.stage).forEach(s => {
+      const a = document.createElement('a'), b = document.createElement('b'), t = document.createElement('span');
+      a.className = 'tile'; a.href = '#' + s.id; a.dataset.tile = s.dataset.short; b.textContent = s.dataset.short; t.textContent = txt(one('h2', s));
+      a.append(b, t); box.insertBefore(a, fix);
+    });
+  });
+  Object.keys(LET).forEach(k => {
+    const s = one('.wrap > section[data-track="' + k + '"]'), p = one('[data-pick="' + k + '"]');
+    if (!p) return;
+    p.closest('label').hidden = !s;
+    if (!s) { p.checked = false; return; }
+    const name = txt(one('h2', s)) || 'Без названия';
+    p.nextElementSibling.textContent = LET[k] + '. ' + name;
+    $$('.thint[data-track="' + k + '"] .tn').forEach(b => { b.textContent = name + '.'; });
+  });
+  $$('.links a').forEach(a => { a.hidden = !one(a.getAttribute('href')); });
+  const j = one('#jump'), on = picks();
+  if (j) {
+    j.textContent = ''; j.append(new Option('Перейти к…', ''));
+    secs.forEach(s => { if (s.id !== 'intro' && !(on.length && s.dataset.track && !on.includes(s.dataset.track))) j.append(new Option(titleOf(s), s.id)); });
+    j.append(new Option(isDoctor() ? 'Закрыть режим врача' : 'Режим врача', '@doc'));
+  }
+  const po = one('.print-only'), f = one('footer'); if (po && f) po.innerHTML = clean(f.cloneNode(true)).innerHTML;
+}
+function jump(s) {
+  const v = s.value; s.value = '';
+  if (v === '@doc') { setDoctor(!isDoctor()); return; }
+  const t = v && document.getElementById(v);
+  if (t) t.scrollIntoView();
+}
+
+
+/* ---------- сводки ---------- */
+const cellOf = e => f => { const x = one('[data-f="' + f + '"]', e); return x ? x.value.trim() : ''; };
+const waves = () => $$('.wrap tr.exp').map(e => { const g = cellOf(e); return { what: g('what'), when: g('when'), who: g('who'), m: num(g('m')), b: num(g('b')), a: num(g('a')) }; }).filter(e => !isNaN(e.b));
+const verdicts = () => $$('.wrap .sheet.exp').map(e => { const g = cellOf(e); return { what: g('what'), b: num(g('b')), a: num(g('a')) }; }).filter(e => !isNaN(e.b) && !isNaN(e.a));
+const mean = (es, k) => es.reduce((x, e) => x + e[k], 0) / es.length;
+const show1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const money = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
+const sumOf = (q, r) => $$(q, r).map(i => num(i.value)).filter(v => !isNaN(v));
+const total = a => a.reduce((x, v) => x + v, 0);
+function bar(e, max, words) {
+  const X = v => 8 + Math.max(0, Math.min(max, v)) / max * 184;
+  let s = '<svg viewBox="0 0 200 22" role="img" aria-label="' + words[0] + ' ' + show1(e.b) + (isNaN(e.a) ? '' : ', ' + words[1] + ' ' + show1(e.a)) + '">';
+  s += '<line x1="8" x2="192" y1="11" y2="11" stroke="#dfe5e8" stroke-width="2"/>';
+  if (!isNaN(e.a)) s += '<line x1="' + X(e.b) + '" x2="' + X(e.a) + '" y1="11" y2="11" stroke="#23695a" stroke-width="3"/>';
+  s += '<circle cx="' + X(e.b) + '" cy="11" r="5.5" fill="#fff" stroke="#5b6a72" stroke-width="2.5"/>';
+  if (!isNaN(e.a)) s += '<circle cx="' + X(e.a) + '" cy="11" r="6" fill="#23695a" stroke="#fff" stroke-width="1.5"/>';
+  return s + '</svg>';
+}
+const dot = (fill, line) => '<svg viewBox="0 0 14 14" style="width:14px;min-width:14px;height:14px"><circle cx="7" cy="7" r="' + (line ? 5 : 6) + '" fill="' + fill + '"' + (line ? ' stroke="' + line + '" stroke-width="2.5"' : '') + '/></svg>';
+const legend = w => '<div class="legend"><span>' + dot('#fff', '#5b6a72') + w[0] + '</span><span>' + dot('#23695a') + w[1] + '</span></div>';
+const big = t => '<p class="big">' + t + '</p>', hint = t => '<p class="hint">' + t + '</p>';
+const W = {"sheet": "Фраза-ловушка", "vEmpty": "Здесь появится сводка, когда в листах будут обе цифры: верю и верю теперь.", "vCount": "Разобрано ловушек:", "vWas": "Верили им", "vHead": "Фраза-ловушка", "wEmpty": "Здесь появится сводка, когда в <a href=\"#log\">дневнике</a> будет хотя бы одна строка с цифрой.", "wCount": "Записей в дневнике:", "wLater": "через 20 минут", "wDown": "Стало слабее само:", "wLong": "Тяга держалась дольше двадцати минут? Расскажите об этом на встрече.", "wHead": "Что было перед этим"};
+const SUMS = {
+  verdicts(box, short) {
+    const vs = verdicts();
+    if (!vs.length) return hint(W.vEmpty);
+    let h = big(W.vCount + ' <b>' + vs.length + '</b>. ' + W.vWas + ' в среднем на <b>' + Math.round(mean(vs, 'b')) + '%</b>, теперь на <b>' + Math.round(mean(vs, 'a')) + '%</b>.');
+    if (!short) h += legend(['верил(а)', 'верю теперь']) + '<table class="stack"><thead><tr><th>' + W.vHead + '</th><th style="width:40%">От 0 до 100%</th></tr></thead><tbody>' +
+      vs.map(e => '<tr><td>' + esc(e.what || 'без названия') + '</td><td>' + bar(e, 100, ['верил', 'верю теперь']) + '<span class="nums">' + Math.round(e.b) + ' → ' + Math.round(e.a) + '%</span>' + (e.a > e.b ? ' <span class="flag">обсудить на встрече</span>' : '') + '</td></tr>').join('') + '</tbody></table>';
+    return h;
+  },
+  waves(box, short) {
+    const ws = waves();
+    if (!ws.length) return hint(W.wEmpty);
+    const on = ws.filter(e => e.b > 0), two = on.filter(e => !isNaN(e.a)), down = two.filter(e => e.a < e.b).length;
+    let h = big(W.wCount + ' <b>' + ws.length + '</b>' + (on.length ? '. На пике в среднем <b>' + show1(mean(on, 'b')) + '</b>' : '') + (two.length ? ', ' + W.wLater + ' <b>' + show1(mean(two, 'a')) + '</b>. ' + W.wDown + ' <b>' + down + '</b> из ' + two.length : '') + '.');
+    const lost = ws.filter(e => e.m > 0);
+    h += big('Обошлось без ставки: <b>' + (ws.length - lost.length) + '</b> из ' + ws.length + (lost.length ? '. Поставлено за это время: <b>' + money(total(lost.map(e => e.m))) + '</b>' : '') + '.');
+    if (two.length && down < two.length) h += hint(W.wLong);
+    if (!short) h += legend(['пик', W.wLater]) + '<table class="stack"><thead><tr><th style="width:20%">Когда</th><th>' + W.wHead + '</th><th style="width:36%">От 0 до 10</th></tr></thead><tbody>' +
+      ws.map(e => '<tr><td>' + esc(e.when || 'без даты') + '</td><td>' + esc(e.what) + '</td><td>' + bar(e, 10, ['пик', W.wLater]) + '<span class="nums">' + show1(e.b) + (isNaN(e.a) ? '' : ' → ' + show1(e.a)) + '</span></td></tr>').join('') + '</tbody></table>';
+    return h;
+  },
+  debts() {
+    const s = sumOf('#debts-body [data-f=sum]'), m = sumOf('#debts-body [data-f=pay]');
+    if (!s.length) return hint('Здесь появится вся сумма.');
+    return big('Всего: <b>' + money(total(s)) + '</b>' + (m.length ? '. Платежи в месяц: <b>' + money(total(m)) + '</b>' : '') + '.');
+  },
+  paid() {
+    const s = sumOf('#pays-body [data-f=paid]');
+    return s.length ? big('Заплачено: <b>' + money(total(s)) + '</b>.') : hint('Здесь появится, сколько уже заплачено.');
+  },
+  days() {
+    const d = sumOf('#scales-body [data-f=days]').map(v => Math.max(0, Math.min(7, v))), l = sumOf('#scales-body [data-f=lost]');
+    if (!d.length) return hint('Здесь появится счёт дней без ставок.');
+    return big('Дней без ставок: <b>' + total(d) + '</b> из ' + d.length * 7 + (l.length ? '. Проиграно за эти недели: <b>' + money(total(l)) + '</b>' : '') + '.');
+  },
+  diff() {
+    const g = num((one('[data-src=guess]') || {}).value), r = num((one('[data-src=real]') || {}).value);
+    if (isNaN(g) || isNaN(r)) return hint('Когда будут обе суммы, здесь появится разница.');
+    const d = r - g;
+    if (Math.abs(d) < 1) return big('Ощущение и выписка сошлись.');
+    return big(d > 0 ? 'Память спрятала <b>' + money(d) + '</b>.' : 'По выписке на <b>' + money(-d) + '</b> меньше. Проверьте вторую карту, наличные и займы.');
+  },
+  calc() {
+    const v = (k, d) => { const x = num((one('[data-src=' + k + ']') || {}).value); return isNaN(x) || x < 0 ? d : x; };
+    const b = v('bet', 100), n = v('spins', 200), r = Math.min(100, v('rtp', 95)), turn = b * n, cost = turn * (100 - r) / 100;
+    return big('Через игру пройдёт <b>' + money(turn) + '</b>, из них в среднем уйдёт <b>' + money(cost) + '</b>.') + hint('Это среднее. В один вечер бывает и плюс, но чем дольше играть, тем ближе итог к этому минусу.');
+  },
+  coin(box) { return box.innerHTML; },
+};
+function summary() {
+  $$('.summary').forEach(box => { const f = SUMS[box.dataset.sum]; if (f) box.innerHTML = f(box, box.classList.contains('short')); });
+}
+/* строка со следующим номером; на телефоне сначала открываются спрятанные */
+function addNext(btn) {
+  const tb = one('tbody', btn.closest('.tblock'));
+  if (phone() && !editing) {
+    const hid = [...tb.children].findIndex(r => r.classList.contains('extra'));
+    if (hid > 0) { tb.dataset.show = String(hid); collapse(); return; }
+    tb.dataset.show = String(tb.children.length);
+  }
+  addOwnRow(btn);
+}
+
+/* ---------- график шкал ---------- */
+const COL = ['#b3382c', '#c2801c', '#23695a'];
+const abbr = t => { let m; if ((m = /^Встреча\s+([\d.]+)/.exec(t))) return m[1]; if ((m = /^Через\s+(\d+)\s+нед/.exec(t))) return '+' + m[1] + ' н'; if (/^Через\s+месяц/.test(t)) return '+1'; if ((m = /^Через\s+(\d+)\s+мес/.exec(t))) return '+' + m[1]; if (/^Через\s+полгода/.test(t)) return '+6'; if (/^Через\s+год/.test(t)) return '+12'; return t.length > 7 ? t.slice(0, 6) + '…' : t; };
+function drawScales() {
+  const el = one('#scale-chart'), body = one('#scales-body'); if (!el || !body) return;
+  const rows = [...body.rows], heads = [...body.closest('table').rows[0].cells].slice(1, 4).map(th => txt(th).replace(/,?\s*0.10\s*$/, ''));
+  const names = rows.map(r => { const h = r.cells[0], i = one('input', h); return abbr(i ? i.value.trim() : txt(h)); });
+  const data = heads.map((s, k) => rows.map((tr, i) => { const x = $$('input[data-s]', tr)[k]; const v = x ? num(x.value) : NaN; return [i, v]; }).filter(p => !isNaN(p[1])));
+  if (!data.some(d => d.length >= 2)) { el.innerHTML = '<p class="hint">График появится, когда будут заполнены хотя бы две строки.</p>'; return; }
+  const W = Math.max(300, Math.min(640, el.clientWidth || 640)), H = 250, l = 34, r = 16, t = 12, b = 30, n = Math.max(1, names.length - 1);
+  const skip = Math.ceil(26 / ((W - l - r - 34) / n)); /* на узком экране подписываем через одну */
+  const X2 = i => l + 14 + i / n * (W - l - r - 34), Y = v => t + (10 - Math.max(0, Math.min(10, v))) / 10 * (H - t - b);
+  let g = '';
+  [0, 5, 10].forEach(v => { g += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e3e9e7"/><text x="' + (l - 8) + '" y="' + (Y(v) + 5) + '" text-anchor="end">' + v + '</text>'; });
+  names.forEach((s, i) => { if (i % skip) return; g += '<text x="' + X2(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(s) + '</text>'; });
+  data.forEach((d, k) => {
+    if (d.length > 1) g += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="2.5" stroke-linejoin="round" points="' + d.map(p => X2(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ') + '"/>';
+    d.forEach(p => { g += '<circle cx="' + X2(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="5" fill="' + COL[k] + '" stroke="#fff" stroke-width="2"/>'; });
+  });
+  el.innerHTML = '<div class="legend">' + heads.map((s, k) => '<span><svg viewBox="0 0 14 14" style="width:14px;height:14px;margin:0"><circle cx="7" cy="7" r="6" fill="' + COL[k] + '"/></svg>' + esc(s) + '</span>').join('') + '</div><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(heads.join(', ')) + ' по ходу курса">' + g + '</svg>';
+}
+
+function refresh() {
+  const h1 = one('.wrap h1'); if (h1 && txt(h1)) document.title = txt(h1);
+  $$('.wrap .sheet .ctitle').forEach((t, i) => { t.textContent = 'Лист ' + (i + 1); });
+  $$('tbody[data-num]').forEach(tb => [...tb.children].forEach((tr, i) => { const td = one('td.n', tr); if (td) td.textContent = i + 1; }));
+  applyTracks(); nav(); applyDone(); mirror(); summary(); drawScales(); collapse();
+  $$('textarea').forEach(fit);
+}
+function fit(t) { if (!t.offsetParent) return; if (!t.value) { t.style.height = ''; return; } t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+
+/* ---------- печать ---------- */
+/* поля меняем на обычный текст, чтобы длинные ответы не обрезались */
+function plainOn() {
+  plainOff();
+  $$('.wrap textarea, .wrap input[type=text]:not(.tiny)').forEach(t => {
+    if (!t.value.trim()) return;
+    const d = document.createElement('div'); d.className = 'pv'; d.textContent = t.value;
+    t.after(d); t.classList.add('pvh');
+  });
+}
+function plainOff() { $$('.pv').forEach(d => d.remove()); $$('.pvh').forEach(t => t.classList.remove('pvh')); }
+function printOne(btn) {
+  const s = btn.closest('section');
+  document.body.classList.add('one'); s.classList.add('only');
+  const back = () => { document.body.classList.remove('one'); s.classList.remove('only'); window.removeEventListener('afterprint', back); document.removeEventListener('pointerdown', back, true); };
+  window.addEventListener('afterprint', back);
+  setTimeout(() => document.addEventListener('pointerdown', back, true), 800);
+  window.print();
+}
+
+/* ---------- сохранение ---------- */
+function freeze() {
+  plainOff();
+  $$('.wrap input').forEach(i => {
+    if (i.type === 'checkbox') { if (i.checked) i.setAttribute('checked', ''); else i.removeAttribute('checked'); }
+    else i.setAttribute('value', i.value);
+  });
+  $$('.wrap textarea').forEach(t => { t.textContent = t.value; });
+}
+/* убирает из копии следы правки */
+function clean(root) {
+  $$('.ui', root).forEach(x => x.remove());
+  $$('[data-was]', root).forEach(calm);
+  const all = [root, ...$$('[contenteditable],.sel,label[for="-"]', root)];
+  all.forEach(x => {
+    x.removeAttribute('contenteditable');
+    if (x.getAttribute('for') === '-') x.removeAttribute('for');
+    if (x.classList.contains('sel')) { x.classList.remove('sel'); if (!x.className) x.removeAttribute('class'); }
+  });
+  return root;
+}
+const wrapHtml = () => { freeze(); return clean(wrapEl().cloneNode(true)).innerHTML; };
+let DOCID = document.body.dataset.docid || 'new';
+const key = () => 'igra-wb-' + DOCID;
+const homeKey = key();
+function baseName() {
+  const h = one('.wrap h1');
+  return (h ? txt(h) : '').replace(/\s*:\s*/g, ' - ').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/^[ .]+|[ .]+$/g, '') || 'Рабочая тетрадь';
+}
+function fileName(tail) {
+  const c = String(tail || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/^[ .]+|[ .]+$/g, '');
+  return baseName() + (c ? ' - ' + c : '') + '.html';
+}
+/* черновик лежит под именем открытого файла и под именем сохранённого: если файл не скачался, записи не пропадут */
+function store() {
+  const v = JSON.stringify({ v: V, t: Date.now(), html: wrapHtml() });
+  new Set([homeKey, key()]).forEach(k => { try { localStorage.setItem(k, v); } catch (e) {} });
+}
+let timer = null;
+function autosave() { clearTimeout(timer); timer = setTimeout(() => { timer = null; store(); }, 1200); }
+/* свернули браузер или закрыли вкладку раньше, чем сработал таймер: сохраняем сразу */
+const flush = () => { if (timer) { clearTimeout(timer); timer = null; store(); } };
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+window.addEventListener('pagehide', flush);
+
+function pageCopy(mode) {
+  freeze();
+  const c = document.documentElement.cloneNode(true), b = one('body', c);
+  [...c.attributes].forEach(x => { if (x.name !== 'lang') c.removeAttribute(x.name); });
+  $$('head > *, body > *', c).forEach(x => { if (!x.matches('[data-own],title,meta[charset],meta[name=viewport]')) x.remove(); });
+  clean(b); b.removeAttribute('class'); b.dataset.mode = mode;
+  $$('[inert]', b).forEach(x => x.removeAttribute('inert'));
+  ['#note', '#ubar', '#menu'].forEach(q => { const x = one(q, b); x.innerHTML = ''; x.hidden = true; });
+  one('#restore', b).hidden = true; one('#mine', b).hidden = true;
+  return c;
+}
+const asFile = c => '<!DOCTYPE html>\n' + c.outerHTML;
+function give(name, data) {
+  if (WEB) {
+    if (!DL) { note('Здесь файл не сохранить. Откройте тетрадь в браузере'); return; }
+    DL.save({ filename: name, data: data }).then(() => note('Файл сохранён'), e => {
+      if (e && e.code === 'declined') return;
+      note(e && e.code === 'host_unavailable' ? 'Приложение не умеет сохранять файлы. Откройте тетрадь в браузере' : 'Сохранить не получилось. Попробуйте ещё раз');
+    });
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type: 'text/html' })); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  note('Файл ищите в загрузках');
+}
+/* файл с ответами всегда открывается как у клиента и получает своё имя черновика, чтобы записи разных клиентов не смешались */
+function saveFilled() {
+  if (DOCID[0] !== 'd') { DOCID = 'd' + Date.now().toString(36) + rnd(); document.body.dataset.docid = DOCID; }
+  store();
+  document.body.dataset.saved = String(Date.now() + 1);
+  give(fileName((one('#pname') || {}).value), asFile(pageCopy('client')));
+}
+/* чистый файл: правки и дорожка остаются, ответы стираются */
+function wipe(root, keepOwn) {
+  $$('.own', root).forEach(x => {
+    if (!keepOwn || !('keep' in x.dataset)) { x.remove(); return; }
+    const own = $$(x.matches('tr') ? '.ot' : 'input[type=text]', x);
+    if (!own.some(i => (i.getAttribute('value') || '').trim())) { x.remove(); return; }
+    if (x.matches('tr')) {
+      own.forEach(i => { const td = i.closest('td'), v = i.getAttribute('value') || ''; td.textContent = v; });
+      x.classList.remove('own'); x.removeAttribute('data-keep'); if (!x.className) x.removeAttribute('class');
+    } else x.replaceWith(html('<label><input type="checkbox"><span>' + esc(own[0].getAttribute('value')) + '</span></label>'));
+  });
+  $$('input', root).forEach(i => { if (!i.matches('[data-pick],[data-keep]')) { i.removeAttribute('checked'); i.removeAttribute('value'); } });
+  $$('textarea', root).forEach(t => { if (!t.matches('[data-keep]')) t.textContent = ''; t.removeAttribute('style'); });
+  $$('.summary,.chart', root).forEach(x => { x.innerHTML = ''; });
+  $$('[data-mirror]', root).forEach(x => { x.textContent = ''; });
+  $$('.tile.ok', root).forEach(x => x.classList.remove('ok'));
+  $$('tbody[data-show]', root).forEach(x => x.removeAttribute('data-show'));
+  return root;
+}
+function blankOf(mode, keepOwn) {
+  const c = pageCopy(mode), b = one('body', c);
+  wipe(one('.wrap', b), keepOwn);
+  b.dataset.docid = (mode === 'client' ? 'c' : 'm') + Date.now().toString(36) + rnd();
+  b.removeAttribute('data-saved');
+  return asFile(c);
+}
+
+/* пункты, вписанные в режиме врача, могут быть и заготовкой, и ответом клиента: перед чистым файлом показываем их и спрашиваем */
+function askOwn(run) {
+  const a = $$('.wrap .own[data-keep]').map(x => $$('input[type=text]', x).map(i => i.value.trim()).filter(Boolean).join(': ')).filter(Boolean);
+  if (!a.length) { run(true); return; }
+  openMenu('Вписанные пункты: ' + a.length, [
+    { t: 'Оставить в тетради', d: a.slice(0, 6).join('; ') + (a.length > 6 ? ' и ещё ' + (a.length - 6) : ''), run: () => run(true) },
+    { t: 'Убрать', d: 'Если это ответы клиента', run: () => run(false) }
+  ]);
+}
+
+/* ---------- прошлые записи ---------- */
+const ORIG = wrapHtml();
+/* пока человек не решил, вернуть прошлые записи или стереть, остальное закрыто: иначе новый текст затрёт старый */
+function lock(on) {
+  one('#restore').hidden = !on;
+  [wrapEl(), one('.toolbar'), one('#docbar')].forEach(x => { if (x) x.toggleAttribute('inert', on); });
+}
+const when = t => new Date(t).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+function draft() { try { return JSON.parse(localStorage.getItem(key()) || 'null'); } catch (e) { return null; } }
+function checkDraft() {
+  const d = draft();
+  if (!d || !(d.t > Number(document.body.dataset.saved || 0))) return;
+  if (!isDoctor()) { putBack(d); refresh(); one('#mine-time').textContent = when(d.t); one('#mine').hidden = false; return; }
+  one('#restore-time').textContent = when(d.t);
+  lock(true);
+}
+function putBack(d) {
+  wrapEl().innerHTML = d.html; keepSheet();
+}
+function restoreDraft() { const d = draft(); if (d) putBack(d); lock(false); refresh(); }
+function dropDraft(btn) {
+  if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'Точно стереть?'; return; }
+  try { localStorage.removeItem(key()); } catch (e) {}
+  delete btn.dataset.sure; btn.textContent = 'Стереть'; lock(false);
+}
+/* кнопка «Стереть» возвращается в обычный вид; в сохранённую копию её взведённое состояние не попадает */
+function calm(x) { if (x.dataset.was) { x.textContent = x.dataset.was; x.removeAttribute('data-was'); } x.removeAttribute('data-sure'); }
+/* стереть всё с этого устройства: второе нажатие подтверждает */
+function eraseAll(btn) {
+  if (!btn.dataset.sure) {
+    btn.dataset.was = btn.textContent; btn.dataset.sure = '1'; btn.textContent = 'Точно стереть? Нажмите ещё раз';
+    setTimeout(() => { if (btn.isConnected) calm(btn); }, 6000);
+    return;
+  }
+  clearTimeout(timer); timer = null;
+  new Set([homeKey, key()]).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  wrapEl().innerHTML = ORIG; keepSheet(); one('#mine').hidden = true; calm(btn);
+  refresh(); window.scrollTo(0, 0);
+  note(document.body.dataset.saved ? 'Записи в браузере стёрты. Этот файл с ответами удалите отдельно' : 'Записи стёрты. Сохранённые файлы удалите отдельно');
+}
+/* заполненный план открывается сразу на карточке: на пике читать длинное трудно */
+function goPlan() {
+  const full = ['mn1', 'do1', 'p1'].filter(k => { const x = one('[data-src="' + k + '"]'); return x && x.value.trim(); }).length > 1;
+  const p = (full && one('#card')) || one('#plan'); if (p) p.scrollIntoView({ behavior: 'instant', block: full ? 'center' : 'start' });
+}
+/* ---------- ответы раздела обычным текстом: вставить в сообщение врачу ---------- */
+function answers(s) {
+  const val = x => x.type === 'checkbox' ? (x.checked ? 'да' : '') : x.value.trim();
+  const out = []; let h3 = '', h4 = '';
+  const put = t => { if (h3) { out.push('', h3); h3 = ''; } if (h4) { out.push(h4 + ':'); h4 = ''; } out.push(t); };
+  $$('h3,h4,tbody tr,.field,.step,.thint,.checks label,.summary .big', s).forEach(el => {
+    if (el.matches('.blank')) return;
+    if (el.matches('h3')) { h3 = txt(el); h4 = ''; return; }
+    if (el.matches('h4')) { h4 = txt(el); return; }
+    if (el.matches('.big')) { put(txt(el)); return; }
+    if (el.matches('tr')) {
+      const hd = one('td.head', el), hi = hd && one('input', hd), ht = hi ? hi.value.trim() : hd ? txt(hd) : '';
+      const cells = $$('td', el).filter(td => td !== hd).map(td => {
+        const f = one('input,textarea', td), m = one('[data-mirror]', td);
+        const v = f ? val(f) : m ? txt(m) : '';
+        const l = (td.dataset.l || '').replace(/\u2060/g, '');
+        return v ? (l ? l + (l.endsWith('…') ? ' ' : ': ') : '') + v : '';
+      }).filter(Boolean);
+      if (cells.length || (hi && ht)) put('• ' + [ht, cells.join('; ')].filter(Boolean).join('. '));
+      return;
+    }
+    if (el.matches('.checks label')) {
+      const c = one('input[type=checkbox]', el), own = one('input[type=text]', el), t = own ? own.value.trim() : txt(el);
+      if (t && c && c.checked) put('✓ ' + t); return;
+    }
+    if (el.matches('.thint')) { const f = one('textarea', el); if (f && val(f)) put(txt(one('.tn', el) || el) + ' ' + val(f)); return; }
+    const f = one(':scope > textarea, :scope > input', el), l = one(':scope > label', el);
+    if (f && val(f)) put((l ? txt(l) + ': ' : '') + val(f));
+  });
+  if (!out.length) return '';
+  const name = (one('#pname') || {}).value || '', dt = one('.smeta input[type=text]', s);
+  return [name.trim(), titleOf(s) + (dt && dt.value.trim() ? ', ' + dt.value.trim() : '')].filter(Boolean).join('\n') + '\n' + out.join('\n');
+}
+async function copyOne(btn) {
+  const t = answers(btn.closest('section'));
+  if (!t) { note('Здесь пока нет ответов'); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(x); x.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    x.remove();
+  }
+  note(ok ? 'Ответы скопированы, вставьте их в сообщение' : 'Скопировать не получилось');
+}
+
+/* ================= режим врача ================= */
+const PLAIN = (() => { const d = document.createElement('div'); try { d.contentEditable = 'plaintext-only'; } catch (e) { return 'true'; } return d.contentEditable === 'plaintext-only' ? 'plaintext-only' : 'true'; })();
+const undo = [];
+let sel = null, typed = false;
+/* тексты, которые можно менять прямо на странице */
+const TEXT = 'h1,h2,h3,h4,p,li,th,td,.badge,.field>label,.step>label,.checks>label>span,.smeta>label>span';
+const SKIP = '.summary,.chart,.map,.links,.ui,.own,.blank,.print-only,.ctitle,.n,svg';
+const ITEM = 'li,.checks>label,tbody>tr';
+const UNIT = ITEM + ',th,.step,.field';
+const HOLD = 'section,.home,.memo,.box,.card,.thint,.pair,.ba>div,.grid2,.grid3,.cards,.sblock';
+const FIX = '.badge,h2,.smeta,.secbar,.ctitle,.lead';
+
+function setDoctor(on) {
+  if (!on && editing) toggleEdit();
+  document.body.dataset.mode = on ? 'doctor' : 'client';
+  nav(); note(on ? 'Включён режим врача' : 'Так тетрадь видит клиент');
+}
+function toggleEdit() {
+  if (editing && document.activeElement) document.activeElement.blur();
+  editing = !editing;
+  document.body.classList.toggle('editing', editing);
+  one('#b-edit').textContent = editing ? 'Готово' : 'Редактировать';
+  pick(null);
+  if (editing) { redecorate(); note('Нажмите на любой текст, чтобы его изменить'); }
+  else { clean(wrapEl()); refresh(); store(); }
+}
+function pushUndo() { undo.push(wrapHtml()); if (undo.length > 40) undo.shift(); one('#b-undo').disabled = false; }
+function keepSheet() { const s = one('.wrap .card.sheet'); if (s) { const c = clean(s.cloneNode(true)); clearIn(c); one('#t-sheet').innerHTML = c.outerHTML; } }
+function undoLast() {
+  if (!undo.length) return;
+  const y = window.scrollY; pick(null);
+  wrapEl().innerHTML = undo.pop(); one('#b-undo').disabled = !undo.length; keepSheet();
+  refresh(); if (editing) redecorate(); window.scrollTo(0, y); autosave();
+}
+
+function canEdit(x) {
+  return !x.closest(SKIP) && !(x.matches('span') && x.closest('#intro')) && !one('input,textarea,select,button,p,li,table,[data-mirror]', x) && !(x.matches('td') && one('[data-l]', x));
+}
+const UI = s => { const x = html(s); x.classList.add('ui', 'no-print'); return x; };
+function decorate() {
+  const w = wrapEl();
+  $$(TEXT, w).forEach(x => { if (canEdit(x)) x.setAttribute('contenteditable', PLAIN); });
+  $$('label', w).forEach(l => l.setAttribute('for', '-')); /* нажатие на подпись не ставит галочку */
+  $$('ul,ol', w).forEach(l => { if (!l.closest(SKIP)) l.after(UI('<button class="add" data-add="li">+ пункт</button>')); });
+  $$('.checks', w).forEach(l => { if (!l.closest('.cblock') && !one('[data-pick]', l)) l.after(UI('<button class="add" data-add="check">+ пункт</button>')); });
+  $$('table', w).forEach(t => { const b = t.closest('.tblock'); if (!t.closest(SKIP) && !(b && one(':scope > button', b))) t.after(UI('<button class="add" data-add="row">+ строка</button>')); });
+  $$('.wrap > section').forEach(s => {
+    if (s.id !== 'intro') s.prepend(UI('<div class="secbar"><button data-sec="up" title="Раньше">↑</button><button data-sec="down" title="Позже">↓</button><button data-sec="copy">Копия</button><button data-sec="add">+ Раздел</button><button data-sec="del" class="dng">Удалить</button></div>'));
+    const h = $$(':scope > .home', s).pop(), more = () => UI('<button class="add" data-add="block">+ Добавить блок</button>');
+    if (h) { h.before(more()); h.append(more()); } else s.append(more());
+  });
+}
+function redecorate() { $$('.ui', wrapEl()).forEach(x => x.remove()); decorate(); if (sel && !sel.isConnected) pick(null); else place(); }
+
+/* что выбрано: пункт, строка, столбец, вопрос или целый блок */
+const kids = n => [...n.children].filter(x => !x.matches('.ui,.no-print,.blank'));
+function chain(el) {
+  const out = []; if (el.closest('#intro')) return out;
+  for (let n = el; n && !n.matches('section,.wrap,header,footer'); n = n.parentElement) {
+    if (n.matches('.ui') || n.matches(FIX)) continue;
+    if (n.matches(UNIT) || (n.parentElement && n.parentElement.matches(HOLD))) out.push(n);
+  }
+  return out.filter((n, i) => { const up = out[i + 1]; return !(up && n.parentElement === up && kids(up).length === 1 && !n.matches(ITEM)); });
+}
+const nameOf = u => u.matches('li,.checks>label') ? 'Пункт' : u.matches('tr') ? 'Строка' : u.matches('th') ? 'Столбец' : u.matches('.field') ? 'Вопрос' : u.matches('.step') ? 'Шаг'
+  : u.matches('.tblock,table') ? 'Таблица' : u.matches('ul,ol,.checks,.cblock') ? 'Список' : u.matches('.card.sheet') ? 'Лист' : u.matches('.home') ? 'Домашнее' : u.matches('.thint') ? 'Подсказка'
+  : u.matches('h3,h4') ? 'Заголовок' : u.matches('p') ? 'Текст' : 'Блок';
+const wholeOf = u => u.matches('.tblock,table') ? 'Вся таблица' : u.matches('ul,ol,.checks,.cblock') ? 'Весь список' : u.matches('.card.sheet') ? 'Весь лист' : u.matches('.home') ? 'Всё домашнее' : 'Весь блок';
+function pick(u) {
+  $$('.sel').forEach(x => { x.classList.remove('sel'); if (!x.className) x.removeAttribute('class'); });
+  sel = u; const ub = one('#ubar'); ub.hidden = !u; if (!u) return;
+  u.classList.add('sel');
+  const c = chain(u), up = c[c.indexOf(u) + 1], th = u.matches('th');
+  ub.innerHTML = '<span>' + nameOf(u) + '</span><button data-act="prev" title="' + (th ? 'Левее' : 'Выше') + '">' + (th ? '←' : '↑') + '</button><button data-act="next" title="' + (th ? 'Правее' : 'Ниже') + '">' + (th ? '→' : '↓') + '</button><button data-act="copy"' + (th ? ' title="Новый столбец">+' : '>Копия') + '</button><button data-act="del" title="Удалить">✕</button>' + (up ? '<button data-act="up">' + wholeOf(up) + '</button>' : '');
+  place();
+}
+function place() {
+  const ub = one('#ubar'); if (!sel || ub.hidden) return;
+  const r = sel.getBoundingClientRect(), h = ub.offsetHeight + 8, top0 = one('.shell').getBoundingClientRect().bottom + 6;
+  let y = r.top - h; if (y < top0) y = r.bottom + 8; if (y > window.innerHeight - h) y = top0;
+  ub.style.top = (y + window.scrollY) + 'px';
+  ub.style.left = Math.max(8, Math.min(r.right, document.documentElement.clientWidth - 8) - ub.offsetWidth) + 'px';
+}
+function caret(el, all) {
+  if (!el) return; el.focus();
+  const g = document.createRange(); g.selectNodeContents(el); if (!all) g.collapse(false);
+  const s = window.getSelection(); s.removeAllRanges(); s.addRange(g);
+}
+const firstText = u => u.matches('[contenteditable]') ? u : one('[contenteditable]', u);
+
+/* новые пункты и строки */
+function newItemIn(list, after) {
+  pushUndo();
+  const it = list.matches('.checks') ? html('<label><input type="checkbox"><span></span></label>') : html('<li></li>');
+  if (after) after.after(it); else list.insertBefore(it, one(':scope > .blank', list));
+  redecorate(); caret(firstText(it)); autosave(); return it;
+}
+function newRowIn(tb, after) {
+  pushUndo();
+  const base = after || tb.lastElementChild; if (!base) return;
+  const r = clean(base.cloneNode(true)); clearIn(r); r.classList.remove('own', 'extra'); r.removeAttribute('data-keep');
+  const next = !after && nextName(r);
+  $$('td', r).forEach((td, i) => { if (one('.ot', td)) td.innerHTML = ''; if (!one('input,textarea', td) && !td.matches('.n')) td.textContent = i === 0 && next ? next : ''; });
+  base.after(r); refresh(); redecorate(); caret(firstText(r) || null); autosave();
+}
+/* одинаковые таблицы домашних экспозиций меняются вместе */
+const peers = t => { const b = t.closest('[data-kind]'); return b ? $$('[data-kind="' + b.dataset.kind + '"] table') : [t]; };
+const autoWidth = t => $$('th', t).forEach(h => h.removeAttribute('style'));
+function headText(th) {
+  const i = th.cellIndex, label = txt(th), own = th.closest('table');
+  peers(own).forEach(t => {
+    const h = t.rows[0].cells[i]; if (!h) return;
+    if (t !== own) h.textContent = label;
+    [...t.tBodies[0].rows].forEach(r => { const td = r.cells[i]; if (td && td.hasAttribute('data-l')) td.dataset.l = label.replace(/0–(10+)/g, '0–\u2060$1'); });
+  });
+}
+function colAct(th, a) {
+  const i = th.cellIndex, t0 = th.closest('table'), n = t0.rows[0].cells.length;
+  if (a === 'prev' && i === 0 || a === 'next' && i === n - 1) { note('Дальше некуда'); return null; }
+  if (a === 'del' && n === 1) { note('Последний столбец. Удалите таблицу целиком'); return null; }
+  if (a === 'del' && one('[data-f=b],[data-f=o],[data-f=a]', t0.tBodies[0].rows[0].cells[i])) note('Без этой цифры сводка не посчитается. Вернуть можно кнопкой «Отменить»');
+  peers(t0).forEach(t => {
+    autoWidth(t);
+    $$('tr', t).forEach(r => {
+      const c = r.cells[i]; if (!c) return;
+      if (a === 'del') c.remove();
+      else if (a === 'prev') r.cells[i - 1].before(c);
+      else if (a === 'next') r.cells[i + 1].after(c);
+      else c.after(r.parentElement.matches('thead') ? html('<table><tr><th>Новый столбец</th></tr></table>').rows[0].cells[0] : html('<table><tr><td data-l="Новый столбец"><textarea></textarea></td></tr></table>').rows[0].cells[0]);
+    });
+  });
+  return a === 'del' ? null : a === 'copy' ? t0.rows[0].cells[i + 1] : th;
+}
+/* все листы экспозиции одинаковые: правка одного меняет остальные, ответы остаются на местах */
+function syncSheets(from) {
+  $$('input,textarea', from).forEach(f => { if (!f.dataset.k) f.dataset.k = 'x' + rnd(); });
+  const base = clean(from.cloneNode(true)); clearIn(base);
+  $$('.card.sheet').forEach(c => {
+    if (c === from) return;
+    const v = {}; $$('[data-k]', c).forEach(f => { v[f.dataset.k] = f.type === 'checkbox' ? f.checked : f.value; });
+    const n = base.cloneNode(true);
+    $$('[data-k]', n).forEach(f => { const x = v[f.dataset.k]; if (x === undefined) return; if (f.type === 'checkbox') f.checked = x; else f.value = x; });
+    c.replaceWith(n);
+  });
+  one('#t-sheet').innerHTML = base.outerHTML;
+}
+
+function act(a) {
+  const u = sel; if (!u) return;
+  const c = chain(u);
+  if (a === 'up') { const p = c[c.indexOf(u) + 1]; if (p) pick(p); return; }
+  if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+  if (!u.isConnected) return;
+  pushUndo();
+  const sheet = u.closest('.card.sheet'), inSheet = sheet && sheet !== u;
+  let next = u;
+  if (u.matches('th')) { const w = u.closest('table'); next = colAct(u, a); if (next === null && a !== 'del') { undo.pop(); one('#b-undo').disabled = !undo.length; return; } if (!w.isConnected) next = null; }
+  else if (a === 'prev' || a === 'next') {
+    const step = x => a === 'prev' ? x.previousElementSibling : x.nextElementSibling;
+    let s = step(u); while (s && s.matches('.ui,.blank')) s = step(s);
+    if (!s || s.matches(FIX) || s.matches('p.no-print')) { undo.pop(); one('#b-undo').disabled = !undo.length; note('Дальше некуда'); return; }
+    if (a === 'prev') s.before(u); else s.after(u);
+  } else if (a === 'copy') {
+    next = clean(u.cloneNode(true)); clearIn(next); $$('[data-k]', next).forEach(f => { f.dataset.k = 'x' + rnd(); }); $$('[data-src]', next).forEach(f => f.removeAttribute('data-src')); $$('[id]', next).forEach(f => f.removeAttribute('id'));
+    if (u.matches('.card.sheet')) { const s = clean(u.cloneNode(true)); clearIn(s); next = s; }
+    u.after(next);
+  } else if (a === 'del') {
+    if (one('[data-f=b],[data-f=o],[data-f=a]', u) && inSheet) note('Без этой цифры сводка не посчитается. Вернуть можно кнопкой «Отменить»');
+    else note('Удалено. Вернуть можно кнопкой «Отменить»');
+    u.remove(); next = null;
+  }
+  if (inSheet) syncSheets(sheet);
+  pick(null); refresh(); redecorate(); if (next && next.isConnected) { pick(next); if (a === 'copy') caret(firstText(next), true); }
+  autosave();
+}
+
+/* новые блоки и разделы */
+const NEW = {
+  p: ['Текст', '<p>Новый текст</p>'],
+  h: ['Заголовок', '<h3>Новый заголовок</h3>'],
+  q: ['Вопрос с полем для ответа', '<div class="field"><label>Новый вопрос</label><textarea></textarea></div>'],
+  c: ['Список с галочками', '<div class="cblock"><div class="checks"><label><input type="checkbox"><span>Новый пункт</span></label><label class="blank"><input type="checkbox"><span></span></label></div><button class="add no-print" onclick="addOwn(this)">+ свой вариант</button></div>'],
+  l: ['Обычный список', '<ul><li>Новый пункт</li></ul>'],
+  t: ['Таблица', '<div class="tblock"><table class="stack"><thead><tr><th>Столбец 1</th><th>Столбец 2</th><th>Столбец 3</th></tr></thead><tbody data-grow="1">' + ('<tr>' + [1, 2, 3].map(i => '<td data-l="Столбец ' + i + '"><textarea></textarea></td>').join('') + '</tr>').repeat(4) + '</tbody></table><button class="small no-print" onclick="addRow(this)">+ строка</button></div>'],
+  s: ['Лист «Фраза-ловушка»', '']
+};
+function openMenu(title, items) {
+  const m = one('#menu');
+  m.innerHTML = '<div class="pn" role="dialog" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2>' + items.map((x, i) => '<button data-i="' + i + '"' + (x.dng ? ' class="dng"' : '') + '><b>' + esc(x.t) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</button>').join('') + '<button data-i="-1">Закрыть</button></div>';
+  m.hidden = false; m.items = items; one('button', m).focus();
+}
+/* подпись на схеме меняется в окошке: внутри рисунка курсора нет */
+function askText(title, hint, value, done) {
+  const m = one('#menu');
+  m.innerHTML = '<div class="pn" role="dialog" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2><input type="text" id="ask"><small>' + esc(hint) + '</small><div class="btns"><button class="primary" data-i="0">Готово</button><button data-i="-1">Отмена</button></div></div>';
+  m.hidden = false; const i = one('#ask', m); i.value = value; i.focus(); i.select();
+  m.items = [{ run: () => done(i.value.trim()) }];
+  i.addEventListener('keydown', e => { if (e.key === 'Enter') one('[data-i="0"]', m).click(); });
+}
+function addBlock(btn) {
+  openMenu('Что добавить', Object.keys(NEW).map(k => ({ t: NEW[k][0], run: () => {
+    pushUndo();
+    const x = k === 's' ? html('<div class="sblock"><div class="cards"></div><button class="no-print" onclick="addCard(this)">+ ещё лист</button></div>') : html(NEW[k][1]);
+    if (k === 's') one('.cards', x).append(one('#t-sheet').content.firstElementChild.cloneNode(true));
+    btn.before(x); refresh(); redecorate(); const f = firstText(x); if (f) { caret(f, true); pick(chain(f)[0] || null); } x.scrollIntoView({ block: 'center' }); autosave();
+  } })));
+}
+function secAct(btn) {
+  const a = btn.dataset.sec, s = btn.closest('section'), seen = x => x.offsetParent !== null;
+  if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+  pushUndo(); pick(null);
+  let go = s;
+  if (a === 'up' || a === 'down') {
+    const step = x => a === 'up' ? x.previousElementSibling : x.nextElementSibling;
+    let o = step(s); while (o && o.matches('section') && !seen(o)) o = step(o);
+    if (!o || !o.matches('section') || o.id === 'intro') { undo.pop(); one('#b-undo').disabled = !undo.length; note('Дальше некуда'); return; }
+    if (a === 'up') o.before(s); else o.after(s);
+  } else if (a === 'del') {
+    go = null; s.remove(); note('Раздел удалён. Вернуть можно кнопкой «Отменить»');
+  } else if (a === 'copy') {
+    const c = clean(s.cloneNode(true)); clearIn(c); c.id = 'x' + rnd(); $$('[id]', c).forEach(x => x.removeAttribute('id')); $$('[data-src]', c).forEach(x => x.removeAttribute('data-src'));
+    const base = s.dataset.base || s.dataset.short || '', b = one('.badge', c);
+    if (base) {
+      const n = $$('.wrap > section').filter(x => x.dataset.base === base).length + 2;
+      c.dataset.base = base; c.dataset.short = base + '.' + n; $$('[data-done]', c).forEach(x => { x.dataset.done = base + '.' + n; });
+      if (b) b.textContent = txt(b).replace(/, повтор.*$/, '') + ', повтор' + (n > 2 ? ' ' + (n - 1) : '');
+    }
+    if (c.dataset.track) c.removeAttribute('data-track');
+    s.after(c); go = c; note('Копия стоит следом, ответы в ней пустые');
+  } else {
+    go = html('<section class="page" id="x' + rnd() + '"><h2>Новый раздел</h2><p>Новый текст</p><div class="field"><label>Новый вопрос</label><textarea></textarea></div></section>');
+    s.after(go);
+  }
+  refresh(); redecorate(); if (go) { go.scrollIntoView(); if (a === 'add') caret(one('h2', go), true); } autosave();
+}
+function openFile() {
+  openMenu('Файл', [
+    { t: 'Бланк для клиента', d: 'С вашими правками, без ответов', run: () => askOwn(k => give(fileName('бланк'), blankOf('client', k))) },
+    { t: 'Сохранить мастер-файл', d: 'Ваш шаблон с правками, открывается сразу в режиме врача', run: () => askOwn(k => give(fileName('мастер ' + new Date().toLocaleDateString('sv')), blankOf('doctor', k))) },
+    { t: 'Очистить ответы', d: 'Перед новым клиентом. Правки останутся', run: () => askOwn(k => { pushUndo(); freeze(); wipe(wrapEl(), k); $$('.wrap input').forEach(i => { if (i.type === 'checkbox') i.checked = i.hasAttribute('checked'); else i.value = i.getAttribute('value') || ''; }); $$('.wrap textarea').forEach(t => { t.value = t.textContent; }); refresh(); if (editing) redecorate(); store(); note('Ответы очищены. Вернуть можно кнопкой «Отменить»'); }) },
+    { t: 'Убрать все правки', d: 'Тетрадь станет такой, какой была в файле', dng: true, run: () => { pushUndo(); wrapEl().innerHTML = ORIG; keepSheet(); refresh(); if (editing) redecorate(); store(); note('Всё как в файле. Вернуть можно кнопкой «Отменить»'); } }
+  ]);
+}
+
+/* ---------- события ---------- */
+let sumTimer = null;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.isContentEditable) { if (t.matches('th')) headText(t); if (t.matches('h1')) document.title = txt(t) || 'Рабочая тетрадь'; place(); autosave(); return; }
+  if (t.tagName === 'TEXTAREA') fit(t);
+  if (t.dataset && t.dataset.src) mirror();
+  if (t.closest('tbody[data-grow]')) collapse();
+  if (t.closest('.exp,[data-live]')) { clearTimeout(sumTimer); sumTimer = setTimeout(summary, 250); }
+  if (t.closest('#scales-body')) drawScales();
+  autosave();
+});
+document.addEventListener('change', e => {
+  if (e.target.type === 'checkbox') { applyTracks(); nav(); applyDone(); collapse(); $$('textarea').forEach(fit); autosave(); }
+});
+document.addEventListener('click', e => {
+  const m = one('#menu');
+  if (!m.hidden && m.contains(e.target)) {
+    const b = e.target.closest('button[data-i]');
+    if (b || e.target === m) { const x = b && m.items[Number(b.dataset.i)]; m.hidden = true; m.innerHTML = ''; if (x) x.run(); }
+    return;
+  }
+  if (!editing) return;
+  const b = e.target.closest('[data-act],[data-sec],[data-add]');
+  if (b) {
+    e.preventDefault();
+    if (b.dataset.act) act(b.dataset.act);
+    else if (b.dataset.sec) secAct(b);
+    else if (b.dataset.add === 'block') addBlock(b);
+    else if (b.dataset.add === 'row') newRowIn(one('tbody', b.previousElementSibling));
+    else newItemIn(b.previousElementSibling);
+    return;
+  }
+  if (!wrapEl().contains(e.target) || e.target.closest('button')) return;
+  if (e.target.closest('label,a')) e.preventDefault(); /* в правке подпись не ставит галочку, ссылка не уводит */
+  const cap = e.target.closest('.circle text');
+  if (cap) { askText('Подпись на схеме', 'До 20 знаков, иначе не поместится', cap.textContent, v => { pushUndo(); cap.textContent = v; autosave(); }); return; }
+  if (!e.target.closest('[contenteditable]')) pick(chain(e.target)[0] || null);
+});
+/* кнопки у выбранного пункта не сбивают курсор */
+document.addEventListener('pointerdown', e => { if (e.target.closest('#ubar')) e.preventDefault(); });
+document.addEventListener('mousedown', e => { if (e.target.closest('#ubar')) e.preventDefault(); });
+document.addEventListener('focusin', e => {
+  if (!editing || !e.target.matches('[contenteditable]')) return;
+  typed = false; pick(chain(e.target)[0] || null);
+});
+document.addEventListener('focusout', e => {
+  const x = e.target; if (!editing || !x.matches || !x.matches('[contenteditable]') || !x.isConnected) return;
+  if (typed) x.innerHTML = x.innerHTML.replace(/(\s|&nbsp;|<br>)+$/, '');
+  const sheet = x.closest('.card.sheet');
+  if (!txt(x)) {
+    const it = x.closest(ITEM), box = x.closest('p,h3,h4');
+    if (it && (x.matches('li,.checks span') || (x.matches('td') && ![...it.cells].some(td => txt(td)))) && !filled(it)) it.remove();
+    else if (box && !box.matches('.lead')) { const c = chain(box); (c[0] || box).remove(); }
+  }
+  if (typed) { if (sheet) { syncSheets(sheet); setTimeout(() => { if (editing) redecorate(); }, 0); note('Изменилось во всех листах'); } else if (x.matches('th') && peers(x.closest('table')).length > 1) note('Изменилось во всех таких таблицах'); }
+  nav(); setTimeout(() => { if (editing && sel && !sel.isConnected) pick(null); }, 0);
+});
+document.addEventListener('beforeinput', e => {
+  const x = e.target; if (!editing || !x.isContentEditable) return;
+  const enter = e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak';
+  const it = x.matches('li,.checks span') ? x.closest('li,label') : null;
+  if (enter && !x.matches('p,td')) {
+    e.preventDefault();
+    if (it && txt(x)) { const l = it.parentElement; newItemIn(l, it); } else x.blur();
+    return;
+  }
+  if (it && e.inputType === 'deleteContentBackward' && !txt(x)) {
+    e.preventDefault(); const p = it.previousElementSibling; it.remove(); redecorate(); if (p && !p.matches('.ui')) caret(firstText(p)); return;
+  }
+  if (!typed) { pushUndo(); typed = true; }
+});
+document.addEventListener('paste', e => {
+  const x = e.target.closest && e.target.closest('[contenteditable]'); if (!editing || !x) return;
+  e.preventDefault();
+  const rows = (e.clipboardData.getData('text/plain') || '').split(/\r?\n/).map(s => s.replace(/^\s*(?:[-•*–—☐✓]|\d+[.)])\s+/, '').trim()).filter(Boolean);
+  if (!rows.length) return;
+  const it = x.matches('li,.checks span') ? x.closest('li,label') : null;
+  if (!typed) { pushUndo(); typed = true; }
+  if (!it) { document.execCommand('insertText', false, rows.join(' ')); return; }
+  document.execCommand('insertText', false, rows[0]);
+  let last = it;
+  rows.slice(1).forEach(t => { const n = it.matches('li') ? html('<li></li>') : html('<label><input type="checkbox"><span></span></label>'); (n.matches('li') ? n : one('span', n)).textContent = t; last.after(n); last = n; });
+  if (rows.length > 1) { redecorate(); caret(firstText(last)); note('Добавлено пунктов: ' + rows.length); }
+  autosave();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const m = one('#menu'); if (!m.hidden) { m.hidden = true; m.innerHTML = ''; return; }
+  if (editing) { if (document.activeElement) document.activeElement.blur(); pick(null); }
+});
+window.addEventListener('resize', () => { place(); drawScales(); });
+window.addEventListener('beforeprint', plainOn);
+window.addEventListener('afterprint', plainOff);
+
+
+/* ---------- монета: что выпадает после пяти орлов подряд ---------- */
+function coin() {
+  let run = 0, found = 0, tails = 0, all = 0;
+  while (found < 100) {
+    const head = Math.random() < 0.5; all++;
+    if (run === 5) { found++; if (!head) tails++; run = 0; continue; }
+    run = head ? run + 1 : 0;
+  }
+  const box = one('[data-sum=coin]'); if (!box) return;
+  box.innerHTML = big('Пять орлов подряд выпали 100 раз. Следующей была решка <b>' + tails + '</b> раз, орёл <b>' + (100 - tails) + '</b>.') + hint('Монету бросили ' + String(all).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + ' раз. Нажмите ещё, цифры будут другими, но около половины.');
+  autosave();
+}
+
+/* ---------- запуск ---------- */
+function start(d) {
+  const back = d && d.html;
+  if (back) putBack(d);
+  if (/doctor|vrach/i.test(location.hash)) document.body.dataset.mode = 'doctor';
+  refresh();
+  if (!back) checkDraft();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => filled(wrapEl()) || undo.length ? { v: V, html: wrapHtml() } : {});
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+
+</script>
+</body>
+</html>

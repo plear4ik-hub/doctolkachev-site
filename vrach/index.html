@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Кабинет врача</title>
+<style>
+:root{
+  --bg:#faf9f6;
+  --card:#ffffff;
+  --ink:#22313a;
+  --muted:#5b6a72;
+  --line:#d8e0e3;
+  --accent:#23695a;
+  --accent-soft:#e3f0ec;
+  --warn-bg:#fbf3d9;
+  --warn-ink:#735610;
+  --danger:#a33a2c;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* Login screen */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 24px;box-shadow:0 8px 26px rgba(34,49,58,.05)}
+.login-card h1{margin:0 0 6px;font-size:22px}
+.login-card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fcfdfd;font-size:16px}
+.inp:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:9px;margin:12px 0 16px;font-size:14px;color:var(--muted);cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:500;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:#f2f5f6;border-color:#bcc8cd}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#1b5548}
+.btn.full{width:100%;padding:12px 16px;font-size:15px}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.err{margin-top:12px;padding:9px 12px;border-radius:10px;background:#fbe8e5;color:var(--danger);font-size:14px}
+
+/* App shell */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:16px;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand small{font-weight:400;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:6px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font-size:14px;font-weight:500}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.main{max-width:1160px;margin:0 auto;padding:18px 16px 60px}
+
+/* Group cards (workbooks) */
+.group{margin-bottom:24px}
+.group-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.wcard h3{margin:0;font-size:16px;line-height:1.3}
+.wcard p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.wcard .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{display:inline-block;font-size:11px;font-weight:600;background:var(--warn-bg);color:var(--warn-ink);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}
+
+/* Protocols layout */
+.search-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search-bar .inp{flex:1;min-width:220px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;text-align:left;display:flex;flex-direction:column;gap:5px;transition:border-color .15s,background .15s}
+.pcard:hover{border-color:var(--accent);background:#fcfefd}
+.pcard .pgroup{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.pcard .ptitle{font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}
+.pcard .psnip{font-size:13px;color:var(--muted);line-height:1.4}
+.pcard .pmeta{font-size:12px;color:var(--muted)}
+mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
+
+/* Protocol reader */
+.reader-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.reader-head h2{margin:0;font-size:20px;line-height:1.25;flex:1;min-width:200px}
+.reader-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.toc{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.toc h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.toc a{display:block;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.35;padding:5px 8px;border-radius:7px;margin-bottom:2px}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+.toc a.l2{padding-left:16px;color:var(--muted)}
+.toc a.l3{padding-left:26px;font-size:12px;color:var(--muted)}
+.doc-body{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;min-width:0;overflow-wrap:break-word}
+.doc-body h1{font-size:24px;line-height:1.25;margin:18px 0 10px}
+.doc-body h1:first-child{margin-top:0}
+.doc-body h2{font-size:19px;line-height:1.3;margin:24px 0 8px;padding-top:12px;border-top:1px solid #edf1f2;color:var(--accent)}
+.doc-body h3{font-size:16px;line-height:1.35;margin:16px 0 6px}
+.doc-body h4{font-size:15px;margin:12px 0 4px}
+.doc-body p{margin:0 0 10px;font-size:15px}
+.doc-body ul,.doc-body ol{margin:6px 0 12px;padding-left:22px;font-size:15px}
+.doc-body li{margin:4px 0}
+.doc-body .tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+.doc-body table{width:100%;border-collapse:collapse;font-size:14px}
+.doc-body th,.doc-body td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.doc-body th:last-child,.doc-body td:last-child{border-right:0}
+.doc-body tr:last-child td{border-bottom:0}
+.doc-body th{background:#f0f4f6;font-weight:600}
+.doc-body .doc-img{margin:16px 0;text-align:center}
+.doc-body .doc-img img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.doc-iframe{width:100%;min-height:80vh;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.note-box{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#22313a;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none}
+
+.toc-toggle{display:none}
+@media (max-width:860px){
+  .reader-layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none}
+  .toc.collapsed{display:none}
+  .toc-toggle{display:inline-flex}
+  .doc-body{padding:18px 16px}
+}
+@media print{
+  .topbar,.reader-head .no-print,.toc,#login-screen,.toast{display:none!important}
+  .reader-layout{display:block}
+  .doc-body{border:0;padding:0;box-shadow:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div id="login-screen" class="login-wrap">
+  <form id="login-form" class="login-card">
+    <h1>Кабинет врача</h1>
+    <p>Введите пароль, чтобы расшифровать список ссылок на тетради и врачебные протоколы. Расшифровка выполняется только в вашем браузере.</p>
+    <input id="pw-input" class="inp" type="password" placeholder="Пароль" autocomplete="current-password" required>
+    <label class="chk">
+      <input id="remember-chk" type="checkbox">
+      <span>Запомнить на этом устройстве</span>
+    </label>
+    <button id="login-btn" class="btn pri full" type="submit">Войти</button>
+    <div id="login-err" class="err" hidden></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">Кабинет врача <small id="meta-info"></small></div>
+      <nav class="tabs">
+        <button class="tab on" data-tab="workbooks" type="button">Тетради и ссылки</button>
+        <button class="tab" data-tab="protocols" type="button">Протоколы врача</button>
+      </nav>
+      <button id="logout-btn" class="btn sm" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="tab-workbooks"></section>
+
+    <section id="tab-protocols" hidden>
+      <div id="protocols-list-view">
+        <div class="search-bar">
+          <input id="p-search" class="inp" type="search" placeholder="Поиск по названиям и тексту протоколов…">
+          <span id="p-count" style="font-size:13px;color:var(--muted)"></span>
+        </div>
+        <div id="p-grid" class="p-grid"></div>
+      </div>
+
+      <div id="protocol-reader-view" hidden>
+        <div class="reader-head">
+          <button id="p-back" class="btn sm no-print" type="button">← К списку</button>
+          <h2 id="r-title"></h2>
+          <button id="toc-toggle" class="btn sm toc-toggle no-print" type="button">Оглавление</button>
+          <button id="r-print" class="btn sm no-print" type="button">Печать</button>
+        </div>
+        <div id="r-note" class="note-box" hidden></div>
+        <div id="r-layout" class="reader-layout">
+          <aside id="r-toc" class="toc"></aside>
+          <article id="r-body" class="doc-body"></article>
+        </div>
+        <iframe id="r-iframe" class="doc-iframe" hidden></iframe>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>
+const STORAGE_KEY = 'psy_vrach_pw_v1';
+let vault = null;
+let toastTimer = null;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function decryptVault(password) {
+  const res = await fetch('./vault.enc.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('Не удалось загрузить зашифрованный архив (vault.enc.json).');
+  const payload = await res.json();
+  const salt = b64ToBytes(payload.salt);
+  const iv = b64ToBytes(payload.iv);
+  const ct = b64ToBytes(payload.ct);
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: payload.iter || 200000, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['decrypt']
+  );
+  const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+  return JSON.parse(new TextDecoder().decode(plainBuf));
+}
+
+function getBaseUrl() {
+  // e.g. https://site.com/vrach/ -> https://site.com
+  const u = new URL(location.href);
+  const path = u.pathname.replace(/\/vrach(\/index\.html)?\/?$/, '');
+  return u.origin + path;
+}
+
+function workbookUrl(slug, doctorMode) {
+  return getBaseUrl() + '/w/' + slug + '/' + (doctorMode ? '#doctor' : '');
+}
+
+function groupBy(items) {
+  const map = new Map();
+  for (const it of items) {
+    const g = it.group || 'Другое';
+    if (!map.has(g)) map.set(g, []);
+    map.get(g).push(it);
+  }
+  return map;
+}
+
+function renderWorkbooks() {
+  const container = $('#tab-workbooks');
+  const groups = groupBy(vault.workbooks || []);
+  let html = '';
+  for (const [gname, items] of groups) {
+    html += `<div class="group"><h2 class="group-title">${esc(gname)}</h2><div class="grid">`;
+    for (const w of items) {
+      const url = workbookUrl(w.slug, false);
+      const docUrl = workbookUrl(w.slug, true);
+      html += `<article class="wcard">
+        <h3>${esc(w.title)}${w.hasDoctorMode ? '<span class="pill ok">режим врача</span>' : ''}</h3>
+        <p>${esc(w.desc || '')}</p>
+        <div class="actions">
+          <button class="btn pri sm" type="button" data-copy="${esc(url)}">Скопировать ссылку</button>
+          <a class="btn sm" href="../w/${esc(w.slug)}/" target="_blank" rel="noopener">Открыть</a>
+          ${w.hasDoctorMode ? `<a class="btn sm" href="../w/${esc(w.slug)}/#doctor" target="_blank" rel="noopener">Режим врача</a>` : ''}
+        </div>
+      </article>`;
+    }
+    html += '</div></div>';
+  }
+  container.innerHTML = html || '<p style="color:var(--muted)">Пока нет тетрадей.</p>';
+}
+
+function makeSnippet(text, q) {
+  if (!q) return '';
+  const low = text.toLowerCase();
+  const idx = low.indexOf(q);
+  if (idx === -1) return '';
+  const start = Math.max(0, idx - 55);
+  const end = Math.min(text.length, idx + q.length + 95);
+  let sn = text.slice(start, end);
+  if (start > 0) sn = '…' + sn;
+  if (end < text.length) sn = sn + '…';
+  const safe = esc(sn);
+  const safeQ = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(new RegExp(safeQ, 'ig'), m => `<mark>${m}</mark>`);
+}
+
+function renderProtocolsList() {
+  const q = ($('#p-search').value || '').trim().toLowerCase();
+  const list = (vault.protocols || []).filter(p => {
+    if (!q) return true;
+    return (p.title || '').toLowerCase().includes(q)
+      || (p.group || '').toLowerCase().includes(q)
+      || (p.plainText || '').toLowerCase().includes(q);
+  });
+  $('#p-count').textContent = `Найдено: ${list.length}`;
+  const grid = $('#p-grid');
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--muted)">Ничего не найдено.</p>';
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const snip = q ? makeSnippet(p.plainText || '', q) : '';
+    const isDraft = p.note ? `<span class="pill">черновик</span>` : '';
+    const kind = p.kind === 'html' ? 'HTML' : (p.paraCount ? `${p.paraCount} абз.` : '');
+    return `<button class="pcard" type="button" data-open="${esc(p.id)}">
+      <span class="pgroup">${esc(p.group || 'Протокол')}</span>
+      <span class="ptitle">${esc(p.title)}${isDraft}</span>
+      ${snip ? `<span class="psnip">${snip}</span>` : (p.note ? `<span class="psnip">${esc(p.note)}</span>` : '')}
+      <span class="pmeta">${esc(kind)}</span>
+    </button>`;
+  }).join('');
+}
+
+function openProtocol(id) {
+  const p = (vault.protocols || []).find(x => x.id === id);
+  if (!p) return;
+  $('#protocols-list-view').hidden = true;
+  $('#protocol-reader-view').hidden = false;
+  $('#r-title').textContent = p.title;
+  const noteEl = $('#r-note');
+  if (p.note) {
+    noteEl.textContent = p.note;
+    noteEl.hidden = false;
+  } else {
+    noteEl.hidden = true;
+  }
+
+  const layout = $('#r-layout');
+  const iframe = $('#r-iframe');
+  const tocToggle = $('#toc-toggle');
+  if (p.kind === 'html') {
+    layout.hidden = true;
+    tocToggle.hidden = true;
+    iframe.hidden = false;
+    iframe.srcdoc = p.rawHtml || '';
+  } else {
+    iframe.hidden = true;
+    iframe.srcdoc = '';
+    layout.hidden = false;
+    const tocEl = $('#r-toc');
+    const tocItems = p.toc || [];
+    if (tocItems.length) {
+      tocToggle.hidden = false;
+      tocEl.hidden = false;
+      tocEl.innerHTML = '<h4>Оглавление</h4>' + tocItems.map(it =>
+        `<a class="l${it.level}" href="#${esc(it.id)}">${esc(it.text)}</a>`
+      ).join('');
+      if (window.innerWidth <= 860) tocEl.classList.add('collapsed');
+      else tocEl.classList.remove('collapsed');
+    } else {
+      tocToggle.hidden = true;
+      tocEl.hidden = true;
+      tocEl.innerHTML = '';
+    }
+    $('#r-body').innerHTML = p.html || '<p style="color:var(--muted)">Пустой документ.</p>';
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function closeProtocol() {
+  $('#protocol-reader-view').hidden = true;
+  $('#protocols-list-view').hidden = false;
+  $('#r-iframe').srcdoc = '';
+}
+
+function switchTab(name) {
+  $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  $('#tab-workbooks').hidden = name !== 'workbooks';
+  $('#tab-protocols').hidden = name !== 'protocols';
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Ссылка скопирована');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('Ссылка скопирована');
+  }
+}
+
+async function tryLogin(password, save) {
+  const btn = $('#login-btn');
+  const err = $('#login-err');
+  err.hidden = true;
+  btn.disabled = true;
+  btn.textContent = 'Расшифровка…';
+  try {
+    vault = await decryptVault(password);
+    if (save) localStorage.setItem(STORAGE_KEY, password);
+    else localStorage.removeItem(STORAGE_KEY);
+    $('#login-screen').hidden = true;
+    $('#app').hidden = false;
+    $('#meta-info').textContent = vault.generatedAt ? `· обновлено ${vault.generatedAt}` : '';
+    renderWorkbooks();
+    renderProtocolsList();
+  } catch (e) {
+    err.textContent = (e && e.name === 'OperationError')
+      ? 'Неверный пароль.'
+      : (e && e.message) ? e.message : 'Не удалось расшифровать данные.';
+    err.hidden = false;
+    if (save) localStorage.removeItem(STORAGE_KEY);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Войти';
+  }
+}
+
+$('#login-form').addEventListener('submit', e => {
+  e.preventDefault();
+  tryLogin($('#pw-input').value, $('#remember-chk').checked);
+});
+
+$('#logout-btn').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  vault = null;
+  $('#pw-input').value = '';
+  $('#app').hidden = true;
+  $('#login-screen').hidden = false;
+});
+
+$$('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+document.addEventListener('click', e => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { copyText(cp.dataset.copy); return; }
+  const op = e.target.closest('[data-open]');
+  if (op) { openProtocol(op.dataset.open); return; }
+});
+
+$('#p-search').addEventListener('input', renderProtocolsList);
+$('#p-back').addEventListener('click', closeProtocol);
+$('#toc-toggle').addEventListener('click', () => $('#r-toc').classList.toggle('collapsed'));
+$('#r-print').addEventListener('click', () => {
+  const ifr = $('#r-iframe');
+  if (!ifr.hidden && ifr.contentWindow) ifr.contentWindow.print();
+  else window.print();
+});
+
+// Auto-login if remembered
+const savedPw = localStorage.getItem(STORAGE_KEY);
+if (savedPw) {
+  $('#remember-chk').checked = true;
+  $('#pw-input').value = savedPw;
+  tryLogin(savedPw, true);
+}
+</script>
+</body>
+</html>
