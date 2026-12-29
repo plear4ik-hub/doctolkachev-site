@@ -106,6 +106,58 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
 .doc-iframe{width:100%;min-height:80vh;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
 .note-box{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 
+/* 3-level protocol viewer */
+.pill.new{background:#e1eefb;color:#1d548a}
+.pill.rev{background:var(--accent-soft);color:var(--accent)}
+.pill.lvl{background:#edf1f2;color:#3d4e56}
+.p-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;color:var(--ink)}
+.fchip:hover{border-color:var(--accent);background:#f3f8f7}
+.fchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pcard .pbadges{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pcard .pbadges .pill{margin-left:0}
+.p3-toolbar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.lvl-switch{display:inline-flex;gap:4px;background:#edf2f1;border-radius:10px;padding:4px}
+.lvl-btn{border:0;background:transparent;border-radius:7px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);transition:background .12s,color .12s}
+.lvl-btn:hover{color:var(--ink)}
+.lvl-btn.on{background:#fff;color:var(--accent);box-shadow:0 1px 4px rgba(34,49,58,.12)}
+.p3-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.p3-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;font-size:12px}
+.p3-meta span{background:#eef3f2;color:#3d5058;padding:3px 9px;border-radius:999px;font-weight:500}
+.p3-banner{background:#f2f8f6;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 15px;font-size:15.5px;margin:0 0 14px}
+.p3-danger{background:#fff7f5;border:1px solid #ecc6bf;border-radius:12px;padding:13px 15px;margin:14px 0}
+.p3-danger h3{margin:0 0 6px!important;color:var(--danger)!important}
+.p3-danger ul{margin:0!important}
+.p3-phrases{display:grid;gap:8px;margin:10px 0 14px}
+.p3-phrase{background:#f7f9f8;border-left:3px solid #6b8e85;border-radius:0 10px 10px 0;padding:9px 13px;font-style:italic;font-size:14.5px}
+.p3-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.p3-chip{background:#edf4f2;color:var(--accent);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+.p3-phase{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fcfdfd;break-inside:avoid}
+.p3-phase h3{margin:0 0 4px!important;color:var(--accent)}
+.p3-phase .p3-goal{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.p3-sess{border-top:1px solid #e6ecea;padding:9px 0}
+.p3-sess:first-of-type{border-top:0;padding-top:4px}
+.p3-sess-head{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:14.5px;margin-bottom:3px}
+.p3-snum{display:inline-block;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;flex:none}
+.p3-sess p{margin:2px 0!important;font-size:13.8px!important}
+.p3-pit{color:#8a3329;font-size:13.2px!important}
+.p3-tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0}
+.p3-tech{background:#f7f9f8;border:1px solid var(--line);border-radius:10px;padding:11px 13px;break-inside:avoid}
+.p3-tech strong{display:block;font-size:14px;margin-bottom:4px;color:var(--ink)}
+.p3-tech p{margin:0!important;font-size:13.5px!important;color:var(--muted)}
+.p3-expert-hdr{margin:26px 0 10px;padding:10px 14px;border-radius:10px;background:#eef2f7;color:#274463;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+.p3-pharma{background:#f5f9fc;border:1px solid #c9dce9;border-radius:12px;padding:14px 16px;margin:12px 0}
+.p3-pharma h3{margin:10px 0 4px!important;color:#1f4b6e!important}
+.p3-pharma h3:first-child{margin-top:0!important}
+.p3-rev{background:#f2faf4;border:1px solid #c8e3cf;border-radius:12px;padding:13px 15px;margin:12px 0}
+.p3-rev h3{margin:0 0 6px!important;color:#235c37!important}
+.p3-verdict{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11.5px;font-weight:700;background:#edf1f2;color:#31434b}
+.p3-verdict.hi{background:#e2f2e7;color:#1f5c35}
+.p3-verdict.mid{background:#fbf3d9;color:#7a580e}
+.p3-verdict.lo{background:#f6e7e4;color:#873528}
+.p3-verdict.no{background:#fbe0dc;color:#8a2316}
+.p3-lvl-foot{margin-top:22px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#22313a;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none}
 
 .toc-toggle{display:none}
@@ -117,7 +169,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
   .doc-body{padding:18px 16px}
 }
 @media print{
-  .topbar,.reader-head .no-print,.toc,#login-screen,.toast{display:none!important}
+  .topbar,.reader-head .no-print,.toc,#login-screen,.toast,.p3-toolbar,.p3-lvl-foot{display:none!important}
   .reader-layout{display:block}
   .doc-body{border:0;padding:0;box-shadow:none}
   body{background:#fff}
@@ -159,9 +211,10 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
     <section id="tab-protocols" hidden>
       <div id="protocols-list-view">
         <div class="search-bar">
-          <input id="p-search" class="inp" type="search" placeholder="Поиск по названиям и тексту протоколов…">
+          <input id="p-search" class="inp" type="search" placeholder="Поиск по названиям, МКБ-11, препаратам и тексту протоколов…">
           <span id="p-count" style="font-size:13px;color:var(--muted)"></span>
         </div>
+        <div id="p-filters" class="p-filters"></div>
         <div id="p-grid" class="p-grid"></div>
       </div>
 
@@ -172,6 +225,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
           <button id="toc-toggle" class="btn sm toc-toggle no-print" type="button">Оглавление</button>
           <button id="r-print" class="btn sm no-print" type="button">Печать</button>
         </div>
+        <div id="r-toolbar" class="p3-toolbar no-print" hidden></div>
         <div id="r-note" class="note-box" hidden></div>
         <div id="r-layout" class="reader-layout">
           <aside id="r-toc" class="toc"></aside>
@@ -191,8 +245,22 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
 
 <script>
 const STORAGE_KEY = 'psy_vrach_pw_v1';
+const LVL_KEY = 'psy_vrach_proto_lvl_v1';
 let vault = null;
 let toastTimer = null;
+let activeGroupFilter = '';
+let currentProtoId = null;
+let currentProtoLevel = localStorage.getItem(LVL_KEY) || '2';
+if (!['1', '2', '3'].includes(currentProtoLevel)) currentProtoLevel = '2';
+
+const FLOWER_NAMES = {
+  gad: 'ГТР', panic: 'Паника', ocd: 'ОКР', sad: 'СТР',
+  mdd: 'Депрессия', bipolar: 'БР', adhd: 'СДВГ', asd: 'РАС',
+  bpd: 'ПРЛ', 'pd-cluster-c': 'РЛ кл. C', 'pd-narc': 'НРЛ / кл. B',
+  an: 'Анорексия', bn: 'Булимия', bed: 'Переедание', arfid: 'ARFID',
+  ptsd: 'ПТСР / КПТСР', somatic: 'Соматоформное', insomnia: 'Бессонница',
+  addiction: 'Зависимости', conduct: 'Поведение', psychosis: 'Психозы'
+};
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -296,12 +364,32 @@ function makeSnippet(text, q) {
   return safe.replace(new RegExp(safeQ, 'ig'), m => `<mark>${m}</mark>`);
 }
 
+function renderProtocolFilters() {
+  const box = $('#p-filters');
+  if (!box || !vault) return;
+  const groups = [];
+  for (const p of (vault.protocols || [])) {
+    const g = p.group || 'Протокол';
+    if (!groups.includes(g)) groups.push(g);
+  }
+  box.innerHTML = `<button class="fchip${!activeGroupFilter ? ' on' : ''}" type="button" data-gfilter="">Все (${(vault.protocols || []).length})</button>` +
+    groups.map(g => {
+      const cnt = (vault.protocols || []).filter(p => (p.group || 'Протокол') === g).length;
+      const on = activeGroupFilter === g ? ' on' : '';
+      return `<button class="fchip${on}" type="button" data-gfilter="${esc(g)}">${esc(g)} (${cnt})</button>`;
+    }).join('');
+}
+
 function renderProtocolsList() {
+  renderProtocolFilters();
   const q = ($('#p-search').value || '').trim().toLowerCase();
   const list = (vault.protocols || []).filter(p => {
+    if (activeGroupFilter && (p.group || 'Протокол') !== activeGroupFilter) return false;
     if (!q) return true;
     return (p.title || '').toLowerCase().includes(q)
       || (p.group || '').toLowerCase().includes(q)
+      || (p.summary || '').toLowerCase().includes(q)
+      || (p.icd || '').toLowerCase().includes(q)
       || (p.plainText || '').toLowerCase().includes(q);
   });
   $('#p-count').textContent = `Найдено: ${list.length}`;
@@ -312,20 +400,240 @@ function renderProtocolsList() {
   }
   grid.innerHTML = list.map(p => {
     const snip = q ? makeSnippet(p.plainText || '', q) : '';
-    const isDraft = p.note ? `<span class="pill">черновик</span>` : '';
-    const kind = p.kind === 'html' ? 'HTML' : (p.paraCount ? `${p.paraCount} абз.` : '');
+    let badges = '';
+    if (p.kind === 'protocol3') {
+      badges += '<span class="pill lvl">3 уровня</span>';
+      if (p.status === 'new') badges += '<span class="pill new">новый</span>';
+      else if (p.status === 'revised') badges += '<span class="pill rev">обновлён</span>';
+    } else if (p.note) {
+      badges += '<span class="pill">черновик</span>';
+    }
+    const kind = p.kind === 'protocol3'
+      ? (p.icd ? p.icd.split('·')[0].trim() : '3 уровня')
+      : (p.kind === 'html' ? 'HTML' : (p.paraCount ? `${p.paraCount} абз.` : ''));
+    const desc = snip || p.summary || p.note || '';
     return `<button class="pcard" type="button" data-open="${esc(p.id)}">
       <span class="pgroup">${esc(p.group || 'Протокол')}</span>
-      <span class="ptitle">${esc(p.title)}${isDraft}</span>
-      ${snip ? `<span class="psnip">${snip}</span>` : (p.note ? `<span class="psnip">${esc(p.note)}</span>` : '')}
+      <span class="ptitle">${esc(p.title)}</span>
+      ${badges ? `<span class="pbadges">${badges}</span>` : ''}
+      ${desc ? `<span class="psnip">${snip ? desc : esc(desc)}</span>` : ''}
       <span class="pmeta">${esc(kind)}</span>
     </button>`;
   }).join('');
 }
 
+function verdictClass(v) {
+  const s = String(v || '').toLowerCase();
+  if (s.includes('не рекоменд') || s.includes('вред') || s.includes('нет /')) return 'no';
+  if (s.includes('высок')) return 'hi';
+  if (s.includes('умерен') || s.includes('растущ')) return 'mid';
+  return 'lo';
+}
+
+function fmtRich(s) {
+  // Escape HTML, then safely allow **bold** markers from structured data
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function renderProto3(p, lvl) {
+  const d = p.data || {};
+  const l1 = d.level1 || {};
+  const l2 = d.level2 || {};
+  const l3 = d.level3 || {};
+  const toc = [];
+  let html = '';
+  let hid = 0;
+  const sec = (title, body, extraClass) => {
+    hid++;
+    const id = 'p3-' + hid;
+    toc.push({ id, level: 1, text: title });
+    return `<h2 id="${id}">${esc(title)}</h2>` + body;
+  };
+  const statusBadge = p.status === 'new'
+    ? '<span style="background:#e1eefb;color:#1d548a">Новый протокол</span>'
+    : '<span style="background:#e3f0ec;color:#23695a">Пересмотрен и обновлён</span>';
+
+  html += `<div class="p3-meta">
+    ${statusBadge}
+    <span>${esc(d.icd || '')}</span>
+    <span>Уровень ${esc(lvl)}: ${lvl === '1' ? 'Экспресс на приём' : (lvl === '2' ? 'Рабочий протокол' : 'Полный экспертный')}</span>
+    <span>Обновлено: ${esc(d.updatedAt || '29.12.2026')}</span>
+  </div>`;
+
+  // LEVEL 1: Express card
+  if (lvl === '1') {
+    html += `<div class="p3-banner"><strong>Суть:</strong> ${fmtRich(l1.essence)}</div>`;
+    if (l1.compassRows && l1.compassRows.length) {
+      const ch = l1.compassHeaders || ['Параметр', 'Что видно', 'Что делать'];
+      html += sec(l1.compassTitle || 'Компас на приём',
+        `<div class="tbl-wrap"><table><tr>${ch.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` +
+        l1.compassRows.map(r => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${fmtRich(c)}</strong>` : fmtRich(c)}</td>`).join('')}</tr>`).join('') +
+        `</table></div>`
+      );
+    }
+    if (l1.steps && l1.steps.length) {
+      html += sec('Главные шаги курса', `<ol>${l1.steps.map(s => `<li>${fmtRich(s)}</li>`).join('')}</ol>`);
+    }
+    if (l1.keyPhrases && l1.keyPhrases.length) {
+      html += sec('Рабочие фразы', `<div class="p3-phrases">${l1.keyPhrases.map(ph => `<div class="p3-phrase">${fmtRich(ph)}</div>`).join('')}</div>`);
+    }
+    if (l1.quickScales && l1.quickScales.length) {
+      html += sec('Шкалы на приём', `<div class="p3-chips">${l1.quickScales.map(sc => `<span class="p3-chip">${esc(sc)}</span>`).join('')}</div>`);
+    }
+    if (l1.redFlags && l1.redFlags.length) {
+      html += `<div class="p3-danger"><h3>Красные флаги и ограничения</h3><ul>${l1.redFlags.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul></div>`;
+    }
+    html += `<div class="p3-lvl-foot no-print"><span>Нужны посессионные детали, техники и дифдиагноз?</span><div style="display:flex;gap:6px"><button class="btn sm pri" type="button" data-lvl="2">2. Рабочий протокол →</button><button class="btn sm" type="button" data-lvl="3">3. Полный + фарма →</button></div></div>`;
+    return { html, toc };
+  }
+
+  // LEVEL 2 & 3 shared core
+  html += `<div class="p3-banner"><strong>Ядро протокола:</strong> ${fmtRich(l1.essence)}</div>`;
+  if (l1.compassRows && l1.compassRows.length) {
+    const ch = l1.compassHeaders || ['Параметр', 'Что видно', 'Что делать'];
+    html += sec(l1.compassTitle || 'Компас протокола',
+      `<div class="tbl-wrap"><table><tr>${ch.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` +
+      l1.compassRows.map(r => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${fmtRich(c)}</strong>` : fmtRich(c)}</td>`).join('')}</tr>`).join('') +
+      `</table></div>`
+    );
+  }
+  if (l1.redFlags && l1.redFlags.length) {
+    html += `<div class="p3-danger"><h3>Красные флаги до старта и по ходу курса</h3><ul>${l1.redFlags.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul></div>`;
+  }
+  if (l2.frame && l2.frame.length) {
+    html += sec('Рамка, формат и тетрадь', `<ul>${l2.frame.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul>`);
+  }
+  if (l2.diffRows && l2.diffRows.length) {
+    html += sec('Дифференциальный диагноз',
+      `<div class="tbl-wrap"><table><tr><th>С чем путают</th><th>Как отличить</th><th>Что делать</th></tr>` +
+      l2.diffRows.map(r => `<tr><td><strong>${fmtRich(r[0])}</strong></td><td>${fmtRich(r[1])}</td><td>${fmtRich(r[2])}</td></tr>`).join('') +
+      `</table></div>`
+    );
+  }
+  if (l2.phases && l2.phases.length) {
+    let pHtml = '';
+    for (const ph of l2.phases) {
+      pHtml += `<div class="p3-phase"><h3>${esc(ph.title)}</h3><p class="p3-goal">${fmtRich(ph.goal)}</p>` +
+        (ph.sessions || []).map(s => `<div class="p3-sess">
+          <div class="p3-sess-head"><span class="p3-snum">${esc(s.num)}</span><span>${esc(s.title)}</span></div>
+          <p>${fmtRich(s.focus)}</p>
+          ${s.homework ? `<p><strong>Домой:</strong> ${fmtRich(s.homework)}</p>` : ''}
+          ${s.pitfall ? `<p class="p3-pit"><strong>Частая ошибка:</strong> ${fmtRich(s.pitfall)}</p>` : ''}
+        </div>`).join('') +
+        `</div>`;
+    }
+    html += sec('Посессионный план', pHtml);
+  }
+  if (l2.techniques && l2.techniques.length) {
+    html += sec('Ключевые техники', `<div class="p3-tech-grid">${l2.techniques.map(t => `<div class="p3-tech"><strong>${esc(t.title)}</strong><p>${fmtRich(t.desc)}</p></div>`).join('')}</div>`);
+  }
+  if (l1.keyPhrases && l1.keyPhrases.length) {
+    html += sec('Ключевые фразы врача', `<div class="p3-phrases">${l1.keyPhrases.map(ph => `<div class="p3-phrase">${fmtRich(ph)}</div>`).join('')}</div>`);
+  }
+  if (l1.quickScales && l1.quickScales.length) {
+    html += sec('Шкалы мониторинга', `<div class="p3-chips">${l1.quickScales.map(sc => `<span class="p3-chip">${esc(sc)}</span>`).join('')}</div>`);
+  }
+  if (l2.progress && l2.progress.length) {
+    html += sec('Критерии прогресса', `<ul>${l2.progress.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul>`);
+  }
+
+  if (lvl === '2') {
+    html += `<div class="p3-lvl-foot no-print"><span>Открыть фарм-блок, трудные случаи, доказательность РКИ и журнал ревизии?</span><button class="btn sm pri" type="button" data-lvl="3">3. Полный экспертный →</button></div>`;
+    return { html, toc };
+  }
+
+  // LEVEL 3: Expert extensions
+  html += `<div class="p3-expert-hdr">Уровень 3 · Экспертный раздел (трудные случаи, фармакотерапия, доказательность)</div>`;
+
+  if (l3.hardCases && l3.hardCases.length) {
+    html += sec('Трудные случаи и «если нет эффекта»',
+      `<div class="tbl-wrap"><table><tr><th>Ситуация</th><th>Вероятная причина</th><th>Тактика</th></tr>` +
+      l3.hardCases.map(r => `<tr><td><strong>${fmtRich(r[0])}</strong></td><td>${fmtRich(r[1])}</td><td>${fmtRich(r[2])}</td></tr>`).join('') +
+      `</table></div>`
+    );
+  }
+  if (l3.comorbidity && l3.comorbidity.length) {
+    html += sec('Коморбидность и особые группы',
+      `<ul>${l3.comorbidity.map(c => `<li><strong>${esc(c.title)}:</strong> ${fmtRich(c.tactic)}</li>`).join('')}</ul>`
+    );
+  }
+  if (l3.pharma) {
+    const ph = l3.pharma;
+    let phHtml = `<div class="p3-pharma">
+      <p><strong>Роль лекарств:</strong> ${fmtRich(ph.role)}</p>`;
+    if (ph.firstLine && ph.firstLine.length) phHtml += `<h3>1-я линия</h3><ul>${ph.firstLine.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul>`;
+    if (ph.secondLine && ph.secondLine.length) phHtml += `<h3>2-я линия и резерв</h3><ul>${ph.secondLine.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul>`;
+    if (ph.combination) phHtml += `<p><strong>Связка с психотерапией:</strong> ${fmtRich(ph.combination)}</p>`;
+    if (ph.cautions && ph.cautions.length) phHtml += `<h3>Ограничения и осторожность</h3><ul>${ph.cautions.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul>`;
+    phHtml += `</div>`;
+    html += sec('Фармакотерапия и связка с психотерапией', phHtml);
+  }
+  if (l3.evidenceRows && l3.evidenceRows.length) {
+    html += sec('Доказательная база',
+      `<div class="tbl-wrap"><table><tr><th style="width:26%">Метод / компонент</th><th>Актуальные данные</th><th style="width:16%">Уверенность</th></tr>` +
+      l3.evidenceRows.map(r => `<tr><td><strong>${fmtRich(r[0])}</strong></td><td>${fmtRich(r[1])}</td><td><span class="p3-verdict ${verdictClass(r[2])}">${esc(r[2])}</span></td></tr>`).join('') +
+      `</table></div>`
+    );
+  }
+  if (l3.honestLimits) {
+    html += `<div class="note-box"><strong>Честные границы:</strong> ${fmtRich(l3.honestLimits)}</div>`;
+  }
+  if (l3.guidelines && l3.guidelines.length) {
+    html += sec('Актуальные руководства и источники', `<ol>${l3.guidelines.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`);
+  }
+  if (l3.revisionLog && l3.revisionLog.length) {
+    const revTitle = p.status === 'new' ? 'Происхождение и синхронизация' : 'Что проверено и исправлено при ревизии (29.12.2026)';
+    html += `<div class="p3-rev"><h3>${esc(revTitle)}</h3><ul>${l3.revisionLog.map(x => `<li>${fmtRich(x)}</li>`).join('')}</ul></div>`;
+  }
+  return { html, toc };
+}
+
+function renderProto3Toolbar(p) {
+  const tb = $('#r-toolbar');
+  const lvlBtns = [
+    ['1', '1. Экспресс'],
+    ['2', '2. Рабочий'],
+    ['3', '3. Полный']
+  ].map(([k, lbl]) => `<button class="lvl-btn${currentProtoLevel === k ? ' on' : ''}" type="button" data-lvl="${k}">${lbl}</button>`).join('');
+
+  const flowerBtns = (p.flowerIds || []).map(fid =>
+    `<button class="btn sm" type="button" data-open-flower="${esc(fid)}">Цветок: ${esc(FLOWER_NAMES[fid] || fid)}</button>`
+  ).join('');
+
+  const wbBtns = (p.workbookSlugs || []).map(slug => {
+    const wb = (vault.workbooks || []).find(w => w.slug === slug);
+    const label = wb ? wb.title.split(':')[0] : slug;
+    const url = workbookUrl(slug, false);
+    return `<a class="btn sm" href="../w/${esc(slug)}/" target="_blank" rel="noopener">Тетрадь: ${esc(label)}</a>` +
+      `<button class="btn sm" type="button" data-copy="${esc(url)}" title="Скопировать ссылку на тетрадь для пациента">Коп. ссылку</button>`;
+  }).join('');
+
+  tb.innerHTML = `<div class="lvl-switch">${lvlBtns}</div><div class="p3-links">${flowerBtns}${wbBtns}</div>`;
+  tb.hidden = false;
+}
+
+function renderToc(tocItems) {
+  const tocEl = $('#r-toc');
+  const tocToggle = $('#toc-toggle');
+  if (tocItems && tocItems.length) {
+    tocToggle.hidden = false;
+    tocEl.hidden = false;
+    tocEl.innerHTML = '<h4>Оглавление</h4>' + tocItems.map(it =>
+      `<a class="l${it.level}" href="#${esc(it.id)}">${esc(it.text)}</a>`
+    ).join('');
+    if (window.innerWidth <= 860) tocEl.classList.add('collapsed');
+    else tocEl.classList.remove('collapsed');
+  } else {
+    tocToggle.hidden = true;
+    tocEl.hidden = true;
+    tocEl.innerHTML = '';
+  }
+}
+
 function openProtocol(id) {
   const p = (vault.protocols || []).find(x => x.id === id);
   if (!p) return;
+  currentProtoId = id;
   $('#protocols-list-view').hidden = true;
   $('#protocol-reader-view').hidden = false;
   $('#r-title').textContent = p.title;
@@ -339,39 +647,54 @@ function openProtocol(id) {
 
   const layout = $('#r-layout');
   const iframe = $('#r-iframe');
-  const tocToggle = $('#toc-toggle');
-  if (p.kind === 'html') {
-    layout.hidden = true;
-    tocToggle.hidden = true;
-    iframe.hidden = false;
-    iframe.srcdoc = p.rawHtml || '';
-  } else {
+  const tb = $('#r-toolbar');
+  if (p.kind === 'protocol3') {
     iframe.hidden = true;
     iframe.srcdoc = '';
     layout.hidden = false;
-    const tocEl = $('#r-toc');
-    const tocItems = p.toc || [];
-    if (tocItems.length) {
-      tocToggle.hidden = false;
-      tocEl.hidden = false;
-      tocEl.innerHTML = '<h4>Оглавление</h4>' + tocItems.map(it =>
-        `<a class="l${it.level}" href="#${esc(it.id)}">${esc(it.text)}</a>`
-      ).join('');
-      if (window.innerWidth <= 860) tocEl.classList.add('collapsed');
-      else tocEl.classList.remove('collapsed');
-    } else {
-      tocToggle.hidden = true;
-      tocEl.hidden = true;
-      tocEl.innerHTML = '';
-    }
+    renderProto3Toolbar(p);
+    const out = renderProto3(p, currentProtoLevel);
+    renderToc(out.toc);
+    $('#r-body').innerHTML = out.html;
+  } else if (p.kind === 'html') {
+    tb.hidden = true;
+    layout.hidden = true;
+    $('#toc-toggle').hidden = true;
+    iframe.hidden = false;
+    iframe.srcdoc = p.rawHtml || '';
+  } else {
+    tb.hidden = true;
+    iframe.hidden = true;
+    iframe.srcdoc = '';
+    layout.hidden = false;
+    renderToc(p.toc || []);
     $('#r-body').innerHTML = p.html || '<p style="color:var(--muted)">Пустой документ.</p>';
   }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+function openFlowerById(fid) {
+  switchTab('flowers');
+  const ifr = $('#flowers-iframe');
+  const send = () => {
+    try { ifr.contentWindow.postMessage({ type: 'selectFlower', id: fid }, '*'); } catch {}
+  };
+  if (ifr.dataset.loaded === '1') {
+    send();
+  } else {
+    ifr.addEventListener('load', () => { ifr.dataset.loaded = '1'; send(); }, { once: true });
+    if (!ifr.srcdoc) {
+      const fl = (vault.protocols || []).find(x => x.id === 'flower-conceptualizations');
+      if (fl && fl.rawHtml) ifr.srcdoc = fl.rawHtml;
+    }
+  }
+}
+
 function closeProtocol() {
+  currentProtoId = null;
   $('#protocol-reader-view').hidden = true;
   $('#protocols-list-view').hidden = false;
+  $('#r-toolbar').hidden = true;
   $('#r-iframe').srcdoc = '';
 }
 
@@ -383,6 +706,7 @@ function switchTab(name) {
   if (name === 'flowers' && vault) {
     const ifr = $('#flowers-iframe');
     if (!ifr.srcdoc) {
+      ifr.addEventListener('load', () => { ifr.dataset.loaded = '1'; }, { once: true });
       const fl = (vault.protocols || []).find(x => x.id === 'flower-conceptualizations');
       if (fl && fl.rawHtml) ifr.srcdoc = fl.rawHtml;
     }
@@ -443,6 +767,7 @@ $('#logout-btn').addEventListener('click', () => {
   $('#app').hidden = true;
   $('#login-screen').hidden = false;
   $('#flowers-iframe').srcdoc = '';
+  $('#flowers-iframe').dataset.loaded = '0';
 });
 
 $$('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -452,6 +777,24 @@ document.addEventListener('click', e => {
   if (cp) { copyText(cp.dataset.copy); return; }
   const op = e.target.closest('[data-open]');
   if (op) { openProtocol(op.dataset.open); return; }
+  const gf = e.target.closest('[data-gfilter]');
+  if (gf) { activeGroupFilter = gf.dataset.gfilter; renderProtocolsList(); return; }
+  const lv = e.target.closest('[data-lvl]');
+  if (lv && currentProtoId) {
+    currentProtoLevel = lv.dataset.lvl;
+    localStorage.setItem(LVL_KEY, currentProtoLevel);
+    const p = (vault.protocols || []).find(x => x.id === currentProtoId);
+    if (p && p.kind === 'protocol3') {
+      renderProto3Toolbar(p);
+      const out = renderProto3(p, currentProtoLevel);
+      renderToc(out.toc);
+      $('#r-body').innerHTML = out.html;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    return;
+  }
+  const fl = e.target.closest('[data-open-flower]');
+  if (fl) { openFlowerById(fl.dataset.openFlower); return; }
 });
 
 $('#p-search').addEventListener('input', renderProtocolsList);
