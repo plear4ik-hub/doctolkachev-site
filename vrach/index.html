@@ -147,6 +147,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
       <nav class="tabs">
         <button class="tab on" data-tab="workbooks" type="button">Тетради и ссылки</button>
         <button class="tab" data-tab="protocols" type="button">Протоколы врача</button>
+        <button class="tab" data-tab="flowers" type="button">Цветки (21)</button>
       </nav>
       <button id="logout-btn" class="btn sm" type="button">Выйти</button>
     </div>
@@ -178,6 +179,10 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
         </div>
         <iframe id="r-iframe" class="doc-iframe" hidden></iframe>
       </div>
+    </section>
+
+    <section id="tab-flowers" hidden>
+      <iframe id="flowers-iframe" class="doc-iframe" style="height:calc(100vh - 110px);min-height:680px"></iframe>
     </section>
   </main>
 </div>
@@ -374,6 +379,14 @@ function switchTab(name) {
   $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   $('#tab-workbooks').hidden = name !== 'workbooks';
   $('#tab-protocols').hidden = name !== 'protocols';
+  $('#tab-flowers').hidden = name !== 'flowers';
+  if (name === 'flowers' && vault) {
+    const ifr = $('#flowers-iframe');
+    if (!ifr.srcdoc) {
+      const fl = (vault.protocols || []).find(x => x.id === 'flower-conceptualizations');
+      if (fl && fl.rawHtml) ifr.srcdoc = fl.rawHtml;
+    }
+  }
 }
 
 async function copyText(text) {
@@ -429,6 +442,7 @@ $('#logout-btn').addEventListener('click', () => {
   $('#pw-input').value = '';
   $('#app').hidden = true;
   $('#login-screen').hidden = false;
+  $('#flowers-iframe').srcdoc = '';
 });
 
 $$('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
