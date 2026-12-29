@@ -198,6 +198,7 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
       <div class="brand">Кабинет врача <small id="meta-info"></small></div>
       <nav class="tabs">
         <button class="tab on" data-tab="workbooks" type="button">Тетради и ссылки</button>
+        <button class="tab" data-tab="tests" type="button">Тесты и боты</button>
         <button class="tab" data-tab="protocols" type="button">Протоколы врача</button>
         <button class="tab" data-tab="flowers" type="button">Цветки (21)</button>
       </nav>
@@ -207,6 +208,17 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
 
   <main class="main">
     <section id="tab-workbooks"></section>
+
+    <section id="tab-tests" hidden>
+      <div class="search-bar" style="margin-bottom:14px">
+        <div class="lvl-switch" id="bot-plat-switch">
+          <button class="lvl-btn on" type="button" data-bplat="max">MAX</button>
+          <button class="lvl-btn" type="button" data-bplat="tg">Telegram</button>
+        </div>
+        <input id="b-search" class="inp" type="search" style="flex:1;min-width:220px" placeholder="Поиск: атомоксетин, сон, окр, рас, дневник, ybocs, phq9…">
+      </div>
+      <div id="tests-list-container"></div>
+    </section>
 
     <section id="tab-protocols" hidden>
       <div id="protocols-list-view">
@@ -246,12 +258,103 @@ mark{background:#fff0a6;color:inherit;border-radius:3px;padding:0 2px}
 <script>
 const STORAGE_KEY = 'psy_vrach_pw_v1';
 const LVL_KEY = 'psy_vrach_proto_lvl_v1';
+const BPLAT_KEY = 'psy_vrach_bot_plat_v1';
 let vault = null;
 let toastTimer = null;
 let activeGroupFilter = '';
 let currentProtoId = null;
 let currentProtoLevel = localStorage.getItem(LVL_KEY) || '2';
 if (!['1', '2', '3'].includes(currentProtoLevel)) currentProtoLevel = '2';
+let currentBotPlat = localStorage.getItem(BPLAT_KEY) === 'tg' ? 'tg' : 'max';
+
+const BOT_HOSTS = {
+  max: { label: 'MAX', test: 'https://max.ru/se1000023290_1_bot', book: 'https://max.ru/se1000023290_bot' },
+  tg: { label: 'Telegram', test: 'https://t.me/psymozgg_bot', book: 'https://t.me/psymozg_zapisbot' }
+};
+
+const BOT_LINK_GROUPS = [
+  {
+    title: 'Основные ссылки',
+    items: [
+      { title: 'Входной опросник (1–12)', desc: 'Первичная навигация и подбор тестов', payload: '', tags: 'входной первичный старт опросник', msg: 'Пройди короткий опросник перед нашей встречей — он поможет понять, на что обратить внимание:' },
+      { title: 'Дневник настроения', desc: 'Ежедневный чек-ин (20 сек): настроение −3…+3, тревога, сон, препараты', payload: 'mood', tags: 'дневник настроение сон тревога препараты бр mood', msg: 'Подключаю тебе дневник настроения. Отмечать можно раз в день (20 секунд: настроение, тревога, сон и приём препаратов), а перед встречей мы посмотрим график:' },
+      { title: 'Трекер динамики', desc: 'Общее меню графиков, шкал и заметок о смене доз', payload: 'track', tags: 'трекер динамика график заметки track', msg: 'Вот ссылка на трекер динамики симптомов — там можно выбрать шкалы, смотреть графики и отмечать изменения в схеме:' },
+      { title: 'Чек-лист по схеме лечения', desc: 'Второе мнение по текущей терапии (ветвящийся)', payload: 'ig_schema', tags: 'схема лечение второе мнение побочки schema', msg: 'Держи короткий чек-лист по текущей схеме лечения — он поможет подготовить вопросы к встрече:' },
+      { title: 'Запись на консультацию', desc: 'Свободные окна, подтверждение и перенос записи', kind: 'book', payload: '', tags: 'запись расписание консультация окна booking', msg: 'Выбрать удобное время на консультацию можно здесь:' }
+    ]
+  },
+  {
+    title: 'Наборы динамики (9 пресетов)',
+    items: [
+      { title: 'Депрессия и тревога', desc: 'PHQ-9 + GAD-7 + WSAS', payload: 'track_dep', tags: 'депрессия тревога гтр phq9 gad7 wsas', msg: 'Подключи этот набор, чтобы спокойно отслеживать динамику настроения, тревоги и повседневной жизни:' },
+      { title: 'Старт / смена терапии', desc: 'PHQ-9 + GAD-7 + FIBSER (эффект и побочки)', payload: 'track_med', tags: 'старт смена терапия препарат ад эсциталопрам сертралин побочки fibser', msg: 'Держи набор для отслеживания старта/смены терапии — там настроение, тревога и короткая шкала переносимости препаратов:' },
+      { title: 'Биполярный спектр', desc: 'PHQ-9 + ASRM + FIBSER (настроение, активация, побочки)', payload: 'track_bp', tags: 'бр биполярное мания гипомания активация asrm phq9 fibser', msg: 'Подключи этот набор для контроля настроения, сна/активации и переносимости препаратов:' },
+      { title: 'Паника и тревога', desc: 'PDSS-SR + GAD-7 + WSAS', payload: 'track_panic', tags: 'паника панические атаки па агорафобия pdss gad7 wsas', msg: 'Вот набор для отслеживания панических атак, тревоги ожидания и влияния на повседневную жизнь:' },
+      { title: 'Сон / КПТ-И', desc: 'ISI + GAD-7', payload: 'track_sleep', tags: 'сон бессонница кпт-и кпти isi gad7', msg: 'Держи набор для отслеживания сна и тревоги (удобно проходить раз в 2 недели):' },
+      { title: 'ОКР (Y-BOCS)', desc: 'Y-BOCS + GAD-7 + WSAS', payload: 'track_ocd', tags: 'окр навязчивости ритуалы обсессии компульсии ybocs gad7 wsas', msg: 'Вот набор для отслеживания динамики ОКР (навязчивые мысли, ритуалы и тревога):' },
+      { title: 'РДВГ / атомоксетин', desc: 'ASRS-18 + FIBSER + WSAS', payload: 'track_adhd', tags: 'рдвг сдвг атомоксетин титрация внимание гиперактивность asrs18 fibser wsas', msg: 'Подключи этот набор на время титрации атомоксетина — там шкала внимания РДВГ (ASRS-18), переносимость и влияние на дела:' },
+      { title: 'РАС: перегрузка и ресурс', desc: 'PSS-10 + WHO-5 + GAD-7', payload: 'track_asd', tags: 'рас аутизм перегрузка стресс ресурс выгорание pss10 who5 gad7', msg: 'Держи набор для отслеживания перегрузки, ресурса и тревоги:' },
+      { title: 'ПТСР', desc: 'PCL-5 + PHQ-9 + WSAS', payload: 'track_trauma', tags: 'птср травма флешбэки pcl5 phq9 wsas', msg: 'Вот набор для отслеживания динамики после травмы (PCL-5, настроение и влияние на жизнь):' }
+    ]
+  },
+  {
+    title: 'Отдельные шкалы',
+    items: [
+      { title: 'PHQ-9 · Депрессия', desc: '9 вопр., за 2 нед. (порог 10)', payload: 'test_phq9', tags: 'phq9 phq депрессия настроение', msg: 'Пройди короткий опросник PHQ-9 (9 вопросов, 1–2 минуты):' },
+      { title: 'GAD-7 · Тревога', desc: '7 вопр., за 2 нед. (порог 10)', payload: 'test_gad7', tags: 'gad7 gad тревога гтр', msg: 'Пройди короткую шкалу тревоги GAD-7 (7 вопросов, 1–2 минуты):' },
+      { title: 'ASRM · Активация / мания', desc: '5 вопр., за 7 дн. (риск ≥ 6)', payload: 'test_asrm', tags: 'asrm мания гипомания активация бр', msg: 'Пройди короткую шкалу самооценки активации ASRM (5 вопросов за последние 7 дней):' },
+      { title: 'FIBSER · Побочные эффекты', desc: '3 вопр., за 7 дн. (переносимость)', payload: 'test_fibser', tags: 'fibser побочки переносимость препарат', msg: 'Оцени переносимость препаратов по короткой шкале FIBSER (3 вопроса, 30 секунд):' },
+      { title: 'PDSS-SR · Паника', desc: '7 вопр., за 7 дн. (порог 8)', payload: 'test_pdss', tags: 'pdss паника панические атаки', msg: 'Пройди шкалу тяжести панических атак PDSS-SR (7 вопросов):' },
+      { title: 'ISI · Бессонница', desc: '7 вопр., за 2 нед. (порог 15)', payload: 'test_isi', tags: 'isi сон бессонница', msg: 'Пройди индекс тяжести бессонницы ISI (7 вопросов):' },
+      { title: 'Y-BOCS · ОКР (динамика)', desc: '10 вопр., за 7 дн. (порог 16)', payload: 'test_ybocs', tags: 'ybocs окр навязчивости ритуалы', msg: 'Пройди шкалу тяжести ОКР Y-BOCS (10 вопросов за последние 7 дней):' },
+      { title: 'ASRS-18 · РДВГ (динамика)', desc: '18 вопр., за 2 нед. (под атомоксетин)', payload: 'test_asrs18', tags: 'asrs18 рдвг сдвг атомоксетин', msg: 'Пройди полную шкалу РДВГ ASRS-18 (18 вопросов за последние 2 недели):' },
+      { title: 'PSS-10 · Стресс и перегрузка', desc: '10 вопр., за 2 нед. (реверсивные п.)', payload: 'test_pss10', tags: 'pss10 стресс перегрузка рас', msg: 'Пройди шкалу стресса и перегрузки PSS-10 (10 вопросов):' },
+      { title: 'WHO-5 · Ресурс / выгорание', desc: '5 вопр., за 2 нед. (чем выше, тем лучше)', payload: 'test_who5', tags: 'who5 ресурс выгорание благополучие рас', msg: 'Пройди короткий индекс ресурса ВОЗ WHO-5 (5 вопросов, 1 минута):' },
+      { title: 'WSAS · Функционирование', desc: '5 вопр., влияние на жизнь', payload: 'test_wsas', tags: 'wsas функционирование жизнь работа', msg: 'Оцени, насколько симптомы влияют на повседневную жизнь, по шкале WSAS (5 вопросов):' },
+      { title: 'PCL-5 · ПТСР', desc: '20 вопр., за 1 мес. (порог 33)', payload: 'test_pcl5', tags: 'pcl5 птср травма', msg: 'Пройди шкалу симптомов ПТСР PCL-5 (20 вопросов за последний месяц):' },
+      { title: 'OCI-R · ОКР (скрининг)', desc: '18 вопр., за 1 мес. (порог 21)', payload: 'test_ocir', tags: 'ocir окр скрининг', msg: 'Пройди скрининг ОКР OCI-R (18 вопросов):' },
+      { title: 'ASRS-5 · РДВГ (скрининг)', desc: '6 вопр., за 6 мес. (порог 14)', payload: 'test_asrs', tags: 'asrs5 asrs рдвг сдвг скрининг', msg: 'Пройди короткий скрининг РДВГ ASRS-5 (6 вопросов):' },
+      { title: 'AQ-10 · РАС (скрининг)', desc: '10 вопр., аутичные черты (порог 6)', payload: 'test_aq10', tags: 'aq10 aq рас аутизм скрининг', msg: 'Пройди короткий тест AQ-10 (10 вопросов):' }
+    ]
+  }
+];
+
+function buildBotUrl(item) {
+  const b = BOT_HOSTS[currentBotPlat] || BOT_HOSTS.max;
+  const base = item.kind === 'book' ? b.book : b.test;
+  return item.payload ? `${base}?start=${item.payload}` : base;
+}
+
+function renderBotLinks() {
+  const box = $('#tests-list-container');
+  if (!box) return;
+  $$('[data-bplat]').forEach(btn => btn.classList.toggle('on', btn.dataset.bplat === currentBotPlat));
+  const q = ($('#b-search')?.value || '').trim().toLowerCase();
+  let html = '';
+  for (const grp of BOT_LINK_GROUPS) {
+    const items = grp.items.filter(it => {
+      if (!q) return true;
+      return `${it.title} ${it.desc} ${it.payload} ${it.tags || ''}`.toLowerCase().includes(q);
+    });
+    if (!items.length) continue;
+    html += `<div class="group"><h2 class="group-title">${esc(grp.title)}</h2><div class="grid">`;
+    for (const it of items) {
+      const url = buildBotUrl(it);
+      const msgFull = `${it.msg}\n${url}`;
+      html += `<article class="wcard">
+        <h3>${esc(it.title)}</h3>
+        <p>${esc(it.desc)}<br><span style="font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--accent);word-break:break-all">${esc(url)}</span></p>
+        <div class="actions">
+          <button class="btn pri sm" type="button" data-copy="${esc(url)}">Ссылка</button>
+          <button class="btn sm" type="button" data-copy="${esc(msgFull)}">С текстом</button>
+          <a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">↗</a>
+        </div>
+      </article>`;
+    }
+    html += '</div></div>';
+  }
+  box.innerHTML = html || `<p style="color:var(--muted)">Ничего не найдено по «${esc(q)}».</p>`;
+}
 
 const FLOWER_NAMES = {
   gad: 'ГТР', panic: 'Паника', ocd: 'ОКР', sad: 'СТР',
@@ -701,8 +804,10 @@ function closeProtocol() {
 function switchTab(name) {
   $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   $('#tab-workbooks').hidden = name !== 'workbooks';
+  $('#tab-tests').hidden = name !== 'tests';
   $('#tab-protocols').hidden = name !== 'protocols';
   $('#tab-flowers').hidden = name !== 'flowers';
+  if (name === 'tests') renderBotLinks();
   if (name === 'flowers' && vault) {
     const ifr = $('#flowers-iframe');
     if (!ifr.srcdoc) {
@@ -742,6 +847,7 @@ async function tryLogin(password, save) {
     $('#app').hidden = false;
     $('#meta-info').textContent = vault.generatedAt ? `· обновлено ${vault.generatedAt}` : '';
     renderWorkbooks();
+    renderBotLinks();
     renderProtocolsList();
   } catch (e) {
     err.textContent = (e && e.name === 'OperationError')
@@ -795,9 +901,17 @@ document.addEventListener('click', e => {
   }
   const fl = e.target.closest('[data-open-flower]');
   if (fl) { openFlowerById(fl.dataset.openFlower); return; }
+  const bp = e.target.closest('[data-bplat]');
+  if (bp) {
+    currentBotPlat = bp.dataset.bplat === 'tg' ? 'tg' : 'max';
+    localStorage.setItem(BPLAT_KEY, currentBotPlat);
+    renderBotLinks();
+    return;
+  }
 });
 
 $('#p-search').addEventListener('input', renderProtocolsList);
+$('#b-search').addEventListener('input', renderBotLinks);
 $('#p-back').addEventListener('click', closeProtocol);
 $('#toc-toggle').addEventListener('click', () => $('#r-toc').classList.toggle('collapsed'));
 $('#r-print').addEventListener('click', () => {
