@@ -47,6 +47,8 @@
   const botPayload = trafficSrc ? `site_${trafficSrc}` : "site";
   const botUrl = `https://t.me/psymozg_zapisbot?start=${encodeURIComponent(botPayload)}`;
   $$("a.js-bot").forEach(a => { a.href = botUrl; });
+  const maxBotUrl = `https://max.ru/se1000023290_bot?start=${encodeURIComponent(botPayload)}`;
+  $$("a.js-max-bot").forEach(a => { a.href = maxBotUrl; });
 
   /* ---- 2. Лёгкий параллакс портрета на первом экране ---- */
   const hero = $("#nachalo");

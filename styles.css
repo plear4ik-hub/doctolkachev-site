@@ -327,3 +327,5 @@ footer summary{font-size:15px;min-height:44px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
